@@ -1,0 +1,1035 @@
+2019/10/05, version 1.0
+
+### Document Revision History
+> Rev. 1.0 2019-10-05 - initial version
+
+
+
+# PapersFeed
+
+# Project Abstract
+PapersFeed is a web service which could help people explore the world of papers. It stores and exploits metadata of existing papers and paper-related activities of our users so that users could retrieve and react to them easily. Users could do more organized and efficient study with the help of PapersFeed, searching for papers, writing more reviews, creating their own collections, and getting paper-recommendations from the service. Also, PapersFeed helps them interact with other users as a social media. They might make ‘learning-mates’ interested in similar fields, but also get to know people in unfamiliar areas. Whoever they follow, users access their collections, reviews, and even make a nice collection together. So, it is definite that Papersfeed could help anyone who reads papers by bridging not only the gap between people and papers, but also the gap between people who study different fields.
+
+
+# Customer
+General customers of Papersfeed would be people who want to search for papers and save information, especially their thoughts or interpretations about papers as a form of collections or reviews. And specific customers of Papersfeed would be people who want to read and organize papers together with members of their research teams or for group projects. People who want to get information not only about a specific field, but also about many academic areas would also be specific customers.
+
+
+# Competitive Landscape
+One of potential competitors is ‘arxiv-sanity’. Arxiv-sanity is the service that attempts to deal with papers on ‘Arxiv’, the academic DB. It allows users to ‘search for papers, sort papers by similarity to any paper, see recent popular papers’, ‘add papers to a personal library, and get personalized recommendations’ of Arxiv papers. These features are included in goals PapersFeed seeks. However, PapersFeed is different and better at some important points.
+
+**INTERACT**
+
+We emphasize interactions between users about collections. In other words, our service focuses more on characteristics of social media. Unlike libraries of arxiv-sanity, our users can access collections of other users. They can subscribe and view activities of their followings all the time. Additionally, although discussion threads exist on detailed pages of papers in arxiv-sanity, users of it can write comment only in chronological order, between other comments. But on PapersFeed, users leave their own reviews on papers so that the reviews are independent of each other. This allows users to discuss multiple points in parallel about a single paper.
+
+**ORGANIZE**
+
+Unlike the single and static library of arxiv-sanity, collections of PapersFeed are created on demands of users. When they get interested in some topics, they can create a new collection, name it, and add descriptions to it. Users of PapersFeed also can create shared collections in which multiple users can manage included papers and share their thoughts about them.
+
+**INTEGRATE**
+
+Most services like arxiv-sanity and ScienceWISE only supports papers of specific academic DBs or specific fields. But there are more papers in the world than that. PapersFeed is based on meta information of papers which every academic DB provides. Although users can’t download some papers directly on our service, they can organize and share their academic experience without limitation, and get recommendations for all those papers.
+
+
+# User Stories
+## Intro Page (Sprint 2)
+1. 
+As a university student who visits PapersFeed for the first time to get some help for a report ,
+I want to sign up for PapersFeed
+so that I can organize my study and get information about papers related to the report easily.
+
+Acceptance test 
+Feature: Users can create an account of PapersFeed
+Scenario: Sign up for PapersFeed
+Given I am on ‘Intro Page’ 
+And I have not signed up for this service
+When I press ‘Sign up’ button
+Then I should see ‘Sign Up’ popup
+When I enter “kosumin”, “6755”, “kosumin98@snu.ac.kr” into  ‘ID’ , ‘Password’ and ‘email’ input areas 
+And press ‘Sign Up’ button -(1), (2)
+Then I should be a member of Papersfeed and see ‘Sign In’ popup
+
+Exception (1): Have an account with the email entered already
+Exception (2): Not fill the input areas completely, such as ‘ID’, ‘Password’ and ‘email’
+
+2.
+As a professor who wants to use Papersfeed again,
+I want to sign in to PapersFeed
+so that I can access the web service and see my collections 
+
+Acceptance test 
+Feature: Users can sign in to their account 
+Scenario: Log in to PapersFeed
+Given I am on ‘Intro Page’ 
+And I have an account for PapersFeed already
+When I press ‘Sign in’ button
+Then I should see ‘Sign in’ popup
+When I enter “dockim”, “1234” into  ‘ID’ and ‘Password’ input areas - (1)
+And press ‘Sign in’ button 
+Then I should be on ‘Main Page’ of PapersFeed
+
+Exception (1): Not fill ‘ID’ and ‘password’ input areas correctly or completely
+
+
+## Main Page
+### Upper bar: Search (Sprint 3)
+1.
+As a graduate student,
+I want to go to main page at any time
+so that I can see a review from my colleague posted just about a minute
+
+Acceptance test
+Feature: Users can go to main page from any page except for the intro page
+Scenario: Go to main page from my profile page
+Given I am on my profile page
+When I click 'PapersFeed' logo
+Then I should be on the main page
+
+2.
+As an undergraduate planning to write a report,
+I want to search papers related with the topic
+so that I can get some help with my report
+
+Acceptance test
+Feature: Users can search papers in PapersFeed’s DB
+Scenario: Get information of papers as results of searching 
+Given I am on ‘Main Page’
+When I type keywords or titles in ‘search’ on the ‘Upper bar’
+And I press ‘Search’ button on the ‘Upper bar’ - (1)
+Then I should be on ‘Search’ Page with ‘Paper’ tab
+And I should see papers with the keywords or titles
+
+Exception (1): search input is empty
+
+3.
+As a graduate student of an university,
+I want to find my lab’s collection related to “ML” in PapersFeed
+so that I can see papers of the collection
+
+Acceptance test
+Feature: Users can search collections in PapersFeed
+Scenario: Get information of collections as results of searching 
+Given I am on ‘Main Page’
+When I type “ML” in ‘search’ on the ‘Upper bar’
+And I press ‘Search’ button on the ‘Upper bar’ - (1)
+Then I should be on ‘Search’ Page with ‘Paper’ tab
+When I press ‘Collection’ tab
+Then I should be on ‘Search’ Page with ‘Collection’ tab
+And I should see collections with keywords or a name related to “Machine Learning”
+
+Exception (1): search input is empty
+
+4.
+As a researcher,
+I want to find my co-worker in PapersFeed
+so that I can see her/his activities or collections and have opportunities to follow her/him
+
+Acceptance test
+Feature: Users can search other users in PapersFeed’s DB
+Scenario: Get information of “K”, one of my co-workers as results of searching 
+Given I am on ‘Main Page’
+When I type “K” in ‘search’ on the ‘Upper bar’
+And I press ‘Search’ button on the ‘Upper bar’ - (1)
+Then I should be on ‘Search’ Page with ‘Paper’ tab
+When I press ‘People’ tab
+Then I should be on ‘Search’ Page with ‘People’ tab
+And I should see users with a name similar to “K”
+
+Exception (1): search input is empty
+
+### Upper bar: My account (Sprint 2)
+5. 
+As a researcher who studies papers long enough today using PapersFeed,
+I want to sign out of this service
+so that I can stop working and get some rest, protecting my account
+
+Acceptance test 
+Feature: Users can log out of PapersFeed
+Scenario: Sign out of PapersFeed
+Given I am logged in to PapersFeed,
+When I press ‘My Account’ button on the ‘Upper bar’
+Then I should see the expanded ‘My Account’ window
+When I press ‘Log out’ button on the window
+Then I should be logged out and on ‘Intro Page’
+
+6. 
+As an undergraduate student who gets interested in medication,
+I want to look over the information related to my account
+so that I can change my personal description to let our users know my new interest
+
+Acceptance test 
+Feature: Users can get information about their accounts, such as personal descriptions, collections, reviews, and following information
+Scenario: See information about a user’s own account, such as his personal description, collections, reviews, and following information
+Given I am logged in to PapersFeed 
+And I am on ‘Main Page’
+When I press ‘My account’ button on the ‘Upper bar’
+Then I should see the expanded ‘My Account’ window
+When I press ‘My Profile’ button on the window
+Then I should be on ‘Profile’ page 
+And I see the information about my account
+
+### Upper bar: Notifications (Sprint 4)
+7. 
+As a student who interact with other users actively,
+I want to receive notifications, such as new replies to my reviews and new invitations to shared collections
+so that I can react to them easily
+
+Acceptance test 
+Feature: Users can get new notifications about new replies to the users’ reviews and new invitations to shared collections
+Scenario: Get notifications about new replies to users’ reviews and new invitations to shared collections
+Given I am on ‘Main page’ 
+And I get some replies and invitations,
+When I press ‘Notifications’ button on the ‘Upper bar’
+Then I should see the expanded ‘Notifications’ window and lists of notifications
+
+8.
+As a student who enjoys making reviews about papers,
+I want to receive notifications of new replies to my reviews and get to the page of the reviews
+so that I can interact with other users immediately
+
+Acceptance test 
+Feature: Users can get new notifications about new replies to the users’ reviews
+Scenario: Get notifications about new replies to my review, “It is interesting” about a paper, “Machine Learning”,
+Given I am on ‘Main page’
+When I press ‘Notifications’ button on the ‘Upper bar’
+Then I should see the expanded ‘Notifications’ window and lists of notifications 
+When I press the title, “It is interesting” on the notification list
+Then I should be on ‘Review Detail’ of “It is interesting”
+
+9. 
+As a student who is often invited to shared collections,
+I want to receive notifications of the invitations and get to pages of the collections
+so that I can interact with other users immediately
+
+Acceptance test 
+Feature: Users can get new notifications about new invitations to shared collections
+Scenario: Get notifications about a new invitation to a shared collection, “React”
+Given I am on ‘Main page’
+When I press ‘Notifications’ button on the ‘Upper bar’
+Then I should see the expanded ‘Notifications’ window and lists of notifications
+When I press the title, “React” on the notification list
+Then I should be on ‘Collection’ page of “React” 
+
+### Side bar: Main and Feed (Sprint 4)
+10. 
+As a university student who follows many users of Papersfeed,
+I want to know new activities of the users that I follow 
+so that I can get information for my further study
+
+Acceptance test
+Feature: Users can see new activities of other users they follow, such as making new collections, adding new papers to collections and creating reviews, and paper recommendations
+Scenario: See new activities of other users I follow and paper recommendations from Papersfeed
+Given I am logged in to Papersfeed,
+When I press ‘Main’ button or ‘Logo’ button or do nothing right after login,
+Then I should be on ‘Main Page’ 
+And I see Subscription feed consisting of new activities from other users I follow and paper recommendations from Papersfeed
+
+11.
+As a student who has to finish my report,
+I want to see papers that other users who I follow have added to their collections
+so that I can get help for my report
+
+Acceptance test 
+Feature: Users can access papers that other users who they follow have added to their collections on the feed
+Scenario: Get information about a paper, “Faust” that a user, “YY” has added to one of her collections, “German Literature”
+Given I am on ‘Main Page’ 
+And I follow “YY”,
+When I press the title of “Faust” on my feed
+Then I should be on ‘Paper Page’ of “Faust”
+
+12.
+As a student who follows “HJ”,
+I want to see new collections of “HJ”
+so that I can get help for my study
+
+Acceptance test 
+Feature: Users can access new collections of other users who they follow on the feed
+Scenario: Get information about a new collection, “Energy Consumption” of a user, “HJ”
+Given I am on ‘Main Page’ 
+And I follow “HJ”,
+When I press the name of “Energy Consumption” on my feed
+Then I should be on ‘Collection’ page of “Energy Consumption”
+
+13. 
+As a graduate student who follows one of my professors, “E”,
+I want to see the reviews of him on my feed
+so that I can learn many things from him
+
+Acceptance test 
+Feature: Users can access reviews of users that they follow on the feed
+Scenario: Get information about a review, “Good to read” on my feed, which “E” wrote
+Given I am on ‘Main Page’ 
+And I follow “E”,
+When I press the title of “Good to read” on my feed,
+Then I should be on ‘Review Detail’ of “Good to read” 
+
+14.
+As a professor who needs something new to read,
+I want to access papers which Papersfeed recommends to me
+so that I can study more papers
+
+Acceptance test 
+Feature: Users can access papers that Papersfeed recommends to them on the feed
+Scenario: Get information about a paper “Faust” on my feed, which Papersfeed recommends to me 
+Given I am on ‘Main Page’,
+When I press the title of “Faust” on my feed, which Papersfeed recommends to me
+Then I should be on ‘Paper Page’ of “Faust”
+
+### Side bar: Collection (Sprint 3)
+15. 
+As a student interested in many fields of study,
+I want to look at my paper-collections
+so that I can figure out exactly what I have studied
+
+Acceptance test 
+Feature: Users can see their collections of papers
+Scenario: Get a list of paper-collections
+Given I am logged in to PapersFeed and on ‘Main Page’,
+When I press ‘Collection’ button on the ‘Side bar’
+Then I should be on ‘My Collection’ page 
+And I see the list of my paper-collections
+
+### Side bar: History (Sprint 3)
+16.
+As an undergraduate student who needs to select a topic of study ,
+I want to see the history of papers that I have read and reviews that I have written
+so that I can find out what I have been interested in recently
+
+Acceptance test 
+Feature: Users can look through their history related to papers and reviews
+Scenario: See the history of papers that I have read and reviews that I have written
+Given I am on ‘Main Page’,
+When I press ‘History’ button on the ‘Side bar’
+Then I should be on ‘History’ page 
+And I see the list of papers that I have read and reviews that I have written
+
+
+## Profile Page
+### Following/ Followed (Sprint 3)
+1.
+As a student who is interested in machine learning
+I want to follow "Prof. Alphago" who may be familiar with machine learning
+so that I can check his or her paper collections.
+
+Acceptance test
+Feature: A user can add the other user's profile to his or her following list when he or she is watching the profile page
+Scenario: Adding "Prof. AlphaGo"'s profile to my following list when I am on that user' profile page
+Given I am on "Prof. AlphaGo"'s profile page
+When I press "Follow" button
+Then I should see "Unfollow" button
+And I should see a popup which says "The user has been followed."
+
+2.
+As a postgraduate student gathering information to write a thesis
+I want to unfollow a user who has different interests with my own
+so that I can focus on the information what I need
+
+Acceptance test
+Feature: A user can unfollow the other user
+Scenario: Unfollow the other user and remove the user's profile from my following list
+Given I am on the other user's profile page who I follow
+When I press "Unfollow" button
+Then I should see "Follow" button
+And I should see a message that says "The user has been unfollowed."
+
+3.
+As a student in a new class of "Professor X",
+I want to see professor's profile page
+so that I can see his profile photo.
+
+Acceptance test
+Feature: A user can see the other user's profile page that he or she follows
+Scenario: Open the profile of "Professor X" from the list of people I follow
+Given I am on my ‘Profile’ page
+When I press ‘Following’ button
+Then I see the list of people I follow
+When I press the profile of "Professor X" from the list
+Then I should be on ‘Profile’ page of “Professor X"
+
+4.
+As a professor who opened a new lecture class,
+I want to see the profile page of "Henry" who follows me
+so that I can see how much papers he or she has read.
+
+Acceptance test
+Feature: A user can see the other user's profile page who follows him or her
+Scenario: Open the profile page of "Henry" from the list of people who follows me
+Given I am on my  ‘Profile" page
+When I press ‘Follower’ button
+Then I see the list of people who follows me
+When I press the profile of "Henry" from the list
+Then I should be on "Profile” page of “Henry"
+
+5.
+As a researcher,
+I want to see users followed by my co-worker
+so that I can know her/his interests.
+
+Acceptance test
+Feature: Users can see users followed by other users
+Scenario: View followings list of the user “Hyeonsoo”
+Given I am on ‘Profile’ of the user “Hyeonsoo”
+Then I should see number of followings on ‘Followings’
+When I press ‘Followings’
+Then I should be on ‘Followings List’
+And I should see ‘Name’ and other brief description of users followed by “Hyeonsoo”
+
+6.
+As a graduate student,
+I want to see users following me
+so that I can know who are interested in my academic experience.
+
+Acceptance test
+Feature: Users can see users following other users
+Scenario: View followers list of the user her/himself
+Given I am on my ‘Profile’
+Then I should see number of followers on ‘Followers’
+When I press ‘Followers’
+Then I should be on ‘Followers List’
+And I should see ‘Name’ and other brief description of users following me
+
+### User information: Collections and Reviews (Sprint 3)
+7.
+As a undergraduate,
+I want to view collections of an scholar of the field I majoring in
+so that I can know about recent issues of the field
+
+Acceptance test
+Feature: Users can see collections of other users in their profile
+Scenario: View collections of the user “P.F.”
+Given I am on ‘Profile’ of the user “P.F.”
+Then I should see ‘Collections’ created by “P.F.”
+When I press ‘more’ on ‘Collections’
+Then I should be on ‘Collections (more)’
+And I should see more collections created by “P.F.”
+
+8.
+As a graduate student,
+I want to check reviews of my professor
+so that I can know her/his interests.
+
+Acceptance test
+Feature: Users can see reviews written by other users in their profile
+Scenario: View reviews written by the user “Jimin”
+Given I am on ‘Profile’ of the user “Jimin”
+Then I should see ‘Reviews’ written by “Jimin”
+When I press ‘more’ on ‘Reviews’
+Then I should be on ‘Reviews (more)’
+And I should see more reviews written by “Jimin”
+
+9.
+As a new member of the lab, “301”
+I want to read papers which "Jackson" has read
+so that I can catch up with current issues of my lab.
+
+Acceptance test
+Feature: A user can open ‘Paper Page’ of a paper from the other user's collection
+Scenario: Open ‘Paper Page’ of "The example of paper" from "Collection 1", which is in "Jackson"'s collection
+Given I am on "Jackson”'s ‘Profile’ page
+When I press ‘Collection’ tab button
+Then I should see the list of public collections of "Jackson"
+When I press "Collection 1" - (1)
+Then I should be on ‘Collection’ page of "Collection 1"
+When I press "The example of paper" from the list of papers
+Then I should be on ‘Paper Page’ of "The example of paper" - (2)
+
+Exception (1): The list of public collections is empty.
+Exception (2): The list of paper in "Collection 1" is empty.
+
+10.
+As a researcher of “Professor X”’s team,
+I want to read the review that "Professor X" wrote on ‘Paper Page’ of "Research on Anti-material”
+So that I can see how "Professor X" thinks about that paper.
+
+Acceptance test
+Feature: User can read a review written by the other user via his or her profile page.
+Scenario: See the review "My opinion on the paper" on "Research on Anti-material" written by "Professor X" via his profile.
+Given I am on "Professor X'”s ‘Profile’ page
+When I click ‘Reviews’ tab button
+Then I should see the list of reviews written by "Professor X"
+When I click "My opinion on the paper" from the list
+Then I should be on ‘Review Detail’ of "My opinion on the paper" 
+
+### Edit profile (Sprint 2)
+11.
+As a new member of "lab zero"
+I want to change my profile photo 
+So that people can see my recent photo
+
+Acceptance test
+Feature: User can change his or her profile photo.
+Scenario: Change my profile photo from "Image A" to "Image B"
+Given I am on my ‘Profile’ page
+Then I should see my profile image as "Image A"
+When I press ‘Edit’ button
+Then I should be on ‘Edit Profile’ page
+When I press ‘Change your profile photo’ button
+Then I should be on ‘Browse File’ popup
+When I select "Image B" and press ‘Confirm’ button
+Then I should be on my ‘Profile’ page
+And I should see my profile image as "Image B"
+
+12.
+As a new member of "lab zero"
+I want to change my profile description as "working in Lab Zero"
+So that people can see that I am a member of "lab zero".
+
+Acceptance test
+Feature: User can change his or her profile description.
+Scenario: Change my profile description from "text A" to "text B"
+Given I am on my ‘Profile’ page
+Then I should see my profile description as "text A"
+When I press ‘Edit’ button
+Then I should be on ‘Edit Profile’ page
+When I fill ‘Enter your new description’ with "text B" 
+And I press ‘Apply’ button
+Then I should be on my ‘Profile’ page
+And I should see my profile description as "text B"
+
+
+## History Page (Sprint 4)
+1. 
+As a student who has to finish my report,
+I want to see papers that I have read recently
+so that I can check my understanding is correct
+
+Acceptance test 
+Feature: Users can access papers that they have read recently again
+Scenario: Get information about one of recently-read papers, “Kant” 
+Given I am on ‘History’ page,
+When I press ‘Paper you have read’ tab 
+And I press the name of “Kant”  from the list of papers that I have read
+Then I should be on ‘Paper Page’ of “Kant”
+
+2. 
+As a professor who has written reviews about papers,
+I want to see the reviews in detail 
+so that I can see new replies to the reviews
+
+Acceptance test 
+Feature: Users can access reviews that they have written recently
+Scenario: Get information about one of recently-written reviews, “Terrible”
+Given I am on ‘History’ page,
+When I press ‘Reviews you have written’ tab 
+And the title of “Terrible” from the list 
+Then I should be on ‘Review Detail’ of “Terrible”
+
+
+## Collection Page
+### Manage the collection list : access & add (Sprint 3)
+1.
+As a student majoring in computer engineering,
+I want to see the list of papers on my collection related to machine learning
+so that I can figure out what I should study again to make a web service using ML 
+
+Acceptance test 
+Feature: Users can see the list of papers included in one of their collections
+Scenario: Get the list of papers from a collection, “Web and ML”
+Given I have created some collections 
+And I am on ‘My Collection’ page,
+When I press “Web and ML” from the collection list
+Then I should be on ‘Collection’ page of “Web and ML” 
+And I see which papers are included in it
+
+2. 
+As a researcher who starts a new research in psychology,
+I want to make a new collection about the topic
+so that I can organize my study and manage papers conveniently
+
+Acceptance test 
+Feature: Users can make a new collection of papers
+Scenario: Create a new collection, “Development Psychology”
+Given I am on ‘My Collection’ page
+When I press ‘New Collection’ button
+Then I should see ‘New Collection’ popup
+When I fill ‘Name’ and ‘Description’ input areas with “Development Psychology” and “For my new research” - (1)
+And I press ‘Confirm’ button
+Then I should be on ‘Collection’ page of “Development Psychology” 
+
+Exception (1): Not fill the input areas for the name and description completely 
+
+3. 
+As a professor who leads a project about physics,
+I want to access papers in my collection, “Newton”
+so that I can study related articles efficiently 
+
+Acceptance test 
+Feature: Users can access papers included in their collections
+Scenario: Get information about papers in a collection, “Newton”
+Given I am on ‘Collection’ page of “Newton”
+When I press the name of a paper, “Newton’s gravity” from the list of papers
+Then I should be on ‘Paper’ page of “Newton’s gravity”
+
+### Invite a member to an existing collection (shared collection) (Sprint 4)
+4.
+As an undergraduate student,
+I want to invite "Emily" to my collection "CA"
+So that she can read papers that I have read.
+
+Acceptance test (1)
+Feature: A user can invite other users to his or her collection when he or she is at ‘Collection’ page of the collection
+Scenario: Invite "Emily" to my collection "CA" when I am on its ‘Collection’ page
+Given that I am on "CA" ‘Collection’ page
+When I press ‘Invite’ button
+Then I should see ‘Invite to the collection’ popup
+When I press "Emily" from the ‘user list’ -(1)
+And I press ‘Invite’ button
+Then I should be on "CA" ‘Collection’ page
+And I should see a message which says "Emily is now sharing this collection."
+
+Exception (1): The user "Emily" is not found.
+
+Acceptance test (2)
+Feature: A user can invite other users to his or her collection when he or she is at the collection's ‘Manage sharing user’ page
+Scenario: Invite "Emily" to my collection "CA" when I am on its ‘Collection’ page
+Given that I am on "CA" ‘Collection’ page
+And I am the owner of "CA" collection
+When I press ‘Edit’ button
+Then I should be on ‘Edit Collection’ page
+When I press ‘Manage sharing use’ button
+Then I should see ‘Manage sharing user’ popup
+When I press ‘Invite new user’ button
+Then I should see ‘Invite to the collection’ popup
+When I press "Emily" from the ‘user list’ -(1)
+And I press ‘Invite’ button
+Then I should be on "CA" ‘Collection’ page
+And I should see a message which says "Emily is now sharing this collection."
+
+Exception (1): The user "Emily" is not found.
+
+Acceptance test (3)
+Feature: A user can invite other users to his or her collection by searching when he or she is at the collection's ‘Invite to the collection’ popup
+Scenario: Invite "Emily" to my collection "CA" by searching when I am at ‘Invite to the collection’ popup
+Given that I am on ‘Invite to the collection’ popup of "CA" ‘Collection’ page
+When I fill ‘Input user name’ with "Emily" and press ‘Enter’ key
+Then I should see "Emily" from the ‘user list’ -(1)
+When I press "Emily" from the ‘user list’
+And I press ‘Invite’ button
+Then I should be on "CA" ‘Collection’ page
+And I should see a message which says "Emily is now sharing this collection."
+
+Exception (1): The user "Emily" is not found.
+
+### Edit an existing collection (Sprint 4)
+5.
+As a undergraduate student,
+I want to see "Emily"'s profile who shares my collection "CA"
+So that I can see what papers she has read.
+
+Acceptance test
+Feature: A user can open other user's profile page who shares his or her collection.
+Scenario: Open "Emily"'s ‘Profile’ page who shares my collection "CA"
+Given that I am on "CA" ‘Collection’ page
+And I am the owner of "CA" collection
+When I press ‘Edit’ button
+Then I should be on ‘Edit Collection’ page
+When I press ‘Manage sharing user’ button
+Then I should see ‘Manage sharing user’ popup
+When I press "Emily" from the ‘user list’
+Then I should be on "Emily”'s ‘Profile’ page
+
+6.
+As a undergraduate student,
+I want to change the name of collection name from "Papers about computer" to "Deep Learning Collection"
+So that I can make the subject of the collection clear.
+
+Acceptance test
+Feature: A user can change the name of collection that he or she owns.
+Scenario: Change the name of collection from "Papers about computer" to "Deep Learning Collection"
+Given I am on "Papers about computer" ‘Collection’ page
+And I am the owner of "Papers about computer" collection page
+When I press ‘Edit’ button
+Then I should be on ‘Edit Collection’
+When I fill ‘Enter new collection name’ with "Deep Learning Collection"
+And I press ‘Apply’ button
+Then I should be on "Deep Learning Collection" ‘Collection’ page
+
+7.
+As a undergraduate student,
+I want to change the description of "Deep Learning Collection" collection page from "asdf" to "papers about deep learning"
+So that I can make the subject of the collection clear.
+
+Acceptance test
+Feature: A user can change the name of collection that he or she owns.
+Scenario: Change the description of "Deep Learning Collection" collection page from "asdf" to "papers about deep learning"
+Given I am on "Deep Learning Collection" ‘Collection’ page
+And I am the owner of "Deep Learning Collection" collection
+Then I should see "asdf" as the description of "Deep Learning Collection" collection page
+When I press ‘Edit’ button
+Then I should be on ‘Edit Collection’
+When I fill ‘Enter new collection description’ with "papers about deep learning"
+And I press ‘Apply’ button
+Then I should be on "Deep Learning Collection" ‘Collection’ page
+And I should see "papers about deep learning" as the description of "Deep Learning Collection" ‘Collection’ page
+
+8.
+As an undergraduate student,
+I want to transfer the ownership of "CA" collection to "Emily"
+So that she can manage the collection pages.
+
+Acceptance test
+Feature: A user can transfer the ownership of the collection that he or she owns to the other user.
+Scenario: Transfer the ownership of "CA" collection to "Emily"
+Given I am on "CA" ‘Collection’ page
+And I am the owner of "CA" collection
+When I press ‘Edit’ button
+Then I should be on ‘Edit Collection’
+When I press ‘Transfer to another user’
+Then I should see ‘Transfer Collection’ popup
+When I press "Emily" from ‘User List’
+Then I should see ‘Warning’ popup
+When I press ‘Confirm’ button
+Then I should be on "CA" ‘Collection’ page
+And I should see a message that says "CA is now owned by Emily."
+And I should not see ‘Edit’ button
+
+9.
+As an undergraduate student,
+I want to kick out "Kent" from "CA" collection
+So that he cannot edit the collection description at his will
+
+Acceptance test
+Feature: A user can kick out the other user from a collection that he or she owns.
+Scenario: Kick out "Kent" from "CA" collection page
+Given I am on "CA" ‘Collection’ page
+And I am the owner of "CA" collection
+When I press ‘Edit’ button
+Then I should be on ‘Edit Collection’ page
+When I press ‘Manage sharing user’
+Then I should see ‘Manage sharing user’ popup
+When I press ‘Remove’ button next to "Kent" from ‘User List’
+Then I should see ‘Warning’ popup
+When I press ‘Confirm’ button
+Then I should see ‘Manage sharing user’ popup
+And I should see a message that says "Kent is kicked out from the collection."
+And I should not see "Kent" from ‘user list’
+
+10.
+As a graduate student,
+I want to remove "qwer" collection 
+So that I can clean up the collection that I don't need anymore.
+
+Acceptance test
+Feature: User can remove the collection that he or she owns.
+Scenario: Remove "qwer" collection
+Given I am on "qwer" ‘Collection’ page
+And I am the owner of "qwer" collection 
+When I press ‘Edit’ button
+Then I should be on ‘Edit Collection’ page
+When I press ‘Delete Collection’ button
+Then I should see ‘Warning’ popup
+When I press ‘Confirm’ button
+Then I should be on ‘My Collection’ page
+And I should see a message that says "The collection 'qwer' is removed."
+And I should not see "qwer" collection from the list of collections
+
+
+## Paper Page
+### Detail page of a paper (Sprint 2)
+1. 
+As a graduate student of an university,
+I want to read papers related with my projects
+so that I can get some insights about the project.
+
+Acceptance test
+Feature: Users can access other web pages where they can download papers
+Scenario: Access other web pages from ‘Paper Page’
+Given I am on ‘Paper Page’ of the paper “A”
+When I press ‘original web page’
+Then I should be on the academic DB web site where I can download the paper “A”
+
+2. 
+As a professor who works at SNU
+I want to express that I like papers that help me a lot
+so that I can get better recommendations from Papersfeed
+
+Acceptance test
+Feature: User can ‘like’ papers helpful to them
+Scenario: Like the paper, “Health”
+Given I am on ‘Paper Page’ of “Health”
+And “Health” gets 505 likes
+When I press ‘Like’ button on the page
+Then I should see ‘Unlike’ button
+And the number of likes on “Health” should be 506
+
+3.
+As an undergraduate student who studies cse
+I want to cancel my like on the paper, “Hardware”
+so that I can let Papersfeed know my exact taste
+
+Acceptance test
+Feature: User can cancel their ‘likes’ on papers
+Scenario: ‘Unlike’ the paper, “Health”
+Given I am on ‘Paper Page’ of “Health”
+And “Health” gets 505 likes
+When I press ‘Unlike’ button on the page
+Then I should see ‘Like’ button
+And the number of likes on “Health” should be 504
+
+### Reviews on a paper (Sprint 3)
+4.
+As a researcher of “lab 301”,
+I want to write review on papers I have recently read
+so that I can store my idea about them and let other people see it.
+
+Acceptance test
+Feature: Users can write reviews on certain papers
+Scenario: Add reviews on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+When I press ‘Add’ on ‘Reviews’
+Then I should be on ‘Add Reviews’ page
+And I should see ‘Paper Specification (Summary)’ about paper “A”
+When I type my reviews in textarea of title and content
+And I press ‘Review’
+Then I should be on ‘Review Detail’ of the created review
+
+5.
+As an undergraduate of a university,
+I want to cancel my review on papers when I am adding it
+so that I don’t add the review and have more time to think about it
+
+Acceptance test
+Feature: Users can cancel the review when they are adding it
+Scenario: Cancel adding reviews on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+When I press ‘Add’ on ‘Reviews’
+Then I should be on ‘Add Reviews’ page
+And I should see ‘Paper Specification (Summary)’ about paper “A”
+When I type my reviews
+And I press ‘Cancel’
+Then I should be on ‘Paper Page’ of the paper “A”
+And I should not see the review I was typing
+
+6.
+As an undergraduate of a university,
+I want to edit my review
+so that I can fix my typo
+
+Acceptance test
+Feature: Users can edit the review they writed
+Scenario: Edit a review on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+Then I should see ‘Reviews’ about paper “A”
+When I press “my comment” on ‘Reviews’
+Then I should be on ‘Review Detail’ of the review
+And I should see full contents of “my commnt”
+When I press ‘Edit’
+Then I should be on ‘Edit Reviews’ page
+And I should see “my commnt” in textarea of title
+When I type “my comment” in the textarea of title
+And I press ‘Edit’
+Then I should be on ‘Review Detail’ of the review
+And I should see “my comment” as title of the review
+
+7.
+As an undergraduate of an university,
+I want to delete my review on the certail paper
+so that other users can’t read it
+
+Acceptance test
+Feature: Users can delete the review they writed
+Scenario: Delete a review on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+Then I should see ‘Reviews’ about paper “A”
+When I press “shaming thing” on ‘Reviews’
+Then I should be on ‘Review Detail’ of the review
+And I should see full contents of “shaming thing”
+When I press ‘Delete’
+Then I should be on ‘Paper Page’ of the paper “A”
+And I should not see “shaming thing’ on ‘Reviews’
+
+
+8.
+As a graduate student,
+I want to see reviews about a paper I have recently read
+so that I can understand the paper better.
+
+Acceptance test
+Feature: Users can see reviews on certain papers
+Scenario: Read reviews on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+Then I should see ‘Reviews’ about paper “A”
+When I press ‘more’ on ‘Reviews’
+Then I should see other reviews on ‘Reviews’ instead of existing reviews
+When I press “blahblah” on ‘Reviews’
+Then I should be on ‘Review Detail’ of the review
+And I should see ‘Username’ and other brief description of the writer of “blahblah”
+And I should see ‘Num. of likes this review’
+And I should see full contents of “blahblah”
+
+9.
+As a graduate student of a university,
+I want to add ‘like’ to certain reviews
+so that I recommend the review to other users and signal the writer that I appreciated his/her review
+
+Acceptance test
+Feature: Users can ‘like’ reviews on papers
+Scenario: ‘Like’ reviews on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+Then I should see ‘Reviews’ about paper “A”
+When I press “good comment” on ‘Reviews’
+Then I should be on ‘Review Detail’ of the review
+And I should see ‘Num. of likes this review’ is ‘93’
+When I press ‘Likes’
+Then I should see ‘Num. of likes this review’ is ‘94’ (if other users don’t like at the same time)
+
+10. 
+As a student majoring in Physics,
+I want to ‘unlike’ the certain reviews that I liked before
+so that I can let others stop thinking I like it
+
+Acceptance test
+Feature: Users can cancel their likes on some reviews
+Scenario: Unlike the review, “WOW”
+Given I am on ‘Review Detail’ of “WOW”
+And “WOW” gets 14 likes
+When I press ‘Unlike’ button
+Then I should see ‘Like’ button
+And the number of likes on “WOW” should be 13
+
+11.
+As a professor,
+I want to reply certain reviews on the certain paper
+so that I give some rebuttal about it
+
+Acceptance test
+Feature: Users can reply to reviews on papers
+Scenario: Reply reviews on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+Then I should see ‘Reviews’ about paper “A”
+When I press “bad comment” on ‘Reviews’
+Then I should be on ‘Review Detail’ of the review
+And I should see full contents of “bad comment”
+When I type my reply in textarea of ‘Reply’
+And I press ‘Reply’
+And I should see the reply I added on ‘Replies’ of ‘Review Detail’
+
+12.
+As a professor,
+I want to edit my reply on the certain review
+so that I can fix my typo
+
+Acceptance test
+Feature: Users can edit to reviews on papers
+Scenario: Reply reviews on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+Then I should see ‘Reviews’ about paper “A”
+When I press “bad comment” on ‘Reviews’
+Then I should be on ‘Review Detail’ of the review
+And I should see ‘Replies’ of “bad comment”
+And I should see “my rply” on ‘Replies’
+When I press ‘Edit’ of “my rply”
+Then ‘Edit Reply’ popup should be opened
+And I should see “my rply” in textarea of the reply
+When I type “my reply” in the textarea of the reply
+And I press ‘Edit’
+Then ‘Edit Reply’ popup should be closed
+And I should see “my reply” on ‘Replies’
+
+13.
+As a professor,
+I want to delete my reply on the certain review
+so that the writer of the review doesn’t feel bad
+
+Acceptance test
+Feature: Users can edit to reviews on papers
+Scenario: Reply reviews on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+Then I should see ‘Reviews’ about paper “A”
+When I press “bad comment” on ‘Reviews’
+Then I should be on ‘Review Detail’ of the review
+And I should see ‘Replies’ of “bad comment”
+And I should see “hurtful reply” on ‘Replies’
+When I press ‘Delete’ of “hurtful reply”
+And I should not see “hurtful reply” on ‘Reviews’
+
+### Add a paper to collections (Sprint 3)
+14.
+As a undergraduate writing graduate paper,
+I want to add some papers to one of my collections
+so that I store papers about the topic in organized way
+
+Acceptance test
+Feature: Users can add papers to their collections
+Scenario: Add paper “paper about computers” to the collection “computers”
+Given I am on ‘Paper Page’ of the paper “paper about computers”
+When I press ‘Add to Collection’
+Then ‘Scrap popup’ should be opened
+And I should see the list of collections I have
+When I press “computer” collection
+Then I should see the message “Scrap to ‘computers’ completed!” instead of the list of collections
+When I press ‘Return to the paper’ (surely I can press ‘Check my Collection’)
+Then ‘Scrap popup’ should be closed
+
+15.
+As a graduate student,
+I want to add a paper to a new collection
+so that I start to store papers with topic in which I am newly interested thanks to the paper.
+
+Acceptance test
+Feature: Users can add papers to newly added collection
+Scenario: Add paper “Generative grammar” to newly added collection “Linguistics”
+Given I am on ‘Paper Page’ of the paper “paper about computers”
+When I press ‘Add to Collection’
+Then ‘Scrap popup’ should be opened
+And I should see the list of collections I have
+When I press ‘New Collection’
+Then I should see ‘New Collection popup’
+When I fill  ‘Name’ as “Linguistics” and type ‘Description’ of the collection
+And I press ‘Confirm’
+Then ‘New Collection popup’ should be closed
+and I should see the message “Scrap to ‘Linguistics’ completed!” instead of the list of collections
+When I press ‘Check my collection’ (surely I can press ‘Return to the paper’)
+Then ‘Scrap popup’ should be closed
+And I should be on ‘Collection’ of the “Linguistics” collection
+And I should see the paper “Generative grammar” is the only item of ‘Paper List’
+
+## Iteration Plan
+At sprint 2, writing ‘Design and Planning Document’, we will design tables of users and papers and start to implement features about ‘Sign Up’, ‘Sign In’, ‘Profile Page’, and the frame of ‘Main Page’ on the division of labor.
+
+Plans after sprint 2 are written next to subtitles of features in the user story section, so see the above please for more details. The user story could also be updated when a new feature should be added. 
+
+
+# User Interface Requirements
+## Overall UI and Storyboard
+![UI_draft_3_2](https://user-images.githubusercontent.com/35535636/66252603-8a216380-e798-11e9-96c3-691cc0666ad1.png)
+
+## Detailed UI
+### 1_1-Intro
+![1_1-Intro](https://user-images.githubusercontent.com/35535636/66252604-8e4d8100-e798-11e9-9f18-a84c837f210c.jpg)
+### 1_2-Signup
+![1_2-Signup](https://user-images.githubusercontent.com/35535636/66252607-91e10800-e798-11e9-818c-896938726f75.jpg)
+### 1_3-Signin
+![1_3-Signin](https://user-images.githubusercontent.com/35535636/66252608-91e10800-e798-11e9-9fe0-141cd6a201ec.jpg)
+### 2_1-main-main
+![2_1-main-main](https://user-images.githubusercontent.com/35535636/66252609-92799e80-e798-11e9-9e1d-c4580e3d33e1.jpg)
+### 2_2-main-history
+![2_2-main-history](https://user-images.githubusercontent.com/35535636/66252610-92799e80-e798-11e9-8947-5e7e3f36f216.jpg)
+### 2_3-search
+![2_3-search](https://user-images.githubusercontent.com/35535636/66252611-92799e80-e798-11e9-8155-adcf45b5ea07.jpg)
+### 2_4-save-1
+![2_4-save-1](https://user-images.githubusercontent.com/35535636/66252614-93123500-e798-11e9-9672-ea2a1c1ae970.jpg)
+### 2_4-save-2
+![2_4-save-2](https://user-images.githubusercontent.com/35535636/66252615-93123500-e798-11e9-9c59-92e697158c8c.jpg)
+### 3_1-profile-my
+![3_1-profile-my](https://user-images.githubusercontent.com/35535636/66252616-93aacb80-e798-11e9-9560-754870df1fee.jpg)
+### 3_2-profile-user
+![3_2-profile-user](https://user-images.githubusercontent.com/35535636/66252618-93aacb80-e798-11e9-8bcf-ffa6141baf9c.jpg)
+### 4_1-detail-1
+![4_1-detail-1](https://user-images.githubusercontent.com/35535636/66252619-94436200-e798-11e9-8112-f3ac2ef76b6f.jpg)
+### 4_2-detail-review-1
+![4_2-detail-review-1](https://user-images.githubusercontent.com/35535636/66252620-94436200-e798-11e9-9afe-83b8ebf9d779.jpg)
+### 4_2-detail-review-2
+![4_2-detail-review-2](https://user-images.githubusercontent.com/35535636/66252621-94dbf880-e798-11e9-8b7d-a61074306bd3.jpg)
+### 4_2-detail-review-3
+![4_2-detail-review-3](https://user-images.githubusercontent.com/35535636/66252622-94dbf880-e798-11e9-8da3-5c429413310d.jpg)
+### 4_2-detail-review-4
+![4_2-detail-review-4](https://user-images.githubusercontent.com/35535636/66252623-94dbf880-e798-11e9-8cfb-0d47d116afdb.jpg)
+### 4_2-detail-review-5
+![4_2-detail-review-5](https://user-images.githubusercontent.com/35535636/66252624-95748f00-e798-11e9-9a47-05e01c9b6df4.jpg)
+### 5_1-colletion-detail
+![5_1-colletion-detail](https://user-images.githubusercontent.com/35535636/66252625-95748f00-e798-11e9-9a1e-0f222bddcdcc.jpg)
+### 5_1-colletion
+![5_1-colletion](https://user-images.githubusercontent.com/35535636/66252626-95748f00-e798-11e9-9898-3154fb090283.jpg)
+### 5_3-invite
+![5_3-invite](https://user-images.githubusercontent.com/35535636/66252627-960d2580-e798-11e9-9372-a6a2d8b0011c.jpg)
