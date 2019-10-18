@@ -6,4 +6,4 @@
 # PapersFeed: Design and Planning
 [System Architecture](https://github.com/swsnu/swpp2019-team3/wiki/System-Architecture)
 
-[Implementation Pland and Testing Plan](https://github.com/swsnu/swpp2019-team3/wiki/Implementation-Plan-and-Testing-Plan)
+[Implementation Plan and Testing Plan](https://github.com/swsnu/swpp2019-team3/wiki/Implementation-Plan-and-Testing-Plan)
