@@ -21,7 +21,7 @@ Every member should take charge of tasks properly based on their difficulties an
 | Collection List | Show & Manage Collection List(+ create) | 2 | 1 | 3 | Jihyo | |
 | Collection List | Divide Collection List into shared/ not-shared | 1 | 0.5 | 5 | Davin | |
 | Collection Detail | Show the information of a collection | 2 | 1 | 3 | Davin | |
-| Collection Edit | Edit the status of collection | 2 | 1 | 3 | | Davin |    |
+| Collection Edit | Edit the status of collection | 2 | 1 | 3 | Davin |      |
 | Collection Detail | Manage a shared collection(memebers) | 3 | 1 | 5 | Jihyo | implementing ownership & membership |
 | Profile | Show profile of a user | 2 | 1   | 2      | Jihyo    |           |
 | Profile Edit | Edit profile of a user | 3 | 1 | 4   | Jihyo    | handling images |
