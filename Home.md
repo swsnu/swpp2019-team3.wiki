@@ -1,4 +1,4 @@
-# Welcome to the PapersFeed(swpp2019-team3) wiki!
+# Welcome to the PapersFeed wiki!
 
 ## [Proposal](https://github.com/swsnu/swpp2019-team3/wiki/Proposal)
 ***
