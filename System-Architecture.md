@@ -124,4 +124,4 @@ This is the model diagram of PapersFeed. 'Field Type' is based on Django.(EnumFi
 ## Controller
 Controller design of PapersFeed is as follows. In some View, we simplified Model and Controller because users can interact(like/unlike, follow/unfollow, etc.) with the card format of a paper, review, collection, or user in various pages. Also as you can see, meta information of a single paper is stored in multiple models. So in many times Paper Model is referred, it actually means not only Paper itself, but also PaperKeyword, PaperAuthor, PaperPublication, Reference, and so on.
 
-<img width="276" alt="스크린샷 2019-10-19 11 55 55" src="https://user-images.githubusercontent.com/35535636/67136926-bfce4e00-f268-11e9-9489-1769ef3747c5.png">
+<img width="339" alt="스크린샷 2019-10-19 15 24 09" src="https://user-images.githubusercontent.com/35535636/67138866-8a375e00-f284-11e9-9a7d-9261a3af392c.png">
