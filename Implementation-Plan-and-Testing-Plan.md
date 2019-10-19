@@ -5,10 +5,12 @@
 
 > Rev. 0.20 2019-10-19 - modify and add some sentences
 
-# Implementation Plan
-The implementation plan of team 3 is to make progress on Papersfeed sprint by sprint. In the early stage of the web development, our focus would be on the tasks which is required for our service, has no dependency on other tasks, and has no need for accumulated data. The features which needs a lot of preparation or optional functions would be gradually implemented after that. The specified tasks for this implementation plan are based on pages according to user stories.
+> Rev. 0.30 2019-10-19 - edit minor details
 
-The basic features to implement at sprint 2~3 are Sign In/Up, Sidebar and Header for all pages, Profile Page, Paper Detail Page (at sprint 2) and Review related Pages, Collection Page and Search Page (at sprint 3) except complicated functions such as shared collection or elastic search. These functions would be completed with other challenging tasks before sprint 6. And at that stage, all of the features would be checked and tested once again for stable web service.
+# Implementation Plan
+The implementation plan of team 3 is to make progress on Papersfeed sprint by sprint. In the early stage of the web development, our focus would be on the tasks which is required for our service, has no dependency on other tasks, and has no need for accumulated data. The features which need a lot of preparation or optional functions would be gradually implemented after that. The specified tasks for this implementation plan are based on pages according to user stories.
+
+The basic features to implement at sprint 2~3 are Sign In/Up, Sidebar and Header for all pages, Profile Page, Paper Detail Page (at sprint 2) and Review related Pages, Collection Page and Search Page (at sprint 3) except complicated functions such as shared collection or elastic search. These functions would be completed with other challenging tasks before sprint 6. And at that stage, all of the features would be checked and tested once again for the stable web service.
 
 Every member should take charge of tasks properly based on their difficulties and the expected time for them. Page views, components, actions and reducers are required for the frontend, and models and related apis are required for the backend. Also, the member in charge of each task should share information about her/his progress with others. More details of implementation plan are as follows. We can modify our plan depending on the situation or add some works for features with low priority but mentioned in the proposal(such as Study group and Paper management support).
 
@@ -41,11 +43,11 @@ Every member should take charge of tasks properly based on their difficulties an
 
 # Testing Plan
 ## Unit Testing
-It is necessary to implement enough unit tests to prevent new codes from ruining the whole program and facilitate web-development  as a team project. Unit Tests of Papersfeed would be divided into two primary parts: backend and frontend.  At both parts, tests should be focuses on each of modules/classes and carried out until the test coverage of each files reaches more than 80%.
-For backend testing, Unittest, one of  python standard library modules would be used. It could provide a rich set of tools for tests, such as test case, test suite, or test runner. Also, we would apply Jest and Enzyme to frontend unit tests. Jest is a  test framework for JavaScript, providing Snapshot test, mocks, spies and so on and Enzyme is a test library of React, especially useful for DOM Rendering.
+It is necessary to implement enough unit tests to prevent new codes from ruining the whole program and facilitate web-development as a team project. Unit Tests of Papersfeed would be divided into two primary parts: backend and frontend.  At both parts, tests should be focused on each of modules/classes and carried out until the test coverage of each files reaches more than 80%.
+For backend testing, Unittest, one of  python standard library modules would be used. It could provide a rich set of tools for tests, such as test case, test suite, or test runner. Also, we would apply Jest and Enzyme to frontend unit tests. Jest is a test framework for JavaScript, providing Snapshot test, mocks, spies and so on and Enzyme is a test library of React, especially useful for DOM Rendering.
 
 ## Functional Testing
 Functional Tests are conducted at the level of a few methods or classes. We could see if a specific functional requirement is fulfilled well using some methods and classes. So, the important features of Papersfeed, including apis would be mainly tested at this stage by the help of Python unittest, Jest and Enzyme.
 
 ## Acceptance & Integration Testing
-Our focus in the stage of Acceptance & Integration Testing is to test more realistic interfaces of this web service instead of using mocks. Cucumber would be used for the acceptance testing to test the user stories written at Sprint 1 and kept updated. Also, Travis CI could help the integration Testing by providing continuous integration tests automatically.
+Our focus in the stage of Acceptance & Integration Testing is to test more realistic interfaces of this web service instead of using mocks. Cucumber would be used for the acceptance testing to test the user stories written at Sprint 2 and kept updated. Also, Travis CI could help the integration Testing by providing continuous integration tests automatically.
