@@ -1,11 +1,13 @@
-2019/10/19, version 0.30
+2019/10/19, version 0.40
 
 ### Document Revision History
 > Rev. 0.10 2019-10-19 - beta version
 
 > Rev. 0.20 2019-10-19 - slightly change order of View, add Controller
 
-> Rev. 0.30 2019-10-19 - add image of entire System Architecture
+> Rev. 0.30 2019-10-19 - add image of overall system architecture
+
+> Rev. 0.40 2019-10-19 - add updated UI design
 
 # System Architecture
 The overall system architecture of PapersFeed is represented as follows. It consists of two main components: frontend and backend. Deployment components like database and servers are included as well. Especially, we will use Microsoft Azure services and apply some ML features for recommendation to users and extracting keywords from abstracts of papers.
@@ -18,6 +20,10 @@ This is the model diagram of PapersFeed. 'Field Type' is based on Django.(EnumFi
 ![Models](https://user-images.githubusercontent.com/35535636/67124083-ba531280-f22c-11e9-8570-bcc59de3dc98.png)
 
 ## View
+Overall user interface for view design is as follows.
+
+![UI_draft_3_5](https://user-images.githubusercontent.com/35535636/67140104-25830000-f292-11e9-8a7a-d24c126b951a.png)
+
 **1. Intro Page('/')**
 - The page where a user meets PapersFeed for the first time.
 - Simple description for PapersFeed and two buttons, 'sign_up' and 'sign_in'.
