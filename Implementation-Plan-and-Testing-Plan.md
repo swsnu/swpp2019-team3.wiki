@@ -2,6 +2,7 @@
 
 ### Document Revision History
 > Rev. 0.10 2019-10-19 - beta version
+
 > Rev. 0.20 2019-10-19 - modify and add some sentences
 
 # Implementation Plan
