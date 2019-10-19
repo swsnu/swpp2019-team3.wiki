@@ -1,8 +1,8 @@
 2019/10/19, version 0.20
 
 ### Document Revision History
-Rev. 0.10 2019-10-19 - beta version
-Rev. 0.30 2019-10-19 - add images of frontend components and relations
+- Rev. 0.10 2019-10-19 - beta version
+- Rev. 0.20 2019-10-19 - add images of frontend components and relations
 
 # Design Details
 ## Frontend Design
