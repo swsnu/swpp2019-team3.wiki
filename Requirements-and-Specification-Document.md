@@ -1,8 +1,11 @@
-2019/10/05, version 1.01
+2019/10/19, version 1.10
 
 ### Document Revision History
-- Rev. 1.00 2019-10-05 - initial version
-- Rev. 1.01 2019-10-05 - minor changes in format of user stories for readability
+> Rev. 1.00 2019-10-05 - initial version
+
+> Rev. 1.01 2019-10-05 - minor changes in format of user stories for readability
+
+> Rev. 1.10 2019-10-19 - update UI design(equal to that of System Architecture)
 
 
 
@@ -139,7 +142,7 @@ And I should see collections with keywords or a name related to “Machine Learn
 Exception (1): search input is empty
 ```
 
-4
+**4**
 ```
 As a researcher,
 I want to find my co-worker in PapersFeed
@@ -1223,7 +1226,7 @@ Plans after sprint 2 are written next to subtitles of features in the user story
 
 # User Interface Requirements
 ## Overall UI and Storyboard
-![UI_draft_3_2](https://user-images.githubusercontent.com/35535636/66252603-8a216380-e798-11e9-96c3-691cc0666ad1.png)
+![UI_draft_3_5](https://user-images.githubusercontent.com/35535636/67140104-25830000-f292-11e9-8a7a-d24c126b951a.png)
 
 ## Detailed UI
 ### 1_1-Intro
