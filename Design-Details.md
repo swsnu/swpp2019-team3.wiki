@@ -1,0 +1,452 @@
+2019/10/19, version 0.10
+
+### Document Revision History
+Rev. 0.10 2019-10-19 - beta version
+
+# Design Details
+## Frontend Design
+
+
+### Frontend Components
+
+
+### Frontend Algorithms - Components
+
+**1. intro**
+ - clickSignupHandler(): Open 'Sign Up' popup.
+ - clickSigninHandler(): Open 'Sign In' popup.
+
+**2. sign_up**
+ - onSignUpSubmit(user_id: string, user_pw: string): Call signUpRequest of Auth Redux to add new user to PapersFeed DB.
+
+**3. sign_in**
+ - onSignInSubmit(user_id: string, user_pw: string): Call signInRequest of Auth Redux for signing in.
+
+**4. main**
+
+**4-1. subscription**
+- onGetSubscriptions : call get_all_subscriptions of Subscribe Redux to get subscription items.
+
+**5. upper_bar**
+- clickLogoHandler(): Redirect to main page.
+- clickNotificationHandler(): Set a flag state which decides to render Notification component.
+- clickUpperBarProfileHandler(): Set a flag state which decides to render Notification component.
+- clickSearchButtonHandler(search_keyword: string): Call setSearchKeyword of Search Redux to search papers, collections and users for the string user entered, then redirect to ‘Search Result Page’.
+***
+- onGetProfileImage(): Call getUserByUserId of user_redux to get the profile image of current user. Called by componentDidMount. 
+
+**5-1. notification**
+- onGetNotifyItem(notify_id: string): Call getNotifyItem of Notify Redux, then redirect to the source of each item of ‘notify_list’.
+- onGetNotifications(): Call getNotifyList of Notify Redux to get every active notification. Called by componentDidMount.
+
+**5-2. my_account**
+- clickMyProfileHandler(user_id: string): redirect to the ‘Profile Detail Page’ of the user.
+***
+- onSignOut(): Call ‘signOut’ to process signing out then redirect to ‘Intro Page’.
+
+**6. search_result**
+- clickPaperTabHandler(): Change to the tab showing the search result for papers.
+- clickCollectionTabHandler(): Change to the tab showing the search result for collections.
+- clickPeopleTabHandler(): Change to the tab showing the search result for the other users.
+***
+- onGetSearchPaperResult(search_keyword: string): Call getPaperSearchResults in Search Redux. Called by componentDidMount.
+- onGetSearchCollectionResult(search_keyword: string): Call getCollectionSearchResults of Search Redux. Called by componentDidMount.
+- onGetSearchPeopleResult(search_keyword: string): Call getProfileSearchResults of Search Redux. Called by componentDidMount.
+
+**7. side_bar**
+- clickHistoryHandler : Redirect to ‘History Page’. 
+- clickSubscriptionHandler : Redirect to ‘Main Page’.
+- clickMyCollectionsHandler : Redirect to ‘Collection Page’.
+
+**8. profile_detail**
+- _Condition_
+  - If a user is the owner of the profile page, there should be the 'edit' button. Otherwise, there should be the 'follow'/'unfollow' button.
+  - If the user follows the owner, there should be unfollow button and if the user does not follow the owner, there should be follow button.
+***
+- clickFollowerListHandler():  Redirect to ‘Follower List Page’.
+- clickFollowingListHandler(): Redirect to ‘Following List Page’.
+- clickEditHandler(): Redirect to ‘Profile Edit Page’.
+- clickFollowHandler(): Change the follow status between the user and the owner of the profile by calling onAddFollower and onAddFollowing of ProfileDetail.
+- clickUnfollowHandler(): Change the follow status between the user and the owner of the profile by calling onRemoveFollower and onRemoveFollowing of ProfileDetail.
+- clickCollectionHandler(): Show the list of collections created by the owner by calling onGetCollections of ProfileDetail.
+- clickReviewHandler():Show the list of reviews created by the owner by calling onGetReviews of ProfileDetail.
+***
+- onGetCollections(user_id:number): Call getCollectionsByUserId of Collection Redux to get the list of collections created by the owner of the profile. Called by componentDidMount.
+- onGetReviews(user_id:number): Call getReviewsByUserId of Review Redux to get the list of reviews written by the owner of the profile.
+- onGetProfile(user_id:number): Call getUserByUserId of User Redux to get the information about the owner of the profile page. Called by componentDidMount.
+- onGetFollowers(user_id:number): Call getFollowersByUserId of User Redux to get the list of followers of the owner of the profile page. Called by componentDidMount.
+- onGetFollowings(user_id:number ): Call getFollowingsByUserId of User Redux to get the list of followings of the owner of the profile page. Called by componentDidMount.
+- onAddFollower(user_id:number, user_id:number): Call ‘addUserFollower’ of User Redux to add the current user to the list of followers of the owner of the profile page.
+- onAddFollowing(user_id:number, user_id:number): Call ‘addUserFollowing’ of User Redux to add the owner of the profile page  to the list of followers of the user.
+- onRemoveFollower(user_id:number, user_id:number): Call ‘removeUserFollower’ of User Redux to remove the current user from the list of followers of the owner of the profile page.
+- onRemoveFollowing(user_id:number, user_id:number): Call ‘removeUserFollowing’ of User Redux to remove the owner of the profile page from the list of followings of the user.
+
+**9. follower_list**
+- clickUserHandler(user_id: number): Redirect to 'Profile Page' of the selected user.
+
+**10. following_list**
+- clickUserHandler(user_id: number): Redirect to 'Profile Page' of the selected user.
+ 
+**11. profile_edit**
+- clickPhotoChangeHandler(): Open ‘Browse File’ popup so that user can choose one of the photos in the Paperfeed DB.
+- clickApplyHanlder(): Call onSetUserProfile of ProfileEdit and redirect to ‘Profile Page’. 
+***
+- onSetUserProfile(user_id: number, description: string, photo_id: number): Call setUserProfile of User Redux to apply changes on the user’s profile.
+
+**12. paper_detail**
+- _Condition_
+  - If a user likes the paper, there should be unlike button. If a user does not like the paper, there should be ‘like’ button.
+***
+- clickAddToCollectionHandler(): open ‘Paper Add To Collection’ popup.
+- clickAddReviewHandler(): Redirect to ‘Review Create Page’.
+- clickLikeHandler(): Change the ‘like’ status between the current user and the selected paper by calling onAddPaperLike of PaperDetail.
+- clickUnlikeHandler(): Change the ‘like’ status between the current user and the selected paper by calling onRemovePaperLike of PaperDetail.
+***
+- onGetPaper(paper_id:number): Call getPaper of Paper Redux to get the information about the paper. Called by componentDidMount.
+- onGetReviews(review_id:number): Call getReviewsByPaperId of Review Redux to get the list of reviews on the paper. Called by componentDidMount.
+- onAddPaperLike(user_id:number, paper_id:number): Call addPaperLike of Paper Redux to add the user to the list of users who like the paper.
+- onRemovePaperLike(user_id: number, paper_id:number): Call removePaperLike of Paper Redux to remove the user from the list of users who like the paper.
+- onGetPaperLikeCount(paper_id:number): Call getLikesCount of Paper Redux to get the number of users who like the paper. Called by componentDidMount.
+- onGetPaperIsLiked(paper_id:number, user_id:number): Call getIsLiked of Paper Redux to check if the user likes the paper or not. Called by componentDidMount.
+- onConsumePaper(paper_id: number, user_id: number): Call consumePaper of Paper Redux to log the user viewed the paper. 
+
+**12-1. paper_add_to_collection**
+- clickDoneHandler(paper_id:number, collection_id:number): If the user chooses one of the existing collections, call onAddPaper of PaperAddToCollection to add the paper to one of the existing collection. If the user fills 
+'new_collection' input area and chooses to make a new collection, call onMakeNewCollection of PaperAddToCollection to make a new collection and add the paper to the new collection. Redirect to the related ‘Paper Detail Page’ or ‘Collection Detail Page’ depending on the choice from the user.
+***
+- onGetCollections(user_id): Call getCollectionsByUserId of Collection Redux to get the list of collections the user created. Called by componentDidMount.
+- onAddPaper(paper_id:number, collection_id:number): Call addCollectionPapers of Collection Redux to add the selected paper to the selected collection.
+- onMakeNewCollection(collection_name:string, paper_id:number): Call makeNewCollection of Collection Redux to make a new collection including the selected paper.
+
+**13. review_create**
+- clickAddHandler(): Call onMakeReview of ReviewCreate to post a new review.
+***
+- onMakeNewReview(content: string, title: string): Call makeNewReview of Review Redux to save the new review and redirect to ‘Review Detail Page’ of the review.
+ 
+**14. review_detail**
+- __Condition__
+  - If a user is the author of the review, there should be ‘edit’ and ‘delete’ button. Otherwise, they shouldn’t. 
+  - If a user likes the review, there should be unlike button and if a user does not like the review, there should be like button.
+***
+- clickLikeButtonHandler(): Call onAddReviewLike of ReviewDetail to change the like status between the user and the review.
+- clickUnlikeButtonHandler(): Call onRemoveReviewLike of ReviewDetail to change the like status between the current user and the review.
+- clickEditButtonHandler(): Redirect to ‘Review Edit Page’ of the selected review.
+- clickDeleteButtonHandler(): Call onDeleteReview of ReviewDetail to delete the selected review and redirect to ‘Paper Detail Page’ of the related paper.
+- clickReplyAddButtonHandler(): Call onMakeNewReply of ReviewDetail to add a reply and show the newly created reply.
+***
+- onGetReview(review_id:number): Call getReview of Review Redux to get the information about the review. Called by componentDidMount.
+- onGetReplies(review_id:number): Call getRepliesByReviewId of Review Reply Redux to get the list of replies on the review. Called by componentDidMount.
+- onGetReviewLikesCount(review_id:number): Call getReviewLikesCount of Review Reply Redux to get the number of likes the review gets. Called by componentDidMount.
+- onGetReviewIsLiked(review_id: number, user_id:number): Call getReviewIsLiked of Review Reply Redux to check if the user likes the review or not. Called by componentDidMount.
+- onAddReviewLike(review_id: number, user_id: number): Call addReviewLike of Review Reply Redux to add the current user to the list of the users who like the review. 
+- onRemoveReviewLike(review_id: number, user_id: number): Call removeReviewLike of Review Reply Redux to remove the current user from the list of the users who like the review. 
+- onMakeNewReply(content: string): Call makeNewReply of Review Reply Redux to add a new reply.
+- onDeleteReview(review_id:number): Call deleteReview of Review Redux to delete the review.
+- onConsumeReview(review_id: number, user_id: number): Call consumeReview of Review Redux to log the user viewed the paper. 
+
+**15. review_edit**
+- clickAddHandler(): Call onSetReviewContent of ReviewEdit to apply changes on review and redirect to ‘Review Detail Page’ of the review.
+***
+- onSetReviewContent(title: string, content: string): Call setReviewContent of Review Redux to save the change on the selected review.
+ 
+**16. collection**
+- clickAllButtonHandler(): Change to the tab showing all collections.
+- clickSharedButtonHandler(): Change to the tab showing the collections of which the user is not the only member.
+- clickCollectionHandler(collection_id: number): Redirect to ‘Collection Page’ of the collection.
+***
+- onGetCollections(): Call getCollectionsByUserId of Collection Redux to get the list of collections in which the user is owner or member. Called by componentDidMount.
+
+**17. collection_detail**
+- _Condition_
+  - If a user is the member of the collection, there should be ‘invite’ and ‘edit’ button. Otherwise, they shouldn’t.
+  - If a user likes the collection, there should be ‘unlike’ button and if a user does not like the collection, there should be ‘like’ button.
+***
+- clickInviteButtonHandler(): Open ‘Invite to the collection’ popup.
+- clickEditButtonHandler(): Redirect to ‘Collection Edit Page’.
+- clickPaperHandler(paper_id: number): Redirect to ‘Paper Detail Page’ of the paper.
+- clickRemovePaperButtonHandler(collection_id: number, paper_id: number): Call onRemoveCollectionPaper of CollectionDetail to remove the paper from the collection.
+- clickLikeButtonHandler(collection_id: number, user_id: number): Call onAddCollectionLike of CollectionDetail to change the like status between the user and the collection.
+- clickUnlikeButtonHandler(collection_id: number, user_id: number): Call onRemoveCollectionLike of CollectionDetail to change the like status between the user and the collection.
+***
+- onGetCollection(collection_id: number): Call getCollection of Collection Redux to get the specific collection. Called by componentDidMount.
+- onGetCollectionPapers(collection_id: number): Call getCollectionPapers of Collection Redux to get information of the papers included in the collection. Called by componentDidMount.
+- onGetCollectionReplies(collection_id: number): Call getCollectionReplies of Collection Redux to get information of the replies about the collection. Called by componentDidMount.
+- onRemoveCollectionPaper(collection_id: number, paper_id: number): Call removeCollectionPaper of Collection Redux to remove the paper from the collection.
+- onGetCollectionLikesCount(collection_id: number): Call getCollectionLikesCount of Collection Redux to get the number of likes of the collection. Called by componentDidMount.
+- onGetCollectionIsLiked(collection_id: number, user_id: number): Call getCollectionIsLiked of Collection Redux to check if the user likes the collection or not. Called by componentDidMount.
+- onAddCollectionLike(collection_id: number, user_id: number): Call addCollectionLike of Collection Redux to add the user to the list of the users who like the collection. 
+- onRemoveCollectionLike(collection_id: number, user_id: number): Call removeCollectionLike of Collection Redux to remove the user from the list of the users who like the collection. 
+
+**18. collection_invite_member**
+- clickUserHandler(user_id: number): Store the id of the selected user as a part of the state.
+- clickSearchButtonHandler(): Call onGetUsers of CollectionInviteMember to get information of the searched users, and show them instead of the previous user list.
+- clickAddMemberButtonHandler(): Call onAddCollectionMember of CollectionInviteMember and pass the user_id from clickUserHandler to it, to add the user as a member of the collection. Call getCollection to apply the change on the collection.
+- clickDoneButtonHandler(): Close this popup.
+***
+- onGetFollowings(user_id: number): Call getFollowings of User Redux to get the followings of the user and show them on ‘users’. Called by componentDidMount.
+- onGetUsers(user_name: string): Call getUsersByUserName of User Redux to get the searched users and show them on ‘users’.
+- onAddCollectionMember(collection_id: number, user_id: number): Call addCollectionMember fo Collection Redux to add the selected user to members of the collection.
+
+**19. collection_edit**
+- _Condition_
+  - If a user is the owner of the collection, there should be ‘delete_collection’ button. Otherwise, there should be ‘leave_collection’ button instead.
+  - If a user is the owner of the collection, there should be ‘transfer_ownership’ button. Otherwise, it shouldn’t.
+***
+- clickApplyButtonHandler(): Call onSetCollectionNameAndDescription of CollectionEdit and pass the name and description which the user wrote to it, to change the name and description of the collection. Redirect to ‘Collection Detail Page’ of the collection.
+- clickManageMemberButtonHandler(): Open ‘Collection Manage Member’ popup.
+- clickTransferOwnershipButtonHandler(): Open ‘Collection Transfer Ownership’ popup.
+- clickDeleteCollectionButtonHandler(): Open ‘Warning’ confirm. If the confirm is true, call onDeleteCollection of CollectionEdit to delete the collection. Redirect to ‘Collection Page’ of the user.
+- clickLeaveCollectionButtonHandler(): Open ‘Warning’ confirm. If the confirm is true, call onRemoveCollectionMember of CollectionEdit to remove the requesting user from members of the collection. Redirect to ‘Collection Page’ of the user.
+***
+- onSetCollectionNameAndDescription(name: string, description: string): Call setNameAndDescription of Collection Redux to change the name and description of the collection.
+- onDeleteCollection(collection_id: number): Call deleteCollection of Collection Redux to delete the collection.
+- onRemoveCollectionMember(collection_id: number, user_id: number): Call setMember of Collection Redux to remove the requesting user from members of the collection. 
+
+**19-1. collection_manage_member**
+- clickInviteButtonHandler(): Open ‘Invite to the collection’ popup.
+- clickRemoveMemberButtonHandler(user_id: number): Open ‘Warning’ confirm. If the confirm is true, call onRemoveCollectionMember of CollectionManageMember to remove the selected user from members of the collection.
+- clickDoneButtonHandler(): Close this popup.
+***
+- onGetCollectionMembers(collection_id: number): Call getCollectionMembers of Collection Redux to get members of the collection and show them on ‘members’. Called by componentDidMount.
+- onRemoveCollectionMember(collection_id: number, user_id: number): Call removeCollectionMember of Collection Redux to remove the selected user from members of the collection.
+
+**19-2. collection_transfer_ownership**
+- clickSetOwnerButtonHandler(user_id: number): Open ‘Warning’ confirm. If the confirm is true, call onSetCollectionOwner of CollectionTransferOwnership to change the owner of the collection. Close this popup.
+- clickCancelButtonHandler(): Close this popup.
+***
+- onGetCollectionMembers(collection_id: number): Call getCollectionMembers of Collection Redux to get information of members of the collection. Called by componentDidMount.
+- onSetCollectionOwner(collection_id: number, user_id: number): Call setOwner of Collection Redux to change the ownership of the collection.
+
+**20. history**
+- clickPapersTabButtonHandler(): Change to the tab showing ‘papers’. Show all papers which the user recently viewed.
+- clickReviewsTabButtonHandler(): Change to the tab showing ‘reviews’. Show all reviews which the user recently viewed.
+- clickPaperHandler(paper_id: number): Redirect to ‘Paper Detail Page’ of the paper.
+- clickReviewHandler(review_id: number): Redirect to ‘Review Detail Page’ of the review.
+***
+- onGetPapers(user_id: number): Call getRecentPapersByUserId of Paper Redux to get papers which the user recently viewed. Called by componentDidMount.
+- onGetReviews(user_id: number): Call getRecentReviewsByUserId of Review Redux to get reviews which the user recently viewed. Called by componentDidMount.
+
+
+### Frontend Algorithms - Subcomponents
+**1. paper**
+
+**2. review**
+
+**3. collection**
+
+**4. review_reply**
+- _Condition_
+  - If a user is the author of the reply, there should be 'edit' and 'delete' button. Otherwise, it shouldn’t.
+  - If a user likes the reply, there should be 'unlike' button. Otherwise, there should be 'like' button.
+***
+- clickReplyEditButtonHandler(): Open 'Reply Edit' popup and if the user clicks confirm, call onSetReplyContent of ReviewDetail.
+- clickReplyDeleteButtonHandler(): Call onDeleteReply of ReviewDetail.
+- clickReplyLikeButtonHandler: Call onAddReplyLike of ReviewDetail.
+- clickReplyUnlikeButtonHandler(): Call onRemoveReplyLike of ReviewDetail.
+***
+- onSetReplyContent(reply_id: number, title: string, content: string): Call setReplyContent of Review Reply Redux.
+- onDeleteReply(reply_id: number): Call deleteReply of Review Reply Redux.
+- onGetReplyLikesCount(reply_id: number): Call getReplyLikesCount of Review Reply Redux to get the number of the likes a reply gets.
+- onGetReplyIsLiked(reply_id: number, user_id: number): Call getReplyIsLiked of Review Reply Redux to check if the user likes the reply or not.
+- onAddReplyLike(reply_id: number, user_id: number): Call addReplyLike of Review Reply Redux to apply the like status of the reply.
+- onRemoveReplyLike(reply_id: number, user_id: number): Call deleteReply of Review Reply Redux to delete a reply.
+
+**5. collection_reply**
+- _Condition_
+  - If a user is the author of the reply, there should be 'edit' and 'delete' button. Otherwise, it shouldn’t.
+  - If a user likes the reply, there should be 'unlike' button. Otherwise, there should be 'like' button.
+***
+- clickReplyEditButtonHandler(): Open reply edit popup and if the user clicks confirm, call onSetReplyContent of reviewDetail of reviewDetail.
+- clickReplyDeleteButtonHandler(): Call onDeleteReply of reviewDetail.
+- clickReplyLikeButtonHandler: Call onAddReplyLike of reviewDetail.
+- clickReplyUnlikeButtonHandler(): Call onRemoveReplyLike of reviewDetail.
+***
+- onSetReplyContent(reply_id: number, title: string, content: string): Call setReplyContent of Collection Reply Redux.
+- onDeleteReply(reply_id: number): Call deleteReply of Collection Reply Redux.
+- onGetReplyLikesCount(reply_id: number): Call getReplyLikesCount of Collection Reply Redux to get the number of the likes a reply gets.
+- onGetReplyIsLiked(reply_id: number, user_id: number): Call getReplyIsLiked of Collection Reply Redux to check if the user likes the reply or not.
+- onAddReplyLike(reply_id: number, user_id: number): Call addReplyLike of Collection Reply Redux to apply the like status of the reply.
+- onRemoveReplyLike(reply_id: number, user_id: number):  Call deleteReply of Collection Reply Redux to delete a reply.
+
+**6. user**
+
+**7. user_row**
+- _Condition_
+  - If UserRow is in the CollectionInviteMember, there should be addCollectionMemberButton. Otherwise, it shouldn’t.
+  - If UserRow is in the CollectionManageMember, there should be removeCollectionMemberButton. Otherwise, it shouldn’t.
+  - If UserRow is in the CollectionTransferOwnership, there should be setCollectionOwnerButton. Otherwise, it shouldn’t.
+
+**8. profile_summary**
+
+**9. notify_item**
+
+**10. subscribe_item**
+
+**11. paper_card**
+- _Condition_
+  - If PaperCard is in the CollectionEdit and a user is the member of the collection, there should be ‘remove_collection_paper’ button. Otherwise, there should be ‘add_collection_paper’ button instead.
+  - If a user likes the paper, there should be ‘unlike’ button. Otherwise, there should be ‘like’ button.
+***
+- clickPaperCardContentHandler(paper_id: number): Redirect to ‘Paper Detail Page’ of the selected paper
+- clickPaperCardLikeHandler(paper_id: number, user_id: number): Change the like status between the user and the paper by calling onAddPaperLike of PaperCard.
+- clickPaperCardUnlikeHandler(paper_id: number, user_id: number): Change the like status between the user and the paper by calling onRemovePaperLike of PaperCard.
+- clickPaperCardReviewsButtonHanlder(paper_id: number): Redirect to ‘Paper Detail Page’ of the selected paper and go to the ‘reviews’ area.
+- clickAddCollectionPaperButtonHandler(): open ‘Adding to Collection’ popup.
+***
+- onAddPaperLike(paper_id: number, user_id: number): Call addPaperLike of Paper Redux to add the user to the list of users who like the paper.
+- onRemovePaperLike(paper_id: number, user_id: number): Call removePaperLike of Paper Redux to remove the user from  the list of users who like the paper.
+- onGetPaperLikesCount(paper_id: number): Call getPaperLikesCount of Paper Redux to get the number of likes the paper gets. Called by componentDidMount.
+- onGetPaperIsLiked(paper_id: number, user_id: number): Call getPaperIsLiked of Paper Redux to check if the user likes the paper or not. Called by componentDidMount.
+
+**11-1. paper_card_content**
+
+**11-2. paper_card_keyword**
+- onSearchPaperCardKeyword(keyword : string): Redirect to 'Search Result Page', passing the keyword to its search keyword.
+
+**12. review_card**
+- _Condition_
+  - If a user likes the review, there should be ‘unlike’ button. Otherwise, there should be ‘like’ button.
+***
+- clickReviewCardContentHandler(review_id: number):  Redirect to ‘Review Detail Page’ of the selected review.
+- clickReviewCardLikeHandler(review_id: number, user_id: number): Change the like status between the user and the review by calling onAddReviewLike of ReviewCard.
+- clickReviewCardUnlikeHandler(review_id: number, user_id: number): Change the like status between the user and the review by calling onRemoveReviewLike of ReviewCard.
+- clickReviewCardRepliesButtonHanlder(review_id: number): Redirect to ‘Review Detail Page’ of the selected review and go to the ‘replies’ area.
+***
+- onAddReviewLike(review_id: number, user_id: number): Call addReviewLike of Review Redux to add the user to the list of users who like the review.
+- onRemoveReviewLike(review_id: number, user_id: number): Call removeReviewLike of Review Redux to remove the user from the list of users who like the review.
+- onGetReviewLikesCount(review_id: number): Call getReviewLikesCount of Review Redux to get the number of likes the review gets. Called by componentDidMount.
+- onGetReviewIsLiked(review_id: number, user_id: number): Call getReviewIsLiked of Review Redux to check if the user likes the review or not. Called by componentDidMount.
+
+**12-1. review_card_content**
+
+
+**13. collection_card**
+- _Condition_
+  - If a user is the member of the collection, there should be ‘invite’ and ‘edit’ button. Otherwise, they shouldn’t.
+  - If a user likes the collection, there should be ‘unlike’ button. Otherwise, there should be ‘like’ button.
+***
+- clickCollectionCardContentHandler(collection_id: number): Redirect to ‘Collection Detail Page’ of the selected collection.
+- clickCollectionCardLikeHandler(collection_id: number, user_id: number): Change the like status between the user and the collection by calling onAddCollectionLike of CollectionCard.
+- clickCollectionCardUnlikeHandler(collection_id: number, user_id: number): Change the like status between the user and the collection by calling onRemoveCollectionLike of CollectionCard.
+- clickCollectionCardRepliesButtonHanlder(collection_id: number): Redirect to ‘Collection Detail Page’ of the selected collection and go to the ‘replies’ area.
+***
+- onAddCollectionLike(collection_id: number, user_id: number): Call addCollectionLike of Collection Redux to add the user to the list of users who like the collection.
+- onRemoveCollectionLike(collection_id: number, user_id: number): Call removeCollectionLike of Collection Redux to remove the user from the list of users who like the collection.
+- onGetCollectionLikesCount(collection_id: number): Call getCollectionLikesCount of Collection Redux to get the number of likes the collection gets. Called by componentDidMount.
+- onGetCollectionIsLiked(collection_id: number, user_id: number): Call getCollectionIsLiked of Collection Redux to check if the user likes the collection or not. Called by componentDidMount.
+
+**13-1. collection_card_content**
+
+**14. profile_card**
+- clickProfileContentHandler(target_user_id: number): redirect to the ‘Profile Detail Page’ of the selected profile.
+***
+- onProfileCardFollow(current_user_id: number, target_user_id: number): Call addUserFollower of User Redux to add the current user to the list of followers of the owner of the profile page.
+- onProfileCardUnfollow(current_user_id: number, target_user_id: number): Call removeUserFollower of User Redux to remove the current user from the list of followers of the owner of the profile page.
+
+**14-1. profile_card_content**
+
+
+
+### Frontend Algorithms - Redux
+**1. user_redux**
+- getUserByUserId(user_id: number) -> Promise<{status: number, data: User}>: Call backend api to get a user.
+- getUsersByUserName(user_name: string) -> Promise<{status: number, data: User[]>: Call backend api to get users with the matched name.
+- getFollowersByUserId(user_id: number) -> Promise<{status: number, data: User[]}>: Call backend api to get followers of a user.
+- getFollowingsByUserId(user_id: number) -> Promise<{status: number, data: User[]}>: Call backend api to get followings of a user.
+- addUserFollowing(user_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to add a new following to a user’s following list.
+- removeUserFollowing(user_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to delete a user from the following list of other user. 
+- addUserFollower(user_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to add a new follower to a user’s follower list.
+- removeUserFollower(user_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to delete a user from the follower list of other user. 
+- setUserProfile(user_id: number, description: string, photo: number) -> Promise<{status: number, data: User}>: Call backend api to apply the change on a user’s profile.
+
+**2. collection_redux**
+- makeNewCollection(user_id: number, title: string, description: string) -> Promise<{status: number, data: Collection}>: Call backend api to make a new collection.
+- getCollectionsByUserId(user_id: number) -> Promise<{status: number, data: Collection[]}>: Call backend api to get collections of a user.
+- getCollection(collection_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to get collection.
+- getCollectionPapers(collection_id: number) -> Promise<{status: number, data: Paper[]}>: Call backend api to get papers of the collection.
+- getCollectionMembers(collection_id: number) -> Promise<{status: number, data: User[]}>: Call backend api to get members of the collection.
+- getCollectionReplies(collection_id: number) -> Promise<{status: number, data: Reply[]}>: Call backend api to get replies of the collection.
+- setOwner(collection_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to change the owner of the collection.
+- setNameAndDescription(collection_id: nubmer, title: string, description: string) -> Promise<{status: number, data: Collection}>: Call backend api to to change the name and description of the collection.
+- addCollectionPaper(collection_id: number, paper_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to add the paper to the collection.
+- removeCollectionPaper(collection_id: number, paper_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to remove the paper from the collection.
+- addCollectionMember(collection_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to add the user to members of the collection.
+- removeCollectionMember(collection_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to remove the user from members of the collection.
+- deleteCollection(collection_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to delete the collection.
+- getCollectionLikesCount(collection_id: number) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like the collection.
+- getCollectionIsLiked(collection_id: number, user_id: number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the user likes the collection.
+- addCollectionLike(collection_id: number, user_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to add the user to the list of the users who like the collection.
+- removeCollectionLike(collection_id: number, user_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to remove the user from the list of the users who like the collection.
+ 
+**3. review_redux**
+- makeNewReview(paper_id: number, user_id: number, content: string) -> Promise<{status: number, data: Review}>: Call backend api to make a new review.
+- getReviewsByPaperId(paper_id: number) -> Promise<{status: number, data: Review[]}>: Call backend api to get reviews on the selected paper.
+- getReviewsByUserId(user_id: number) -> Promise<{status: number, data: Review[]}>: Call backend api to get reviews written by the selected user.
+- getRecentReviewsByUserId(user_id: number) -> Promise<{status: number, data: Review[]}>: Call backend api to get reviews which the user recently viewed.
+- getReview(review_id: number) -> Promise<{status: number, data: Review}>: Call backend api to get the selected review
+- setReviewContent(review_id:number, review_title: string, review_content: string) -> Promise<{status: number, data: Review}>: Call backend api to apply the title and content change of a review
+- addReviewLike(review_id:number, user_id:number) -> Promise<{status: number, data: Review}>: Call backend api to add the user to the list of the users who like the review.
+- removeReviewLike(review_id:number, user_id:number) -> Promise<{status: number, data: Review}>: Call backend api to remove the user from the list of the users who like the review.
+- deleteReview(review_id:number) -> Promise<{status: number, data: Review}>: Call backend api to delete the review.
+- getReviewLikesCount(review_id) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like this review.
+- getReviewIsLiked(review_id:number, user_id:number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the current user likes the review.
+- consumeReview(review_id: number, user_id: number) -> Promise<{status: number, data: Review}>: Call backend api to log the user viewed the review.
+
+**4. review_reply_redux**
+- makeNewReply(review_id: number, user_id: number, content: string) -> Promise<{status: number, data: Reply}>: Call backend api to make a new reply.
+- getRepliesByReviewId(review_id: number) -> Promise<{status: number, data: Reply}>: Call backend api to get replies related to the selected review.
+- setReplyContent(reply_id: number, content:string) -> Promise<{status: number, data: Reply}>: Call backend api to set the content of the selected reply.
+- addReplyLike(reply_id: number, user_id:number) -> Promise<{status: number, data: Reply}>: Call backend api to add the user to the list of the users who like the reply.
+- removeReplyLike(reply_id: number, user_id:number) -> Promise<{status: number, data: Reply}>: Call backend api to remove the user from the list of the users who like the reply.
+- deleteReply(reply_id: number) -> Promise<{status: number, data: Reply}>: Call backend api to delete the reply.
+- getReplyLikesCount(reply_id) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like this reply.
+- getReplyIsLiked(reply_id:number, user_id:number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the current user likes the reply.
+
+**5. collection_reply_redux**
+- makeNewReply(review_id: number, user_id: number, content: string) -> Promise<{status: number, data: Reply}>: Call backend api to make a new reply.
+- getRepliesByReviewId(review_id: number) -> Promise<{status: number, data: Reply}>: Call backend api to get replies related to the selected review.
+- setReplyContent(reply_id: number, content:string) -> Promise<{status: number, data: Reply}>: Call backend api to set the content of the selected reply.
+- addReplyLike(reply_id: number, user_id:number) -> Promise<{status: number, data: Reply}>: Call backend api to add the user to the list of the users who like the reply.
+- removeReplyLike(reply_id: number, user_id:number) -> Promise<{status: number, data: Reply}>: Call backend api to remove the user from the list of the users who like the reply.
+- deleteReply(reply_id: number) -> Promise<{status: number, data: Reply}>: Call backend api to delete the reply.
+- getReplyLikesCount(reply_id) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like this reply.
+- getReplyIsLiked(reply_id:number, user_id:number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the current user likes the reply.
+
+**6. paper_redux**
+- getPaper(paper_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to get the selected paper.
+- getRecentPapersByUserId(user_id: number) -> Promise<{status: number, data: Paper[]}>: Call backend api to get papers which the user recently viewed.
+- addPaperLike(user_id: number, paper_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to add the user to the list of the users who like the paper.
+- removePaperLike(user_id: number, paper_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to remove the user from the list of the users who like the paper.
+- getPaperLikesCount(paper_id) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like this paper.
+- getPaperIsLiked(paper_id:number, user_id:number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the current user likes the paper.
+- consumePaper(paper_id: number, user_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to log the user viewed the paper.
+
+**7. auth_redux**
+- signInRequest(user_id: string, user_pw: string) -> Promise<{status: number, data: User}>: Call backend api to log in. If the authentication succeeds, call ‘sign_in_succeed()’ and redirect to the main page. Otherwise, call ‘signInFail()’.
+- signInSucceed() -> Promise<{status: number, data: User}>: Stores the state that indicates the user has been logged in. Not supposed to be called alone, only used by ‘signInRequest’. 
+- signInFail() -> Promise<{status: number, data: User}>: Stores the state that indicates the login request has been failed. Not supposed to be called alone, only used by ‘signInRequest’.
+- signUpRequest(user_id: string, user_pw: string) -> Promise<{status: number, data: User}>: Call backend api to make a new account. If the process succeeds, call ‘signUpSucceed()’ and redirect to the main page. Otherwise, call ‘signUpFail()’.
+- signUpSucceed() -> Promise<{status: number, data: User}>: Stores the state that indicates the new user account has been made and the user has been logged in. Not supposed to be called alone, only used by ‘signInRequest’. 
+- signUpFail() -> Promise<{status: number, data: User}>: Stores the state that indicates the new user failed to make a new account. Not supposed to be called alone, only used by ‘signInRequest’. 
+- signOut(user_id: string) -> Promise<{status: number, data: User}>: Stores the state that indicates the user has been logged in and call backend api to log out.
+
+**8. notify_redux**
+- getNotifyList(user_id: string) -> Promise<{status: number, data: NotifyItem[]}>: Call backend API to get all unchecked notification items for the user.
+- getNotifyItem(notify_id: string) -> Promise<{status: number, data: NotifyItem}>: Call backend API to make a notification item as read and redirects to the source page of the item.
+
+**9. subscribe_redux**
+- getSubscriptions(user_id: string) -> Promise<{status: number, data: SubscribeItem[]}>:: Call backend API to get all subscription items for the user.
+
+**10. search_redux**
+- getPaperSearchResults(keyword: string) -> Promise<{status: number, data: PaperCard[]}>:  Call backend API to get the list of a paper search result.
+- getCollectionSearchResults(keyword: string) -> Promise<{status: number, data: CollectionCard[]}>: Call backend API to get the list of a paper search result.
+- getProfileSearchResults(keyword: string) -> Promise<{status: number, data: ProfileCard[]}>: Call backend API to get the list of a paper search result.
+- setSearchKeyword(keyword: string) -> Promise<{status: number, data: string}> : set the ‘keyword’ state in reducer as ‘keyword’ argument.
+
+### Frontend Relations
+
+
+## Backend Design
+Our backend design is based on RESTful API. But it is slightly different from the traditional principle. To get a specific object, its id is used as the parameter, not included in the path.
+
+![APIs](https://user-images.githubusercontent.com/35535636/67138209-ef865180-f27a-11e9-86dc-601c486a827d.png)
