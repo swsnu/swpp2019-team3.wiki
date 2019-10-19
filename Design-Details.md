@@ -79,7 +79,7 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - onGetReviews(user_id:number): Call getReviewsByUserId of Review Redux to get the list of reviews written by the owner of the profile.
 - onGetProfile(user_id:number): Call getUserByUserId of User Redux to get the information about the owner of the profile page. Called by componentDidMount.
 - onGetFollowers(user_id:number): Call getFollowersByUserId of User Redux to get the list of followers of the owner of the profile page. Called by componentDidMount.
-- onGetFollowings(user_id:number ): Call getFollowingsByUserId of User Redux to get the list of followings of the owner of the profile page. Called by componentDidMount.
+- onGetFollowings(user_id:number): Call getFollowingsByUserId of User Redux to get the list of followings of the owner of the profile page. Called by componentDidMount.
 - onAddFollower(user_id:number, user_id:number): Call ‘addUserFollower’ of User Redux to add the current user to the list of followers of the owner of the profile page.
 - onAddFollowing(user_id:number, user_id:number): Call ‘addUserFollowing’ of User Redux to add the owner of the profile page  to the list of followers of the user.
 - onRemoveFollower(user_id:number, user_id:number): Call ‘removeUserFollower’ of User Redux to remove the current user from the list of followers of the owner of the profile page.
