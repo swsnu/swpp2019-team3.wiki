@@ -5,6 +5,8 @@
 
 > Rev. 0.20 2019-10-19 - add images of frontend components and relations
 
+> Rev. 0.30 2019-10-19 - edit minor details
+
 # Design Details
 ## Frontend Design
 
@@ -29,7 +31,7 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 **4. main**
 
 **4-1. subscription**
-- onGetSubscriptions : call get_all_subscriptions of Subscribe Redux to get subscription items.
+- onGetSubscriptions() : call getAllSubscriptions of Subscribe Redux to get subscription items.
 
 **5. upper_bar**
 - clickLogoHandler(): Redirect to main page.
@@ -37,7 +39,7 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - clickUpperBarProfileHandler(): Set a flag state which decides to render Notification component.
 - clickSearchButtonHandler(search_keyword: string): Call setSearchKeyword of Search Redux to search papers, collections and users for the string user entered, then redirect to ‘Search Result Page’.
 ***
-- onGetProfileImage(): Call getUserByUserId of user_redux to get the profile image of current user. Called by componentDidMount. 
+- onGetProfileImage(): Call getUserByUserId of User Redux to get the profile image of current user. Called by componentDidMount. 
 
 **5-1. notification**
 - onGetNotifyItem(notify_id: string): Call getNotifyItem of Notify Redux, then redirect to the source of each item of ‘notify_list’.
@@ -79,7 +81,7 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - onGetReviews(user_id:number): Call getReviewsByUserId of Review Redux to get the list of reviews written by the owner of the profile.
 - onGetProfile(user_id:number): Call getUserByUserId of User Redux to get the information about the owner of the profile page. Called by componentDidMount.
 - onGetFollowers(user_id:number): Call getFollowersByUserId of User Redux to get the list of followers of the owner of the profile page. Called by componentDidMount.
-- onGetFollowings(user_id:number): Call getFollowingsByUserId of User Redux to get the list of followings of the owner of the profile page. Called by componentDidMount.
+- onGetFollowings(user_id:number ): Call getFollowingsByUserId of User Redux to get the list of followings of the owner of the profile page. Called by componentDidMount.
 - onAddFollower(user_id:number, user_id:number): Call ‘addUserFollower’ of User Redux to add the current user to the list of followers of the owner of the profile page.
 - onAddFollowing(user_id:number, user_id:number): Call ‘addUserFollowing’ of User Redux to add the owner of the profile page  to the list of followers of the user.
 - onRemoveFollower(user_id:number, user_id:number): Call ‘removeUserFollower’ of User Redux to remove the current user from the list of followers of the owner of the profile page.
@@ -189,7 +191,7 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 ***
 - onGetFollowings(user_id: number): Call getFollowings of User Redux to get the followings of the user and show them on ‘users’. Called by componentDidMount.
 - onGetUsers(user_name: string): Call getUsersByUserName of User Redux to get the searched users and show them on ‘users’.
-- onAddCollectionMember(collection_id: number, user_id: number): Call addCollectionMember fo Collection Redux to add the selected user to members of the collection.
+- onAddCollectionMember(collection_id: number, user_id: number): Call addCollectionMember of Collection Redux to add the selected user to members of the collection.
 
 **19. collection_edit**
 - _Condition_
@@ -243,10 +245,10 @@ This is frontend components, subcomponents, and redux(about actions and reducers
   - If a user is the author of the reply, there should be 'edit' and 'delete' button. Otherwise, it shouldn’t.
   - If a user likes the reply, there should be 'unlike' button. Otherwise, there should be 'like' button.
 ***
-- clickReplyEditButtonHandler(): Open 'Reply Edit' popup and if the user clicks confirm, call onSetReplyContent of ReviewDetail.
-- clickReplyDeleteButtonHandler(): Call onDeleteReply of ReviewDetail.
-- clickReplyLikeButtonHandler: Call onAddReplyLike of ReviewDetail.
-- clickReplyUnlikeButtonHandler(): Call onRemoveReplyLike of ReviewDetail.
+- clickReplyEditButtonHandler(): Open 'Reply Edit' popup and if the user clicks confirm, call onSetReplyContent of reviewReply.
+- clickReplyDeleteButtonHandler(): Call onDeleteReply of reviewReply.
+- clickReplyLikeButtonHandler: Call onAddReplyLike of reviewReply.
+- clickReplyUnlikeButtonHandler(): Call onRemoveReplyLike of reviewReply.
 ***
 - onSetReplyContent(reply_id: number, title: string, content: string): Call setReplyContent of Review Reply Redux.
 - onDeleteReply(reply_id: number): Call deleteReply of Review Reply Redux.
@@ -260,10 +262,10 @@ This is frontend components, subcomponents, and redux(about actions and reducers
   - If a user is the author of the reply, there should be 'edit' and 'delete' button. Otherwise, it shouldn’t.
   - If a user likes the reply, there should be 'unlike' button. Otherwise, there should be 'like' button.
 ***
-- clickReplyEditButtonHandler(): Open reply edit popup and if the user clicks confirm, call onSetReplyContent of reviewDetail of reviewDetail.
-- clickReplyDeleteButtonHandler(): Call onDeleteReply of reviewDetail.
-- clickReplyLikeButtonHandler: Call onAddReplyLike of reviewDetail.
-- clickReplyUnlikeButtonHandler(): Call onRemoveReplyLike of reviewDetail.
+- clickReplyEditButtonHandler(): Open 'Reply Edit' popup and if the user clicks confirm, call onSetReplyContent of collectionReply.
+- clickReplyDeleteButtonHandler(): Call onDeleteReply of collectionReply.
+- clickReplyLikeButtonHandler: Call onAddReplyLike of collectionReply.
+- clickReplyUnlikeButtonHandler(): Call onRemoveReplyLike of collectionReply.
 ***
 - onSetReplyContent(reply_id: number, title: string, content: string): Call setReplyContent of Collection Reply Redux.
 - onDeleteReply(reply_id: number): Call deleteReply of Collection Reply Redux.
@@ -354,7 +356,7 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 ### Frontend Algorithms - Redux
 **1. user_redux**
 - getUserByUserId(user_id: number) -> Promise<{status: number, data: User}>: Call backend api to get a user.
-- getUsersByUserName(user_name: string) -> Promise<{status: number, data: User[]>: Call backend api to get users with the matched name.
+- getUsersByUserName(user_name: string) -> Promise<{status: number, data: User[]}>: Call backend api to get users with the matched name.
 - getFollowersByUserId(user_id: number) -> Promise<{status: number, data: User[]}>: Call backend api to get followers of a user.
 - getFollowingsByUserId(user_id: number) -> Promise<{status: number, data: User[]}>: Call backend api to get followings of a user.
 - addUserFollowing(user_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to add a new following to a user’s following list.
