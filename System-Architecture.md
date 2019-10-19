@@ -1,11 +1,13 @@
-2019/10/19, version 0.10
+2019/10/19, version 0.20
 
 ### Document Revision History
 - Rev. 0.10 2019-10-19 - beta version
+- Rev. 0.20 2019-10-19 - slightly change order of View, add Controller
 
 # System Architecture
 ## Model
 This is the model diagram of PapersFeed. 'Field Type' is based on Django.(EnumField as used in 'django-mysql')
+
 ![Models](https://user-images.githubusercontent.com/35535636/67124083-ba531280-f22c-11e9-8570-bcc59de3dc98.png)
 
 ## View
@@ -82,17 +84,17 @@ This is the model diagram of PapersFeed. 'Field Type' is based on Django.(EnumFi
 - There are paper specification, text areas to write the title and content of a review, and ‘add’ button.
 - If a user fills the text areas and clicks ‘add’ button, navigate to 'Review Detail Page' and the new review should be added to the review list of the paper.
  
-**13. Review Edit Page(‘papers/:paper_id/:review_id/edit’)**
-- Edit the selected review.
-- There are paper specification, text areas to write the title and content of a review, and ‘add’ button.
-- If a user fills the text areas and clicks ‘add’ button, navigate to 'Review Detail Page' and the new review should be added to the review list of the paper.
- 
-**14. Review Detail Page(‘/papers/:paper_id/:review_id’)**
+**13. Review Detail Page(‘/papers/:paper_id/:review_id’)**
 - Show a review on a paper.
 - There are ‘like/unlike’ button, the number of likes the review gets, review content, ‘edit’ button, ‘delete’ button, replies related to the review, text area for a new reply, ‘reply_add’ button for a new reply, and ‘edit’ button, ‘delete’ and ‘like/unlike’ button for the existing replies.
 - If the user clicks ‘edit’ button, navigate to ‘Review Edit Page’.
 - If the user clicks ‘delete’ button, the review should be eliminated from the list of reviews on a specific paper and navigate to ‘Paper Detail Page’ of the related paper.
 - If the user clicks ‘edit’ button of a reply, open ‘Reply Edit’ popup.
+
+**14. Review Edit Page(‘papers/:paper_id/:review_id/edit’)**
+- Edit the selected review.
+- There are paper specification, text areas to write the title and content of a review, and ‘add’ button.
+- If a user fills the text areas and clicks ‘add’ button, navigate to 'Review Detail Page' and the new review should be added to the review list of the paper.
 
 **15. Collection Page(‘/collections’)**
 - Show list of collections which the user has
@@ -119,4 +121,7 @@ This is the model diagram of PapersFeed. 'Field Type' is based on Django.(EnumFi
 
 
 
-## Control
+## Controller
+Controller design of PapersFeed is as follows. In some View, we simplified Model and Controller because users can interact(like/unlike, follow/unfollow, etc.) with the card format of a paper, review, collection, or user in various pages. Also as you can see, meta information of a single paper is stored in multiple models. So in many times Paper Model is referred, it actually means not only Paper itself, but also PaperKeyword, PaperAuthor, PaperPublication, Reference, and so on.
+
+<img width="276" alt="스크린샷 2019-10-19 11 55 55" src="https://user-images.githubusercontent.com/35535636/67136926-bfce4e00-f268-11e9-9489-1769ef3747c5.png">
