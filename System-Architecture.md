@@ -11,6 +11,8 @@
 
 > Rev. 1.00 2019-10-19 - basically completed
 
+> Rev. 1.10 2019-10-19 - slightly change on View
+
 # System Architecture
 The overall system architecture of PapersFeed is represented as follows. It consists of two main components: frontend and backend. Deployment components like database and servers are included as well. Especially, we will use Microsoft Azure services and apply some ML features for recommendation to users and extracting keywords from abstracts of papers.
 
@@ -33,7 +35,8 @@ Overall user interface for view design is as follows.
 - If logged out, redirect to the 'Intro Page' from any page.
 
 **2. Main Page('/main')**
-- Consists of 'Upper Bar', 'Side Bar' and 'User Feed'(same as 'Subscription' by default) components.
+- Consists of 'Upper Bar', 'Side Bar' and 'User Feed' components.
+- A user can select what to be displayed on 'User Feed'. By default, 'User Feed' is same as 'Subscription'.
 
 **3. Upper Bar**
 - Always rendered at all pages except popup windows and 'Intro Page'.
@@ -44,11 +47,12 @@ Overall user interface for view design is as follows.
 - If a user clicks the 'profile_icon', the 'My Account' menu will be expanded.
 
 **3-1. Notification**
+- Expanding component rendered from the 'Upper Bar', not rendered at separate page.
 - Shows the history of other users' activities related to the currently logged in user.
 - If a user clicks one from the list, navigates to the source page of that item.
 
 **3-2. My Account**
-- Simplified profile information
+- Expanding component rendered from the 'Upper Bar', not rendered at separate page.
 - If a user clicks 'my_profile' button, navigates to the 'Profile Page' of current user.
 - If a user clicks 'sign_out' button, the user will be logged out and navigate to the 'Intro Page'.
 
