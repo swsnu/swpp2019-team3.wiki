@@ -6,8 +6,8 @@ Rev. 0.10 2019-10-19 - beta version
 # Design Details
 ## Frontend Design
 
-
 ### Frontend Components
+This is frontend components, subcomponents, and redux(about actions and reducers). The attributes and functions(or cases of actions) are listed in each box.
 
 
 ### Frontend Algorithms - Components
@@ -444,9 +444,10 @@ Rev. 0.10 2019-10-19 - beta version
 - setSearchKeyword(keyword: string) -> Promise<{status: number, data: string}> : set the ‘keyword’ state in reducer as ‘keyword’ argument.
 
 ### Frontend Relations
+The frontend relations between components and redux is as follows.
 
 
 ## Backend Design
 Our backend design is based on RESTful API. But it is slightly different from the traditional principle. To get a specific object, its id is used as the parameter, not included in the path.
 
-![APIs](https://user-images.githubusercontent.com/35535636/67138209-ef865180-f27a-11e9-86dc-601c486a827d.png)
+![APIs2](https://user-images.githubusercontent.com/35535636/67139100-0cc11d00-f287-11e9-9638-c808d473ba27.png)
