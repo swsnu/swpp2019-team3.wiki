@@ -1,7 +1,8 @@
-2019/10/19, version 0.10
+2019/10/19, version 0.20
 
 ### Document Revision History
-Rev. 0.10 2019-10-19 - beta version
+> Rev. 0.10 2019-10-19 - beta version
+> Rev. 0.20 2019-10-19 - modify and add some sentences
 
 # Implementation Plan
 The implementation plan of team 3 is to make progress on Papersfeed sprint by sprint. In the early stage of the web development, our focus would be on the tasks which is required for our service, has no dependency on other tasks, and has no need for accumulated data. The features which needs a lot of preparation or optional functions would be gradually implemented after that. The specified tasks for this implementation plan are based on pages according to user stories.
