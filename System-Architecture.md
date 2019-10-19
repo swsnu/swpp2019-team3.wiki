@@ -1,4 +1,4 @@
-2019/10/19, version 1.00
+2019/10/19, version 1.01
 
 ### Document Revision History
 > Rev. 0.10 2019-10-19 - beta version
@@ -11,7 +11,7 @@
 
 > Rev. 1.00 2019-10-19 - basically completed
 
-> Rev. 1.10 2019-10-19 - slightly change on View
+> Rev. 1.01 2019-10-19 - slightly change on View
 
 # System Architecture
 The overall system architecture of PapersFeed is represented as follows. It consists of two main components: frontend and backend. Deployment components like database and servers are included as well. Especially, we will use Microsoft Azure services and apply some ML features for recommendation to users and extracting keywords from abstracts of papers.
