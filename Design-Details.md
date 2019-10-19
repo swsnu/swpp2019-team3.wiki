@@ -1,13 +1,16 @@
-2019/10/19, version 0.10
+2019/10/19, version 0.20
 
 ### Document Revision History
 Rev. 0.10 2019-10-19 - beta version
+Rev. 0.30 2019-10-19 - add images of frontend components and relations
 
 # Design Details
 ## Frontend Design
 
 ### Frontend Components
 This is frontend components, subcomponents, and redux(about actions and reducers). The attributes and functions(or cases of actions) are listed in each box.
+
+![components](https://user-images.githubusercontent.com/35535636/67139962-c670bb80-f290-11e9-9708-addadeb47e74.png)
 
 
 ### Frontend Algorithms - Components
@@ -446,6 +449,7 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 ### Frontend Relations
 The frontend relations between components and redux is as follows.
 
+![frontendrelations](https://user-images.githubusercontent.com/35535636/67139963-c8d31580-f290-11e9-9f9a-c69c6197877c.png)
 
 ## Backend Design
 Our backend design is based on RESTful API. But it is slightly different from the traditional principle. To get a specific object, its id is used as the parameter, not included in the path.
