@@ -2,7 +2,7 @@
 
 Our team will have a presentation in the first week of November, 2019.
 
-발표 순서
+Presentation Order
 ## 1. Introduce PapersFeed
 A brief intruduction for PapersFeed in about one minute.
 - What is PapersFeed?
