@@ -2,7 +2,7 @@
 
 Our team will have a presentation in the first week of November, 2019.
 
-Presentation Order
+## Presentation Order
 ## 1. Introduce PapersFeed
 A brief intruduction for PapersFeed in about one minute.
 - What is PapersFeed?
@@ -10,7 +10,7 @@ A brief intruduction for PapersFeed in about one minute.
 - Why do we need PapersFeed?
 
 ## 2. Live Demo
-We will do live demo for about 5 minutes.
+We will do live demo for about 4 minutes.
 * intro : Intro page and login features. Can be omitted.
 * main page : Upper bar, Side bar, what will be on the feed.
 * profile : Follow/Following, editing, 'shows collections/reviews' features.
@@ -19,4 +19,4 @@ We will do live demo for about 5 minutes.
 * review : A brief description for paper detail page.  
 
 ## 3. Q&A
-We will answer to the questions and get feedbacks less than 2 minutes.
+We will answer to the questions and get feedbacks for about 3 minutes.
