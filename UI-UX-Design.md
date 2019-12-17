@@ -6,6 +6,7 @@
 > Rev. 1.00 2019-10-19 - update UI design(equal to that of System Architecture)
 
 > Rev. 2.00 2019-12-17 - update UI design(reflect final UI structure)
+
 > Rev. 2.01 2019-12-17 - slightly modified picture
 
 ## UI Diagram
