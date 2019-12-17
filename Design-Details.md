@@ -1,4 +1,4 @@
-2019/12/17, version 1.12
+2019/12/17, version 1.13
 
 ### Document Revision History
 > Rev. 0.10 2019-10-19 - beta version
@@ -14,6 +14,9 @@
 > Rev. 1.11 2019-12-17 - frontend algorithm: components
 
 > Rev. 1.12 2019-12-17 - Update API table
+
+> Rev. 1.13 2019-12-17 - frontend subcomponents
+
 
 # Design Details
 ## Frontend Design
@@ -214,196 +217,172 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - onGetMembers(collectionId: number, pageNum: number): Call getCollectionMembers of Collection Redux to get members of the collection.
 
 
-**5. upper_bar**
-- clickLogoHandler(): Redirect to main page.
-- clickNotificationHandler(): Set a flag state which decides to render Notification component.
-- clickUpperBarProfileHandler(): Set a flag state which decides to render Notification component.
-- clickSearchButtonHandler(search_keyword: string): Call setSearchKeyword of Search Redux to search papers, collections and users for the string user entered, then redirect to ‘Search Result Page’.
-***
-- onGetProfileImage(): Call getUserByUserId of User Redux to get the profile image of current user. Called by componentDidMount. 
-
-**5-1. notification**
-- onGetNotifyItem(notify_id: string): Call getNotifyItem of Notify Redux, then redirect to the source of each item of ‘notify_list’.
-- onGetNotifications(): Call getNotifyList of Notify Redux to get every active notification. Called by componentDidMount.
-
-
-**7. side_bar**
-- clickHistoryHandler : Redirect to ‘History Page’. 
-- clickSubscriptionHandler : Redirect to ‘Main Page’.
-- clickMyCollectionsHandler : Redirect to ‘Collection Page’.
-
-
- 
-
-**12-1. paper_add_to_collection**
-- clickDoneHandler(paper_id:number, collection_id:number): If the user chooses one of the existing collections, call onAddPaper of PaperAddToCollection to add the paper to one of the existing collection. If the user fills 
-'new_collection' input area and chooses to make a new collection, call onMakeNewCollection of PaperAddToCollection to make a new collection and add the paper to the new collection. Redirect to the related ‘Paper Detail Page’ or ‘Collection Detail Page’ depending on the choice from the user.
-***
-- onGetCollections(user_id): Call getCollectionsByUserId of Collection Redux to get the list of collections the user created. Called by componentDidMount.
-- onAddPaper(paper_id:number, collection_id:number): Call addCollectionPapers of Collection Redux to add the selected paper to the selected collection.
-- onMakeNewCollection(collection_name:string, paper_id:number): Call makeNewCollection of Collection Redux to make a new collection including the selected paper.
-
-**18. collection_invite_member**
-- clickUserHandler(user_id: number): Store the id of the selected user as a part of the state.
-- clickSearchButtonHandler(): Call onGetUsers of CollectionInviteMember to get information of the searched users, and show them instead of the previous user list.
-- clickAddMemberButtonHandler(): Call onAddCollectionMember of CollectionInviteMember and pass the user_id from clickUserHandler to it, to add the user as a member of the collection. Call getCollection to apply the change on the collection.
-- clickDoneButtonHandler(): Close this popup.
-***
-- onGetFollowings(user_id: number): Call getFollowings of User Redux to get the followings of the user and show them on ‘users’. Called by componentDidMount.
-- onGetUsers(user_name: string): Call getUsersByUserName of User Redux to get the searched users and show them on ‘users’.
-- onAddCollectionMember(collection_id: number, user_id: number): Call addCollectionMember of Collection Redux to add the selected user to members of the collection.
-
-**19. collection_edit**
-- _Condition_
-  - If a user is the owner of the collection, there should be ‘delete_collection’ button. Otherwise, there should be ‘leave_collection’ button instead.
-  - If a user is the owner of the collection, there should be ‘transfer_ownership’ button. Otherwise, it shouldn’t.
-***
-- clickApplyButtonHandler(): Call onSetCollectionNameAndDescription of CollectionEdit and pass the name and description which the user wrote to it, to change the name and description of the collection. Redirect to ‘Collection Detail Page’ of the collection.
-- clickManageMemberButtonHandler(): Open ‘Collection Manage Member’ popup.
-- clickTransferOwnershipButtonHandler(): Open ‘Collection Transfer Ownership’ popup.
-- clickDeleteCollectionButtonHandler(): Open ‘Warning’ confirm. If the confirm is true, call onDeleteCollection of CollectionEdit to delete the collection. Redirect to ‘Collection Page’ of the user.
-- clickLeaveCollectionButtonHandler(): Open ‘Warning’ confirm. If the confirm is true, call onRemoveCollectionMember of CollectionEdit to remove the requesting user from members of the collection. Redirect to ‘Collection Page’ of the user.
-***
-- onSetCollectionNameAndDescription(name: string, description: string): Call setNameAndDescription of Collection Redux to change the name and description of the collection.
-- onDeleteCollection(collection_id: number): Call deleteCollection of Collection Redux to delete the collection.
-- onRemoveCollectionMember(collection_id: number, user_id: number): Call setMember of Collection Redux to remove the requesting user from members of the collection. 
-
-**19-1. collection_manage_member**
-- clickInviteButtonHandler(): Open ‘Invite to the collection’ popup.
-- clickRemoveMemberButtonHandler(user_id: number): Open ‘Warning’ confirm. If the confirm is true, call onRemoveCollectionMember of CollectionManageMember to remove the selected user from members of the collection.
-- clickDoneButtonHandler(): Close this popup.
-***
-- onGetCollectionMembers(collection_id: number): Call getCollectionMembers of Collection Redux to get members of the collection and show them on ‘members’. Called by componentDidMount.
-- onRemoveCollectionMember(collection_id: number, user_id: number): Call removeCollectionMember of Collection Redux to remove the selected user from members of the collection.
-
-**19-2. collection_transfer_ownership**
-- clickSetOwnerButtonHandler(user_id: number): Open ‘Warning’ confirm. If the confirm is true, call onSetCollectionOwner of CollectionTransferOwnership to change the owner of the collection. Close this popup.
-- clickCancelButtonHandler(): Close this popup.
-***
-- onGetCollectionMembers(collection_id: number): Call getCollectionMembers of Collection Redux to get information of members of the collection. Called by componentDidMount.
-- onSetCollectionOwner(collection_id: number, user_id: number): Call setOwner of Collection Redux to change the ownership of the collection.
-
-
-
-
 ### Frontend Algorithms - Subcomponents
-**1. paper**
+**1. LikeButton**
 
-**2. review**
+**2. SubItemButton**
 
-**3. collection**
-
-**4. review_reply**
-- _Condition_
-  - If a user is the author of the reply, there should be 'edit' and 'delete' button. Otherwise, it shouldn’t.
-  - If a user likes the reply, there should be 'unlike' button. Otherwise, there should be 'like' button.
+**3. Collection - CollectionCard**
+- clickCollectionCardLikeHandler()
+- clickCollectionCardUnlikeHandler()
 ***
-- clickReplyEditButtonHandler(): Open 'Reply Edit' popup and if the user clicks confirm, call onSetReplyContent of ReviewReply.
-- clickReplyDeleteButtonHandler(): Call onDeleteReply of ReviewReply.
-- clickReplyLikeButtonHandler: Call onAddReplyLike of ReviewReply.
-- clickReplyUnlikeButtonHandler(): Call onRemoveReplyLike of ReviewReply.
+- onLikeCollection(collectionId: dict)
+- onUnlikeCollection(collectionId: dict)
+
+**4. Collection - CollectionEntry**
+
+**5. Header**
+- getNotiTrigger(pageNum: number)
+- keyPressHandler(e: event)
+- handleScroll()
+- openNoti()
+- handleNotis()
+- forEachHandleNoti(i: number)
+- handleChange(e: event)
+- clickSignoutButtonHandler()
+- readNotiHandler(notificationId: number)
 ***
-- onSetReplyContent(reply_id: number, title: string, content: string): Call setReplyContent of Review Reply Redux.
-- onDeleteReply(reply_id: number): Call deleteReply of Review Reply Redux.
-- onGetReplyLikesCount(reply_id: number): Call getReplyLikesCount of Review Reply Redux to get the number of the likes a reply gets.
-- onGetReplyIsLiked(reply_id: number, user_id: number): Call getReplyIsLiked of Review Reply Redux to check if the user likes the reply or not.
-- onAddReplyLike(reply_id: number, user_id: number): Call addReplyLike of Review Reply Redux to apply the like status of the reply.
-- onRemoveReplyLike(reply_id: number, user_id: number): Call deleteReply of Review Reply Redux to delete a reply.
+- onSignout()
+- onGetNoti(pageNum: number)
+onReadNoti(notificationId: number)
 
-**5. collection_reply**
-- _Condition_
-  - If a user is the author of the reply, there should be 'edit' and 'delete' button. Otherwise, it shouldn’t.
-  - If a user likes the reply, there should be 'unlike' button. Otherwise, there should be 'like' button.
+**6. Modal - AddPaperModal**
+- getCollectionsTrigger(pageNum: number)
+- handleScroll()
+- equalTwoChecked(before: array, curr: array)
+- openAddPaperHandler()
+- checkHandler(collection: dict) 
+- clickCancelHandler()
+- clickUpdateButtonHandler()
 ***
-- clickReplyEditButtonHandler(): Open 'Reply Edit' popup and if the user clicks confirm, call onSetReplyContent of CollectionReply.
-- clickReplyDeleteButtonHandler(): Call onDeleteReply of CollectionReply.
-- clickReplyLikeButtonHandler: Call onAddReplyLike of CollectionReply.
-- clickReplyUnlikeButtonHandler(): Call onRemoveReplyLike of CollectionReply.
+- onGetCollectionsWithContains(userAndPaper: dict)
+- onMakeNewCollection(collection: dict)
+- onAddPaper(collectionsAndPaper: dict)
+
+**7. Modal - CreateNewCollectionModal**
+- clickOpenHandler()
+- clickCreateHandler()
+- clickCancelHandler()
+- handleCheckPrivate()
 ***
-- onSetReplyContent(reply_id: number, title: string, content: string): Call setReplyContent of Collection Reply Redux.
-- onDeleteReply(reply_id: number): Call deleteReply of Collection Reply Redux.
-- onGetReplyLikesCount(reply_id: number): Call getReplyLikesCount of Collection Reply Redux to get the number of the likes a reply gets.
-- onGetReplyIsLiked(reply_id: number, user_id: number): Call getReplyIsLiked of Collection Reply Redux to check if the user likes the reply or not.
-- onAddReplyLike(reply_id: number, user_id: number): Call addReplyLike of Collection Reply Redux to apply the like status of the reply.
-- onRemoveReplyLike(reply_id: number, user_id: number):  Call deleteReply of Collection Reply Redux to delete a reply.
+- onCreateNewCollection(collection: dict)
 
-**6. user**
+**8. Modal - GoMyCollectionsModal**
+- clickUpdateButtonHandler()
+- clickGotoButtonHandler()
+- clickCancelHandler()
 
-**7. user_row**
-- _Condition_
-  - If UserRow is in the CollectionInviteMember, there should be addCollectionMemberButton. Otherwise, it shouldn’t.
-  - If UserRow is in the CollectionManageMember, there should be removeCollectionMemberButton. Otherwise, it shouldn’t.
-  - If UserRow is in the CollectionTransferOwnership, there should be setCollectionOwnerButton. Otherwise, it shouldn’t.
-
-**8. profile_summary**
-
-**9. notify_item**
-
-**10. subscribe_item**
-
-**11. paper_card**
-- _Condition_
-  - If PaperCard is in the CollectionEdit and a user is the member of the collection, there should be ‘remove_collection_paper’ button. Otherwise, there should be ‘add_collection_paper’ button instead.
-  - If a user likes the paper, there should be ‘unlike’ button. Otherwise, there should be ‘like’ button.
+**9. Modal - IntroModal**
+- openSignupHandler()
+- openSigninHandler()
+- clickSignupButtonHandler()
+- clickSigninButtonHandler()
+- clickCancelHandler()
 ***
-- clickPaperCardContentHandler(paper_id: number): Redirect to ‘Paper Detail Page’ of the selected paper
-- clickPaperCardLikeHandler(paper_id: number, user_id: number): Change the like status between the user and the paper by calling onAddPaperLike of PaperCard.
-- clickPaperCardUnlikeHandler(paper_id: number, user_id: number): Change the like status between the user and the paper by calling onRemovePaperLike of PaperCard.
-- clickPaperCardReviewsButtonHanlder(paper_id: number): Redirect to ‘Paper Detail Page’ of the selected paper and go to the ‘reviews’ area.
-- clickAddCollectionPaperButtonHandler(): open ‘Adding to Collection’ popup.
+- onSignup(user: dict)
+- onSignIn(user: dict)
+
+**10. Modal - InviteToCollectionModal**
+- handleScroll()
+- clickOpenHandler()
+- getFollowingsTrigger(pageNum: number)
+- clickSearchHandler()
+- searchUsersTrigger(pageNum: number)
+- clickCancelHandler()
+- clickInviteUsersHandler()
+- checkHandler(user: dict)
+- userEntryMapper(arr: array)
 ***
-- onAddPaperLike(paper_id: number, user_id: number): Call addPaperLike of Paper Redux to add the user to the list of users who like the paper.
-- onRemovePaperLike(paper_id: number, user_id: number): Call removePaperLike of Paper Redux to remove the user from  the list of users who like the paper.
-- onGetPaperLikesCount(paper_id: number): Call getPaperLikesCount of Paper Redux to get the number of likes the paper gets. Called by componentDidMount.
-- onGetPaperIsLiked(paper_id: number, user_id: number): Call getPaperIsLiked of Paper Redux to check if the user likes the paper or not. Called by componentDidMount.
+- onGetFollowingsNotInCollection(userId: number, collectionId: number, pageNum: number)
+- onSearchUsersNotInCollection(keyword: string, collectionId: number, pageNum: number)
+- onInviteUsers(collectionId: number, userIdList: array)
 
-**11-1. paper_card_content**
-
-**11-2. paper_card_keyword**
-- onSearchPaperCardKeyword(keyword : string): Redirect to 'Search Result Page', passing the keyword to its search keyword.
-
-**12. review_card**
-- _Condition_
-  - If a user likes the review, there should be ‘unlike’ button. Otherwise, there should be ‘like’ button.
+**11. Modal - ManageCollectionMemberModal**
+- getMembersTrigger(pageNum: number, includesMe: bool)
+- handleScroll()
+- refreshMembers()
+- clickOpenHandler()
+- clickCloseHandler()
+- clickKickOffEnableHandler()
+- clickKickOffCancelHandler()
+- checkHandler(user: dict)
 ***
-- clickReviewCardContentHandler(review_id: number):  Redirect to ‘Review Detail Page’ of the selected review.
-- clickReviewCardLikeHandler(review_id: number, user_id: number): Change the like status between the user and the review by calling onAddReviewLike of ReviewCard.
-- clickReviewCardUnlikeHandler(review_id: number, user_id: number): Change the like status between the user and the review by calling onRemoveReviewLike of ReviewCard.
-- clickReviewCardRepliesButtonHanlder(review_id: number): Redirect to ‘Review Detail Page’ of the selected review and go to the ‘replies’ area.
+- onDeleteMembers(collectionId: number, memberIdList: array)
+- onGetMembers(collectionId: number, pageNum: number, includesMe: bool)
+
+**12. Modal - TransferOwnershipModal**
+- handleScroll()
+- getMembersTrigger(pageNum: number)
+- clickOpenHandler()
+- clickCancelHandler()
+- checkHandler(user: dict)
 ***
-- onAddReviewLike(review_id: number, user_id: number): Call addReviewLike of Review Redux to add the user to the list of users who like the review.
-- onRemoveReviewLike(review_id: number, user_id: number): Call removeReviewLike of Review Redux to remove the user from the list of users who like the review.
-- onGetReviewLikesCount(review_id: number): Call getReviewLikesCount of Review Redux to get the number of likes the review gets. Called by componentDidMount.
-- onGetReviewIsLiked(review_id: number, user_id: number): Call getReviewIsLiked of Review Redux to check if the user likes the review or not. Called by componentDidMount.
+- onTransferOwnership(collectionId: number, targetUserId: number)
+- onGetMembers(collectionId: number, pageNum: number, includesMe: bool)
 
-**12-1. review_card_content**
+**13. Modal - WarningModal**
+- clickOpenHandler()
+- clickConfirmHandler()
+- clickCloseHandler()
 
-
-**13. collection_card**
-- _Condition_
-  - If a user is the member of the collection, there should be ‘invite’ and ‘edit’ button. Otherwise, they shouldn’t.
-  - If a user likes the collection, there should be ‘unlike’ button. Otherwise, there should be ‘like’ button.
+**14. Paper - PaperCard**
+- processKeywords(type: string)
+- clickPaperCardLikeHandler()
+- clickPaperCardUnlikeHandler()
 ***
-- clickCollectionCardContentHandler(collection_id: number): Redirect to ‘Collection Detail Page’ of the selected collection.
-- clickCollectionCardLikeHandler(collection_id: number, user_id: number): Change the like status between the user and the collection by calling onAddCollectionLike of CollectionCard.
-- clickCollectionCardUnlikeHandler(collection_id: number, user_id: number): Change the like status between the user and the collection by calling onRemoveCollectionLike of CollectionCard.
-- clickCollectionCardRepliesButtonHanlder(collection_id: number): Redirect to ‘Collection Detail Page’ of the selected collection and go to the ‘replies’ area.
+- onLikePaper(paperId: dict)
+- onUnlikePaper(paperId: dict)
+
+**15. Paper - PaperSpec**
+- processKeywords(type: string)
+- clickPaperSpecLikeHandler()
+- clickPaperSpecUnlikeHandler()
 ***
-- onAddCollectionLike(collection_id: number, user_id: number): Call addCollectionLike of Collection Redux to add the user to the list of users who like the collection.
-- onRemoveCollectionLike(collection_id: number, user_id: number): Call removeCollectionLike of Collection Redux to remove the user from the list of users who like the collection.
-- onGetCollectionLikesCount(collection_id: number): Call getCollectionLikesCount of Collection Redux to get the number of likes the collection gets. Called by componentDidMount.
-- onGetCollectionIsLiked(collection_id: number, user_id: number): Call getCollectionIsLiked of Collection Redux to check if the user likes the collection or not. Called by componentDidMount.
+- onLikePaper(paperId: dict)
+- onUnlikePaper(paperId: dict)
 
-**13-1. collection_card_content**
+**16. Photo - PhotoCheckBox**
 
-**14. profile_card**
-- clickProfileContentHandler(target_user_id: number): redirect to the ‘Profile Detail Page’ of the selected profile.
+**17. Photo - PhotoDisplayer**
+
+**18. PrivateRoute**
 ***
-- onProfileCardFollow(current_user_id: number, target_user_id: number): Call addUserFollower of User Redux to add the current user to the list of followers of the owner of the profile page.
-- onProfileCardUnfollow(current_user_id: number, target_user_id: number): Call removeUserFollower of User Redux to remove the current user from the list of followers of the owner of the profile page.
+- onGetMe()
 
-**14-1. profile_card_content**
+**19. Reply**
+- clickReplyEditButtonHandler()
+- clickReplyDeleteButtonHandler()
+- clickReplyLikeButtonHandler()
+- clickReplyUnlikeButtonHandler()
+- handleChange(e: event)
+- clickConfirmButtonHandler() 
+- clickCancelButtonHandler()
+- handleClose()
+***
+- onLikeReply(replyId: dict)
+- onUnlikeReply(replyId: dict)
+- onEditReplyReview(reply: dict)
+- onDeleteReplyReview(replyId: dict)
+- onEditReplyCollection(reply: dict)
+- onDeleteReplyCollection(replyId: dict)
 
+**20. Review - ReviewCard**
+- clickReviewCardLikeHandler()
+- clickReviewCardUnlikeHandler()
+***
+- onLikeReview(reviewId: dict)
+- onUnlikeReview(reviewId: dict)
+
+**21. SideBar
+
+**22. User - UserCard**
+- clickFollowHandler()
+- clickUnfollowHandler()
+***
+- onFollow(targetId: dict)
+- onUnfollow(targetId: dict)
+
+**23. User - UserEntry
 
 
 ### Frontend Algorithms - Redux
