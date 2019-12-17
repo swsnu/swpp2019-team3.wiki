@@ -12,6 +12,5 @@
 
 ![UI_draft_4_1](https://user-images.githubusercontent.com/54832818/70959203-e5d46b00-20be-11ea-87ef-bc12282f13eb.png)
 This is the UI flow chart of PapersFeed.
-Components may be added or deleted during development.
 
 More detail information are described in [System Architecture](https://github.com/swsnu/swpp2019-team3/wiki/System-Architecture).
