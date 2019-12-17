@@ -206,7 +206,11 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 **10. following_list**
 - clickUserHandler(user_id: number): Redirect to 'Profile Page' of the selected user.
 
-- 여기까지 component - 
+- 여기까지 component
+
+
+
+
 **5. upper_bar**
 - clickLogoHandler(): Redirect to main page.
 - clickNotificationHandler(): Set a flag state which decides to render Notification component.
