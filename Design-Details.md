@@ -1,4 +1,4 @@
-2019/10/19, version 1.12
+2019/12/17, version 1.12
 
 ### Document Revision History
 > Rev. 0.10 2019-10-19 - beta version
