@@ -1,4 +1,4 @@
-2019/12/17, version 1.13
+2019/12/17, version 1.14
 
 ### Document Revision History
 > Rev. 0.10 2019-10-19 - beta version
@@ -16,6 +16,8 @@
 > Rev. 1.12 2019-12-17 - Update API table
 
 > Rev. 1.13 2019-12-17 - frontend subcomponents
+
+> Rev. 1.14 2019-12-17 - frontend Redux actions
 
 
 # Design Details
@@ -384,102 +386,164 @@ onReadNoti(notificationId: number)
 
 **23. User - UserEntry
 
+### Frontend Algorithms - Redux Actions
 
-### Frontend Algorithms - Redux
-**1. user_redux**
-- getUserByUserId(user_id: number) -> Promise<{status: number, data: User}>: Call backend api to get a user.
-- getUsersByUserName(user_name: string) -> Promise<{status: number, data: User[]}>: Call backend api to get users with the matched name.
-- getFollowersByUserId(user_id: number) -> Promise<{status: number, data: User[]}>: Call backend api to get followers of a user.
-- getFollowingsByUserId(user_id: number) -> Promise<{status: number, data: User[]}>: Call backend api to get followings of a user.
-- addUserFollowing(user_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to add a new following to a user’s following list.
-- removeUserFollowing(user_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to delete a user from the following list of other user. 
-- addUserFollower(user_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to add a new follower to a user’s follower list.
-- removeUserFollower(user_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to delete a user from the follower list of other user. 
-- setUserProfile(user_id: number, description: string, photo: number) -> Promise<{status: number, data: User}>: Call backend api to apply the change on a user’s profile.
+#### NOTE: Every action function has its own sub-function, 'success' and 'failure' function. They are called by its main function after the main function get the response from backend. If the response contains successful result, 'Success' function will be called and stores response status and data. Otherwise, 'failure' function will be called and stores error status and code.
 
-**2. collection_redux**
-- makeNewCollection(user_id: number, title: string, description: string) -> Promise<{status: number, data: Collection}>: Call backend api to make a new collection.
-- getCollectionsByUserId(user_id: number) -> Promise<{status: number, data: Collection[]}>: Call backend api to get collections of a user.
-- getCollection(collection_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to get collection.
-- getCollectionPapers(collection_id: number) -> Promise<{status: number, data: Paper[]}>: Call backend api to get papers of the collection.
-- getCollectionMembers(collection_id: number) -> Promise<{status: number, data: User[]}>: Call backend api to get members of the collection.
-- getCollectionReplies(collection_id: number) -> Promise<{status: number, data: Reply[]}>: Call backend api to get replies of the collection.
-- setOwner(collection_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to change the owner of the collection.
-- setNameAndDescription(collection_id: nubmer, title: string, description: string) -> Promise<{status: number, data: Collection}>: Call backend api to to change the name and description of the collection.
-- addCollectionPaper(collection_id: number, paper_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to add the paper to the collection.
-- removeCollectionPaper(collection_id: number, paper_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to remove the paper from the collection.
-- addCollectionMember(collection_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to add the user to members of the collection.
-- removeCollectionMember(collection_id: number, user_id: number) -> Promise<{status: number, data: User}>: Call backend api to remove the user from members of the collection.
-- deleteCollection(collection_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to delete the collection.
-- getCollectionLikesCount(collection_id: number) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like the collection.
-- getCollectionIsLiked(collection_id: number, user_id: number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the user likes the collection.
-- addCollectionLike(collection_id: number, user_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to add the user to the list of the users who like the collection.
-- removeCollectionLike(collection_id: number, user_id: number) -> Promise<{status: number, data: Collection}>: Call backend api to remove the user from the list of the users who like the collection.
- 
-**3. review_redux**
-- makeNewReview(paper_id: number, user_id: number, content: string) -> Promise<{status: number, data: Review}>: Call backend api to make a new review.
-- getReviewsByPaperId(paper_id: number) -> Promise<{status: number, data: Review[]}>: Call backend api to get reviews on the selected paper.
-- getReviewsByUserId(user_id: number) -> Promise<{status: number, data: Review[]}>: Call backend api to get reviews written by the selected user.
-- getRecentReviewsByUserId(user_id: number) -> Promise<{status: number, data: Review[]}>: Call backend api to get reviews which the user recently viewed.
-- getReview(review_id: number) -> Promise<{status: number, data: Review}>: Call backend api to get the selected review
-- setReviewContent(review_id:number, review_title: string, review_content: string) -> Promise<{status: number, data: Review}>: Call backend api to apply the title and content change of a review
-- addReviewLike(review_id:number, user_id:number) -> Promise<{status: number, data: Review}>: Call backend api to add the user to the list of the users who like the review.
-- removeReviewLike(review_id:number, user_id:number) -> Promise<{status: number, data: Review}>: Call backend api to remove the user from the list of the users who like the review.
-- deleteReview(review_id:number) -> Promise<{status: number, data: Review}>: Call backend api to delete the review.
-- getReviewLikesCount(review_id) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like this review.
-- getReviewIsLiked(review_id:number, user_id:number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the current user likes the review.
-- consumeReview(review_id: number, user_id: number) -> Promise<{status: number, data: Review}>: Call backend api to log the user viewed the review.
+**1. Auth**
 
-**4. review_reply_redux**
-- makeNewReply(review_id: number, user_id: number, content: string) -> Promise<{status: number, data: Reply}>: Call backend api to make a new reply.
-- getRepliesByReviewId(review_id: number) -> Promise<{status: number, data: Reply}>: Call backend api to get replies related to the selected review.
-- setReplyContent(reply_id: number, content:string) -> Promise<{status: number, data: Reply}>: Call backend api to set the content of the selected reply.
-- addReplyLike(reply_id: number, user_id:number) -> Promise<{status: number, data: Reply}>: Call backend api to add the user to the list of the users who like the reply.
-- removeReplyLike(reply_id: number, user_id:number) -> Promise<{status: number, data: Reply}>: Call backend api to remove the user from the list of the users who like the reply.
-- deleteReply(reply_id: number) -> Promise<{status: number, data: Reply}>: Call backend api to delete the reply.
-- getReplyLikesCount(reply_id) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like this reply.
-- getReplyIsLiked(reply_id:number, user_id:number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the current user likes the reply.
+- signup: (user: any) => (dispatch: any) => Promise<any>: Call backend API 'POST /api/user' to make a new account. If the process succeeds, call ‘signupSuccess’. Otherwise, call ‘signupFailure’.
 
-**5. collection_reply_redux**
-- makeNewReply(review_id: number, user_id: number, content: string) -> Promise<{status: number, data: Reply}>: Call backend api to make a new reply.
-- getRepliesByReviewId(review_id: number) -> Promise<{status: number, data: Reply}>: Call backend api to get replies related to the selected review.
-- setReplyContent(reply_id: number, content:string) -> Promise<{status: number, data: Reply}>: Call backend api to set the content of the selected reply.
-- addReplyLike(reply_id: number, user_id:number) -> Promise<{status: number, data: Reply}>: Call backend api to add the user to the list of the users who like the reply.
-- removeReplyLike(reply_id: number, user_id:number) -> Promise<{status: number, data: Reply}>: Call backend api to remove the user from the list of the users who like the reply.
-- deleteReply(reply_id: number) -> Promise<{status: number, data: Reply}>: Call backend api to delete the reply.
-- getReplyLikesCount(reply_id) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like this reply.
-- getReplyIsLiked(reply_id:number, user_id:number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the current user likes the reply.
+- signin: (user: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/session' to log in. If the authentication succeeds, call ‘signinSuccess’. Otherwise, call ‘signinFailure’.
 
-**6. paper_redux**
-- getPaper(paper_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to get the selected paper.
-- getRecentPapersByUserId(user_id: number) -> Promise<{status: number, data: Paper[]}>: Call backend api to get papers which the user recently viewed.
-- addPaperLike(user_id: number, paper_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to add the user to the list of the users who like the paper.
-- removePaperLike(user_id: number, paper_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to remove the user from the list of the users who like the paper.
-- getPaperLikesCount(paper_id) -> Promise<{status: number, data: number}>: Call backend api to get the number of users who like this paper.
-- getPaperIsLiked(paper_id:number, user_id:number) -> Promise<{status: number, data: boolean}>: Call backend api to check if the current user likes the paper.
-- consumePaper(paper_id: number, user_id: number) -> Promise<{status: number, data: Paper}>: Call backend api to log the user viewed the paper.
+- signout: () => (dispatch: any) => Promise<any>:  Call backend api 'DELETE /api/session' to log out. If the process succeeds, call 'signoutSuccess'. Otherwise, call 'signoutFailure'.
 
-**7. auth_redux**
-- signInRequest(user_id: string, user_pw: string) -> Promise<{status: number, data: User}>: Call backend api to log in. If the authentication succeeds, call ‘sign_in_succeed()’ and redirect to the main page. Otherwise, call ‘signInFail()’.
-- signInSucceed() -> Promise<{status: number, data: User}>: Stores the state that indicates the user has been logged in. Not supposed to be called alone, only used by ‘signInRequest’. 
-- signInFail() -> Promise<{status: number, data: User}>: Stores the state that indicates the login request has been failed. Not supposed to be called alone, only used by ‘signInRequest’.
-- signUpRequest(user_id: string, user_pw: string) -> Promise<{status: number, data: User}>: Call backend api to make a new account. If the process succeeds, call ‘signUpSucceed()’ and redirect to the main page. Otherwise, call ‘signUpFail()’.
-- signUpSucceed() -> Promise<{status: number, data: User}>: Stores the state that indicates the new user account has been made and the user has been logged in. Not supposed to be called alone, only used by ‘signInRequest’. 
-- signUpFail() -> Promise<{status: number, data: User}>: Stores the state that indicates the new user failed to make a new account. Not supposed to be called alone, only used by ‘signInRequest’. 
-- signOut(user_id: string) -> Promise<{status: number, data: User}>: Stores the state that indicates the user has been logged in and call backend api to log out.
+- getMe: () => (dispatch: any) => Promise<any>: Call backend api 'GET /api/user/me' to get current user's information. If the process succeeds, call 'getMeSuccess'. Otherwise, call 'getMeFailure'.
 
-**8. notify_redux**
-- getNotifyList(user_id: string) -> Promise<{status: number, data: NotifyItem[]}>: Call backend API to get all unchecked notification items for the user.
-- getNotifyItem(notify_id: string) -> Promise<{status: number, data: NotifyItem}>: Call backend API to make a notification item as read and redirects to the source page of the item.
+- getNoti: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/notification' to get current user's notifications. If the process succeeds, call 'getNotiSuccess'. Otherwise, call 'getNotiFailure'.
 
-**9. subscribe_redux**
-- getSubscriptions(user_id: string) -> Promise<{status: number, data: SubscribeItem[]}>:: Call backend API to get all subscription items for the user.
+- readNoti: (notificationId: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/notification' to mark a notification as read. If the process succeeds, call 'readNotiSuccess'. Otherwise, call 'readNotiFailure'.
 
-**10. search_redux**
-- getPaperSearchResults(keyword: string) -> Promise<{status: number, data: PaperCard[]}>:  Call backend API to get the list of a paper search result.
-- getCollectionSearchResults(keyword: string) -> Promise<{status: number, data: CollectionCard[]}>: Call backend API to get the list of a paper search result.
-- getProfileSearchResults(keyword: string) -> Promise<{status: number, data: ProfileCard[]}>: Call backend API to get the list of a paper search result.
-- setSearchKeyword(keyword: string) -> Promise<{status: number, data: string}> : set the ‘keyword’ state in reducer as ‘keyword’ argument.
+- getSubscriptions: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/subscription' to get current user's subscription feed. If the process succeeds, call 'getSubscriptionsSuccess'. Otherwise, call 'getSubscriptionsFailure'.
+
+- getRecommendations: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/recommendation' to get the paper recommendation result for current user. If the process succeeds, call 'getRecommendationsSuccess'. Otherwise, call 'getRecommendationsFailure'.
+
+- getKeywordsInit: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/keyword/init' to get popular keywords for newcomers in PapersFeed. If the process succeeds, call 'getKeywordsInitFailure'. Otherwise, call 'getKeywordsInitFailure'.
+
+- makeTasteInit: (keywords: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/recommendation/init' to store selected keywords in Init page. If the process succeeds, call 'makeTasteInitSuccess'. Otherwise, call 'makeTasteInitFailure'.
+
+
+
+
+
+**2. Collection**
+- makeNewCollection: (collection: any) => (dispatch: any) => Promise<void>: Call backend api 'POST /api/collection' to make a new collection. If the process succeeds, call 'makeNewCollectionSuccess'. Otherwise, call 'makeNewCollectionFailure'.
+
+- getCollectionsByUserId: (params: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/collection/user' to get all collections of a user. If the process succeeds, call 'getCollectionsByUserIdSuccess'. Otherwise, call 'getCollectionsByUserIdFailure'.
+
+- getSharedCollectionsByUserId: (userId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/collection/user/shared' to get shared collections of a user. If the process succeeds, call 'getSharedCollectionsByUserIdSuccess'. Otherwise, call 'getSharedCollectionsByUserIdFailure'.
+
+- getCollection: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/collection' to get a collection. If the process succeeds, call 'getCollectionSuccess'. Otherwise, call 'getCollectionFailure'.
+
+- getCollectionPapers: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/paper/collection' to get papers of a collection. If the process succeeds, call 'getCollectionPapersSuccess'. Otherwise, call 'getCollectionPapersFailure'.
+
+- getCollectionMembers: (collectionID: any, pageNum: any, includesMe?: boolean) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/user/collection' to get members of a collection. If the process succeeds, call 'getCollectionMembersSuccess'. Otherwise, call 'getCollectionMembersFailure'.
+
+- setOwner: (collectionId: any, targetUserId: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/user/collection' to change the owner of a collection. If the process succeeds, call 'setOwnerSuccess'. Otherwise, call 'setOwnerFailure'.
+
+- acceptInvitation: (collectionId: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/user/collection/pending' to accept an invitation to a collection. If the process succeeds, call 'acceptInvitationSuccess'. Otherwise, call 'acceptInvitationFailure'.
+
+- dismissInvitation: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/user/collection/pending' to reject an invitation to a collection. If the process succeeds, call 'dismissInvitationSuccess'. Otherwise, call 'dismissInvitationFailure'.
+
+- setTitleAndDescription: (collectionInfo: any) => (dispatch: any) => Promise<void>: Call backend api 'PUT /api/collection' to change the title and description of a collection. If the process succeeds, call 'setTitleAndDescriptionSuccess'. Otherwise, call 'setTitleAndDescriptionFailure'.
+
+- addCollectionPaper: (collectionsAndPaper: any) => (dispatch: any) => Promise<void>: Call backend api 'PUT /api/paper/collection' to add a paper to the collection. If the process succeeds, call 'addCollectionPaperSuccess'. Otherwise, call 'addCollectionPaperFailure'.
+
+- leaveCollection: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/user/collection/self' to leave a collection. If the process succeeds, call 'leaveCollectionSuccess'. Otherwise, call 'leaveCollectionFailure'.
+
+- addNewMembers: (collectionId: any, userIdList: any) => (dispatch: any) => Promise<void>: Call backend api 'POST /api/user/collection' to add new users to the list of members of a collection. If the process succeeds, call 'addNewMembersSuccess'. Otherwise, call 'addNewMembersFailure'.
+
+- deleteMembers: (collectionId: any, userIdList: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/user/collection' to kick users off from a collection. If the process succeeds, call 'deleteMembersSuccess'. Otherwise, call 'deleteMembersFailure'.
+
+- deleteCollection: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/collection' to delete a collection. If the process succeeds, call 'deleteCollectionSuccess'. Otherwise, call 'deleteCollectionFailure'.
+
+- likeCollection: (collectionId: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/like/collection' to like a collection. If the process succeeds, call 'likeCollectionSuccess'. Otherwise, call 'likeCollectionFailure'.
+
+- unlikeCollection: (collectionId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/like/collection' to unlike a collection. If the process succeeds, call 'unlikeCollectionSuccess'. Otherwise, call 'unlikeCollectionFailure'.
+
+- searchCollection: (searchWord: any, pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/collection/search' to get the list of collection search result. If the process succeeds, call 'searchCollectionSuccess'. Otherwise, call 'searchCollectionFailure'.
+
+- getCollectionLike: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/collection/like' to get a list of collection current user has liked. If the process succeeds, call 'getCollectionLikeSuccess'. Otherwise, call 'getCollectionLikeFailure'.
+
+- changeCollectionType: (collectionId: any, collectionType: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/collection/type' to change the type of a collection. If the process succeeds, call 'changeCollectionTypeSuccess'. Otherwise, call 'changeCollectionTypeFailure'.
+
+- deleteCollectionPaper: (collectionAndPaper: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/paper/collection' to remove a paper from a collection. If the process succeeds, call 'deleteCollectionPaperSuccess'. Otherwise, call 'deleteCollectionPaperFailure'.
+
+
+
+
+
+**3. Paper**
+- getPaper: (paperId: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/paper' to get a paper. If the process succeeds, call 'getPaperSuccess'. Otherwise, call 'getPaperFailure'.
+
+- likePaper: (paperId: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/like/paper' to like a paper. If the process succeeds, call 'likePaperSuccess'. Otherwise, call 'likePaperFailure'.
+
+- unlikePaper: (paperId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/like/paper' to unlike a paper. If the process succeeds, call 'unlikePaperSuccess'. Otherwise, call 'unlikePaperFailure'.
+
+- searchPaper: (searchWord: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/paper/search' to get the result of searching papers for given keyword. If the process succeeds, call 'searchPaperSuccess'. Otherwise, call 'searchPaperFailure'.
+
+- getPaperLike: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/paper/like' to get the list of papers current user has liked. If the process succeeds, call 'getPaperLikeSuccess'. Otherwise, call 'getPaperLikeFailure'.
+
+
+
+
+
+**4. Reply**
+- getRepliesByCollection: (collectionIdAndPage: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/reply/collection' to get the list of replies on a collection. If the process succeeds, call 'getRepliesByCollectionSuccess'. Otherwise, call 'getRepliesByCollectionFailure'.
+
+- getRepliesByReview: (reviewIdAndPage: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/reply/review' to get the list of replies on a review. If the process succeeds, call 'getRepliesByReviewSuccess'. Otherwise, call 'getRepliesByReviewFailure'.
+
+- makeNewReplyCollection: (reply: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/reply/collection' to make a new reply on a collection. If the process succeeds, call 'makeNewReplyCollectionSuccess'. Otherwise, call 'makeNewReplyCollectionFailure'.
+
+- makeNewReplyReview: (reply: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/reply/review' to make a new reply on a review. If the process succeeds, call 'makeNewReplyReviewSuccess'. Otherwise, call 'makeNewReplyReviewFailure'.
+
+- editReplyCollection: (reply: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/reply/collection' to edit a reply on a collection. If the process succeeds, call 'editReplyCollectionSuccess'. Otherwise, call 'editReplyCollectionFailure'.
+
+- editReplyReview: (reply: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/reply/review' to edit a reply on a review. If the process succeeds, call 'editReplyReviewSuccess'. Otherwise, call 'editReplyReviewFailure'.
+
+- deleteReplyCollection: (replyId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/reply/collection' to delete a reply on a collection. If the process succeeds, call 'deleteReplyCollectionSuccess'. Otherwise, call 'deleteReplyCollectionFailure'.
+
+- deleteReplyReview: (replyId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/reply/review' to delete a reply on a review. If the process succeeds, call 'deleteReplyReviewSuccess'. Otherwise, call 'deleteReplyReviewFailure'.
+
+- likeReply: (replyId: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/like/reply' to like a reply. If the process succeeds, call 'likeReplySuccess'. Otherwise, call 'likeReplyFailure'.
+
+- unlikeReply: (replyId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/like/reply' to unlike a reply. If the process succeeds, call 'unlikeReplySuccess'. Otherwise, call 'unlikeReplyFailure'.
+
+
+
+
+
+**5. Review**
+- makeNewReview: (review: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/review' to create a new review. If the process succeeds, call 'makeNewReviewSuccess'. Otherwise, call 'makeNewReviewFailure'.
+
+- getReviewsByPaperId: (paperId: any, pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/review/paper' to get reviews on a paper. If the process succeeds, call 'getReviewsByPaperIdSuccess'. Otherwise, call 'getReviewsByPaperIdFailure'.
+
+- getReviewsByUserId: (userId: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/review/user' to get reviews written by specific user. If the process succeeds, call 'getReviewsByUserIdSuccess'. Otherwise, call 'getReviewsByUserIdFailure'.
+
+- getReview: (reviewId: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/review' to get a review. If the process succeeds, call 'getReviewSuccess'. Otherwise, call 'getReviewFailure'.
+
+- setReviewContent: (review: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/review' to edit the content of a review. If the process succeeds, call ' Success'. Otherwise, call ' Failure'.
+
+- likeReview: (reviewId: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/like/review' to like a review. If the process succeeds, call 'likeReviewSuccess'. Otherwise, call 'likeReviewFailure'.
+
+- unlikeReview: (reviewId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/like/review' to unlike a review. If the process succeeds, call 'unlikeReviewSuccess'. Otherwise, call 'unlikeReviewFailure'.
+
+- deleteReview: (reviewId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/review' to delete a review. If the process succeeds, call 'deleteReviewSuccess'. Otherwise, call 'deleteReviewFailure'.
+
+- getReviewLike: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/review/like' to get reviews that current user has liked. If the process succeeds, call 'getReviewLikeSuccess'. Otherwise, call 'getReviewLikeFailure'.
+
+
+
+
+
+
+**6. User**
+- getUserByUserId: (userId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/user' to get a user. If the process succeeds, call 'getUserByUserIdSuccess'. Otherwise, call 'getUserByUserIdFailure'.
+
+- getFollowersByUserId: (userId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/user/followed' to get the list of followers of a user. If the process succeeds, call 'getFollowersByUserIdSuccess'. Otherwise, call 'getFollowersByUserIdFailure'.
+
+- getFollowingsByUserId: (userId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/user/following' to get the 1ist of users that follows the selected user. If the process succeeds, call 'getFollowingsByUserIdSuccess'. Otherwise, call 'getFollowingsByUserIdFailure'.
+
+- addUserFollowing: (targetUserId: any) => (dispatch: any) => Promise<void>: Call backend api 'POST /api/follow' to follow an user. If the process succeeds, call 'addUserFollowingSuccess'. Otherwise, call 'addUserFollowingFailure'.
+
+- removeUserFollowing: (targetuserId: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/follow' to unfollow an user. If the process succeeds, call 'removeUserFollowingSuccess'. Otherwise, call 'removeUserFollowingFailure'.
+
+- editUserInfo: (newUserInfo: any) => (dispatch: any) => Promise<void>: Call backend api 'PUT /api/user' to change information of current user. If the process succeeds, call 'editUserInfoSuccess'. Otherwise, call 'editUserInfoFailure'.
+
+- searchUser: (searchWord: any, pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/user/search' to get the user search result for given keyword. If the process succeeds, call 'searchUserSuccess'. Otherwise, call 'searchUserFailure'.
+
+- searchUserNotInCollection: (searchWord: any, collectionId: any, pageNum: any) => (dispatch: any) => Promise<void>: Call backend api '/api/user/search/collection' to get the user search result for given keyword, excluding users not in the certain collection. 
+
 
 ### Frontend Relations
 The frontend relations between components and reduxes and between components, especially in relation to navigation are as follows.
