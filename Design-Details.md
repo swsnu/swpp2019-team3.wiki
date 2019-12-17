@@ -148,69 +148,70 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - onUnlikeReivew(reviewId: dict): Call unlikeReview of Review Redux to delete like to the review.
 
 **11. Search Result**
-
-**6. search_result**
-- clickPaperTabHandler(): Change to the tab showing the search result for papers.
-- clickCollectionTabHandler(): Change to the tab showing the search result for collections.
-- clickPeopleTabHandler(): Change to the tab showing the search result for the other users.
+- handleScroll(): Handle Scroll on search result.
+- searchTrigger(): Call onSearchPaper, onSearchCollection, and onSearchUser of Search Result to get search results. Called by componentDidMount.
+- viewPaperMoreHandler(): Call onSearchPaper of Search Result to get papers for the next page.
+- paperCardsMaker(): Return Paper Card.
+- paperCardDistributor(): Handle paper search result on ‘Search Result Page’.
+- collectionCardsMaker(): Return Collection Card.
+- userCardsMaker(): Return User Card.
 ***
-- onGetSearchPaperResult(search_keyword: string): Call getPaperSearchResults in Search Redux. Called by componentDidMount.
-- onGetSearchCollectionResult(search_keyword: string): Call getCollectionSearchResults of Search Redux. Called by componentDidMount.
-- onGetSearchPeopleResult(search_keyword: string): Call getProfileSearchResults of Search Redux. Called by componentDidMount.
+- onSearchPaper(searchWord: dict): Call searchPaper of Paper Redux. 
+- onSearchCollection(searchWord: string, pageNum: number): Call search Collection of Collection Redux.
+- onSearchUser(searchWord: string, pageNum: number): Call search User of User Redux. 
 
 **12. Subscription**
-**4-1. subscription**
-- onGetSubscriptions() : call getAllSubscriptions of Subscribe Redux to get subscription items.
+- handleScroll(): Handle Scroll on subscriptions.
+- viewMore(): Call onGetSubscriptions of Subscription and viewMoreNext of Subscription to get more subscription items.
+- viewMoreNext(): Call onGetRecommendations and addRecoToSub() of Subscription to get more recommendation items.
+- addRecoToSub(): Handle subscriptions and recommendations on ‘Main Page’.
+- paperCardMaker(): Return Paper Card.
+- collectionCardMaker(): Return Collection Card.
+- reviewCardMaker(): Return Review Card.
+- cardMaker(): Call paperCardMaker, collectionCardMaker, reviewCardMaker of Subscription depepding on the type of the selected card.
+***
+- onGetSubscriptions() : Call getSubscriptions of Auth Redux to get subscription items. Called by componentDidMount. 
+- onGetRecommendations(): Call getRecommendations of Auth Redux to get recommendation items. Called by componentDidMount.
 
 **13. Tutorial**
+- handleStart(): Redirect to ‘Init Page’ or ‘Main Page’ depending on the previous url(sign up/ others).
 
 **14. Account Setting**
-**11. profile_edit**
-- clickPhotoChangeHandler(): Open ‘Browse File’ popup so that user can choose one of the photos in the Paperfeed DB.
-- clickApplyHanlder(): Call onSetUserProfile of ProfileEdit and redirect to ‘Profile Page’. 
+- checkPhotoBoxHandler(): Handle the change of the profile photo of the user.
+- clickApplyButton(): Call onEditMyInfo of Account Setting to update user profile.
+- photoCheckMaker(index: number): Return Photo Check Box.
 ***
-- onSetUserProfile(user_id: number, description: string, photo_id: number): Call setUserProfile of User Redux to apply changes on the user’s profile.
+- onEditMyInfo(newUserInfo: dict): Call editUserInfo of User Redux to update user information.
+- onGetMe(): Call getMe of Auth Redux to get the user’s information.
 
-
-**5-2. my_account**
-- clickMyProfileHandler(user_id: string): redirect to the ‘Profile Detail Page’ of the user.
-***
-- onSignOut(): Call signOut to process signing out then redirect to ‘Intro Page’.
 **15. Profile Detail**
-
-**8. profile_detail**
-- _Condition_
-  - If a user is the owner of the profile page, there should be the 'edit' button. Otherwise, there should be the 'follow'/'unfollow' button.
-  - If the user follows the owner, there should be 'unfollow' button and if the user does not follow the owner, there should be 'follow' button.
+  - If a user is the owner of the profile page, there should be the 'edit' button. Otherwise, there should be the 'Follow'/’Unfollow' button.
+  - If the user follows the owner, there should be 'unfollow' button and if the user does not follow the owner, there should be 'Follow' button.
 ***
 - clickFollowerListHandler():  Redirect to ‘Follower List Page’.
 - clickFollowingListHandler(): Redirect to ‘Following List Page’.
 - clickEditHandler(): Redirect to ‘Profile Edit Page’.
-- clickFollowHandler(): Change the follow status between the user and the owner of the profile by calling onAddFollower and onAddFollowing of ProfileDetail.
-- clickUnfollowHandler(): Change the follow status between the user and the owner of the profile by calling onRemoveFollower and onRemoveFollowing of ProfileDetail.
-- clickCollectionHandler(): Show the list of collections created by the owner by calling onGetCollections of ProfileDetail.
-- clickReviewHandler():Show the list of reviews created by the owner by calling onGetReviews of ProfileDetail.
+- clickFollowHandler(): Change the follow status between the user and the owner of the profile by calling onFollow of Profile Detail.
+- clickUnfollowHandler(): Change the follow status between the user and the owner of the profile by onUnFollow of Profile Detail.
+- clickCollectionMoreHandler(): Show the list of collections created by the owner on the next page by calling onGetCollections of Profile Detail.
+- clickReviewMoreHandler(): Show the list of reviews created by the owner on the next page by calling onGetReviews of Profile Detail.
+- collectionCardMaker(collection: dict): Return Collection Card.
+- reviewCardMaker(review: dict): Return Review Card.
+- initProfileDetail(): Call onGetUser, onGetCollections, onGetReviews of Profile Detail to get the information of owner of ‘Profile Detail Page’. Called by componentDidMount.
 ***
-- onGetCollections(user_id:number): Call getCollectionsByUserId of Collection Redux to get the list of collections created by the owner of the profile. Called by componentDidMount.
-- onGetReviews(user_id:number): Call getReviewsByUserId of Review Redux to get the list of reviews written by the owner of the profile.
-- onGetProfile(user_id:number): Call getUserByUserId of User Redux to get the information about the owner of the profile page. Called by componentDidMount.
-- onGetFollowers(user_id:number): Call getFollowersByUserId of User Redux to get the list of followers of the owner of the profile page. Called by componentDidMount.
-- onGetFollowings(user_id:number): Call getFollowingsByUserId of User Redux to get the list of followings of the owner of the profile page. Called by componentDidMount.
-- onAddFollower(user_id:number, user_id:number): Call addUserFollower of User Redux to add the current user to the list of followers of the owner of the profile page.
-- onAddFollowing(user_id:number, user_id:number): Call addUserFollowing of User Redux to add the owner of the profile page  to the list of followers of the user.
-- onRemoveFollower(user_id:number, user_id:number): Call removeUserFollower of User Redux to remove the current user from the list of followers of the owner of the profile page.
-- onRemoveFollowing(user_id:number, user_id:number): Call removeUserFollowing of User Redux to remove the owner of the profile page from the list of followings of the user.
+- onGetUser(userId: dict): Call getUserByUserId of User Redux to get the information of the owner of ‘Profile Detail Page’.
+- onGetCollections(userId: dict): Call getCollectionsByUserId of Collection Redux to get the list of collections created by the owner of the profile. 
+- onGetReviews(userId: dict): Call getReviewsByUserId of Review Redux to get the list of reviews written by the owner of the profile.
+- onFollow(targetId: dict): Call addUserFollowing of User Redux to add the current user to the list of followers of the owner of the profile page.
+- onUnFollowr(targetId: dict): Call removeUserFollowing of User Redux to remove the owner of the profile page from the list of followings of the user.
 
 **16. User List**
-**9. follower_list**
-- clickUserHandler(user_id: number): Redirect to 'Profile Page' of the selected user.
-
-**10. following_list**
-- clickUserHandler(user_id: number): Redirect to 'Profile Page' of the selected user.
-
-- 여기까지 component
-
-
+- getUsersTrigger(pageNum: number): Call onFollowingUser if mode is followings, call onFollowerUser if mode is followers, and call onGetMembers if mode is “members” of User List.
+- userCardsMaker(user: dict): Return User Card. 
+***
+- onFollowerUser(userId: dict): Call getFollowersByUserId of User Redux to get followers of the selected user.
+- onFollowingUser(userId: dict): Call getFollowingsByUserId of User Redux to get followings of the selected user.
+- onGetMembers(collectionId: number, pageNum: number): Call getCollectionMembers of Collection Redux to get members of the collection.
 
 
 **5. upper_bar**
