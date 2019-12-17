@@ -1,4 +1,4 @@
-2019/12/17, version 1.22
+2019/12/17, version 1.23
 
 ### Document Revision History
 > Rev. 1.00 2019-10-05 - initial version
@@ -12,6 +12,8 @@
 > Rev. 1.21 2019-12-17 - UI specification updated
 
 > Rev. 1.22 2019-12-17 - Update User Stories - Profile/Account Setting, Collection features
+
+> Rev. 1.23 2019-12-17 - Update User Stories - Paper/Review/Reply features
 
 
 # PapersFeed: Requirements and Specification Document
@@ -87,8 +89,8 @@ Then I should be on ‘Main Page’ of PapersFeed
 Exception (1): Not fill ‘ID’ and ‘password’ input areas correctly or completely
 ```
 
-## Main Page
-### Upper bar: Search (Sprint 3)
+## Main Page / Search Result Page
+### Upper bar: Logo (Sprint 3)
 **1**
 ```
 As a graduate student,
@@ -105,6 +107,7 @@ When I click 'PapersFeed' logo
 Then I should be on the main page
 ```
 
+### Upper bar: Search (Sprint 3)
 **2**
 ```
 As an undergraduate planning to write a report,
@@ -119,7 +122,7 @@ Scenario: Get information of papers as results of searching
 Given I am on ‘Main Page’
 When I type keywords or titles in ‘search’ on the ‘Upper bar’
 And I press ‘Search’ button on the ‘Upper bar’ - (1)
-Then I should be on ‘Search’ Page with ‘Paper’ tab
+Then I should be on ‘Search Result’ Page with ‘Paper’ tab
 And I should see papers with the keywords or titles
 
 Exception (1): search input is empty
@@ -139,9 +142,9 @@ Scenario: Get information of collections as results of searching
 Given I am on ‘Main Page’
 When I type “ML” in ‘search’ on the ‘Upper bar’
 And I press ‘Search’ button on the ‘Upper bar’ - (1)
-Then I should be on ‘Search’ Page with ‘Paper’ tab
+Then I should be on ‘Search Result’ Page with ‘Paper’ tab
 When I press ‘Collection’ tab
-Then I should be on ‘Search’ Page with ‘Collection’ tab
+Then I should be on ‘Search Result’ Page with ‘Collection’ tab
 And I should see collections with keywords or a name related to “Machine Learning”
 
 Exception (1): search input is empty
@@ -161,9 +164,9 @@ Scenario: Get information of “K”, one of my co-workers as results of searchi
 Given I am on ‘Main Page’
 When I type “K” in ‘search’ on the ‘Upper bar’
 And I press ‘Search’ button on the ‘Upper bar’ - (1)
-Then I should be on ‘Search’ Page with ‘Paper’ tab
+Then I should be on ‘Search Result’ Page with ‘Paper’ tab
 When I press ‘People’ tab
-Then I should be on ‘Search’ Page with ‘People’ tab
+Then I should be on ‘Search Result’ Page with ‘People’ tab
 And I should see users with a name similar to “K”
 
 Exception (1): search input is empty
@@ -427,7 +430,7 @@ And I see the list of papers that I have liked
 ```
 
 
-## Profile Page
+## Profile Page / Account Setting Page
 ### Following/ Followed (Sprint 3)
 **1**
 ```
@@ -693,7 +696,7 @@ Then I should be on ‘Review Detail’ of “Terrible”
 ```
 
 
-## Collection Page
+## Collection Detail Page / Manage Collection Page
 ### Manage the collection list : access & add (Sprint 3)
 **1**
 ```
@@ -959,7 +962,7 @@ And I should not see "qwer" collection from the list of collections
 ```
 
 
-## Paper Page
+## Paper Detail Page / Review Detail Page / Create Review Page / Edit Review Page
 ### Detail page of a paper (Sprint 2)
 **1**
 ```
@@ -1031,7 +1034,8 @@ Then I should be on ‘Add Reviews’ page
 And I should see ‘Paper Specification (Summary)’ about paper “A”
 When I type my reviews in textarea of title and content
 And I press ‘Review’
-Then I should be on ‘Review Detail’ of the created review
+Then I should be on ‘Paper’ of the paper
+And I should see the created review with my name
 ```
 
 **5**
@@ -1083,7 +1087,7 @@ And I should see “my comment” as title of the review
 **7**
 ```
 As an undergraduate of an university,
-I want to delete my review on the certail paper
+I want to delete my review on the certain paper
 so that other users can’t read it
 ```
 
@@ -1227,10 +1231,32 @@ And I should see ‘Replies’ of “bad comment”
 And I should see “hurtful reply” on ‘Replies’
 When I press ‘Delete’ of “hurtful reply”
 And I should not see “hurtful reply” on ‘Reviews’
+
+**14**
+```
+As a intern of “lab 301”,
+I want to write an anonymous review on papers I have recently read
+so that I can express my opinion without my name
+```
+
+Acceptance test
+```
+Feature: Users can write anonymous reviews on certain papers
+Scenario: Add anonymous reviews on paper “A”
+Given I am on ‘Paper Page’ of the paper “A”
+When I press ‘Add’ on ‘Reviews’
+Then I should be on ‘Add Reviews’ page
+And I should see ‘Paper Specification (Summary)’ about paper “A”
+When I type my reviews in textarea of title and content
+And I checked 'Write it anonymously'
+And I press ‘Review’
+Then I should be on ‘Paper Page’ of the paper
+And I should see the created review with my name (because the author of anonymous reviews can see her or his name)
+And Other users should see the created review without my name
 ```
 
 ### Add a paper to collections (Sprint 3)
-**14**
+**15**
 ```
 As a undergraduate writing graduate paper,
 I want to add some papers to one of my collections
@@ -1251,7 +1277,7 @@ When I press ‘Return to the paper’ (surely I can press ‘Check my Collectio
 Then ‘Scrap popup’ should be closed
 ```
 
-**15**
+**16**
 ```
 As a graduate student,
 I want to add a paper to a new collection
