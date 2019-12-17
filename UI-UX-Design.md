@@ -8,11 +8,9 @@
 > Rev. 2.00 2019-12-17 - update UI design(reflect final UI structure)
 
 
-> Rev. 2.01 2019-12-17 - slightly modified picture
-
 ## UI Diagram
-![UI_draft_4](https://user-images.githubusercontent.com/54832818/70958523-da804000-20bc-11ea-8e93-fe5518106084.png)
 
+![UI_draft_4_1](https://user-images.githubusercontent.com/54832818/70959203-e5d46b00-20be-11ea-87ef-bc12282f13eb.png)
 This is the UI flow chart of PapersFeed.
 Components may be added or deleted during development.
 
