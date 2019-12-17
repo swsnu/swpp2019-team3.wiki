@@ -17,7 +17,7 @@
 
 > Rev. 2.01 2019-12-17 - Update UI photo
 
-> Rev. 2.02 2019-12-17 - Add a description for 'Collection Member' on view
+> Rev. 2.02 2019-12-17 - View slightly modified
 
 # System Architecture
 The overall system architecture of PapersFeed is represented as follows. It consists of two main components: frontend and backend. Deployment components like database and servers are included as well. Especially, we will use Microsoft Azure services and apply some ML features for recommendation to users and extracting keywords from abstracts of papers.
@@ -95,36 +95,36 @@ Overall user interface for view design is as follows.
 - ‘collections’ tab gets the list of collections created by the owner of Profile Page and shows them. If a user clicks the name of one of collections on the list, navigate to ‘Collection Detail Page’ of the selected collection.
 - ‘reviews’ tab gets the list of reviews written by the owner of 'Profile Page' and shows them. If a user clicks the name of one of reviews on the list, navigate to ‘Review Detail Page’ of the selected review.
 
-**9. Follower List (‘/profile_id=[number]/followers’)**
+**8. Follower List (‘/profile_id=[number]/followers’)**
 - Show the follower list of a user.
 - If a user clicks the name of one of the other users on the list, navigate to ‘Profile Page’ of the selected user.
  
-**10. Following List (‘/profile_id=[number]/followings’)**
+**9. Following List (‘/profile_id=[number]/followings’)**
 - Show the following list of a user.
 - If a user clicks the name of one of the other users on the list, navigate to ‘Profile Page’ of the selected user.
 
-**11. Account Setting('/account_setting')**
+**10. Account Setting('/account_setting')**
 - A page for letting a user change his or her username, email, description or profile photo.
 - If a user clicks 'Apply' button after making any change on his or her profile infomation, the change will be applied.
 - If a user does not make any change on his or her profile info, 'Apply' button will be disabled.
 - If a user clicks 'Go to Profile' button, navigates to 'Profile Detail' page of his or her own.
 
-**12. Side Bar**
+**11. Side Bar**
 - Contains 'Main', 'Collection' and 'History' buttons, each are the links to 'Main', 'My Collection' and 'History' page.
 - Always rendered at all pages except popup windows and 'Intro' Pages.
 
-**13. History Page(‘/history’)**
+**12. History Page(‘/history’)**
 - Shows the list of papers, collections and reviews user liked.
 - There are three tabs, each tab contains each list above.
 - A user may navigates to the detail page of each items.
 
-**14. My Collections (‘/collections’)**
+**13. My Collections (‘/collections’)**
 - Show list of collections which a user owns or a user is a member.
 - There are ‘all’ tab and ‘shared’ tab, and the ‘all’ tab is selected by default.
 - ‘all’ tab shows the list of all collections where the user is the owner or member, and shows them. If the user clicks the name of one of collections on the list, navigate to ‘Collection Detail Page’ of the selected collection.
 - ‘shared’ tab shows the list of collections which include the user and have multiple members, and shows them. If the user clicks one of collections on the list, navigate to ‘Collection Detail Page’ of the selected collection.
 
-**16. Collection Detail (‘/collection_id=[number]’)**
+**14. Collection Detail (‘/collection_id=[number]’)**
 - Show information of the collection and list of papers included in the collection
 - There are 'Like' or 'Unlike' button, 'Members' button, ‘Invite’ button, ‘Manage’ button (or 'Leave' button), and specfiication of the collection. Also there are a list of papers included in the collection and a list of replies about the collection.
 - If a user clicks either 'Like' or 'Unlike' button, the activity will be recorded on the server.
@@ -135,11 +135,11 @@ Overall user interface for view design is as follows.
 - If a user clicks one of the papers on the list, navigates to ‘Paper Detail’ page of the paper.
 - If a user is a member of this collection, he or she can remove any papers from the collection by clicking 'Delete' button 
 
-**17. Collection Members ('collection_id=[number]/members')**
+**15. Collection Members ('collection_id=[number]/members')**
 - Shows the list of members of a collection.
 - If a user clicks one of the members, navigates to 'Profile Detail' page of selected member.
 
-**18. Manage Collection (‘collection_id=[number]/manage’)**
+**16. Manage Collection (‘collection_id=[number]/manage’)**
 - A page for managing the selected collection. Only the owner of the collection can access to this page.
 - There are text areas to write a new collection name and description, ‘Update Collection’ button, 'Cancel' button, ‘Manage Members’ button, 'Private Collection' or 'Public collection' button,  ‘Transfer Ownership’ button, and ‘Delete Collection’ button.
 - If a user clicks ‘Update Collection’ button, the change on the collection name or description will be applied. If there is no change of them, the button will be disabled.
@@ -149,7 +149,7 @@ Overall user interface for view design is as follows.
 - If a user clicks 'Transfer Ownership' button, 'Transfer ownership to' popup will appear. The user may select one of the member to become a new owner of the collection. Since this action cannot be reverted once done, a popup that warns user before confirming the action will appear.
 - If a user clicks 'Delete Collection' button, a popup that warns user before confirming the action will appear. Once user confirms the action, the collection will be deleted forever.
  
-**19. Paper Detail (‘/paper_id=[number]’)**
+**17. Paper Detail (‘/paper_id=[number]’)**
 - Show paper specification of a paper and reviews on it.
 - There are 'url' button, 'like' button (or 'unlike' button), ‘Add to Collection’ button, ‘Create’ button to create a review, and keyword buttons of a paper.
 - If a user clicks 'url' button, navigates to the external page of PapersFeed, which may contain the original source or paper described at 'Paper Detail' page.
@@ -158,14 +158,14 @@ Overall user interface for view design is as follows.
 - If a user clicks the name of one of the reviews on the list, navigate to 'Review Detail Page' of the selected review.
 - If a user clicks one of the keyword button, navigates to 'Search Result' page and shows the search result of the selected keyword.
 
-**20. Review Create (‘/paper_id=[number]/create’)**
+**18. Review Create (‘/paper_id=[number]/create’)**
 - Create a review on a paper.
 - There are the specfiication of related paper, text areas to write the title and content of a review, 'Cancel' button and 'Create' button.
 - If a user clicks 'Cancel' button, the text on title input box and content input box will be discarded and navigates to 'Paper Detail' page.
 - If a user fills the text areas and clicks 'Create' button, navigates to 'Paper Detail' page and the new review should be added to the review list of the paper.
 
  
-**21. Review Detail (‘/review_id=[number]’)**
+**19. Review Detail (‘/review_id=[number]’)**
 - Show a review on a paper.
 - There are the specfiication of a review such as title and description and etc, ‘like/unlike’ button, ‘edit’ button, ‘delete’ button. There is also a section for replies.
 - A user can like or unlike a review by clicking 'like' button or 'unlike' button.
@@ -173,12 +173,11 @@ Overall user interface for view design is as follows.
 - If the user clicks ‘delete’ button, the review should be deleted and navigate to ‘Paper Detail’ page of the related paper.
 - The reply section consist of a text area for a new reply, ‘Add’ button for a new reply, and ‘edit’ button, ‘delete’ and ‘like/unlike’ button for each reply.
 
-**22. Review Edit (‘review_id=[number]/edit’)**
+**20. Review Edit (‘review_id=[number]/edit’)**
 - Edit selected review.
 - There are the specfiication of a related paper, text areas to edit the title and content of a review, 'Cancel' button and 'Create' button.
 - If a user clicks 'Cancel' button, the change on title input box and content input box will be discarded and navigates to 'Review Detail' page.
 - If a user fills the text areas and clicks 'Edit' button, the change will be applied and navigates to 'Review Detail' page.
-
 
 
 
