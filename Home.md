@@ -10,3 +10,5 @@
 ### [Design Detail](https://github.com/swsnu/swpp2019-team3/wiki/Design-Details)
 
 ### [Implementation Plan and Testing Plan](https://github.com/swsnu/swpp2019-team3/wiki/Implementation-Plan-and-Testing-Plan)
+***
+## [Poster](https://github.com/swsnu/swpp2019-team3/wiki/Poster)
