@@ -23,10 +23,16 @@
 
 > Rev. 1.14 2019-12-17 - Update Model Table
 
+> Rev. 1.20 2019-12-17 - Add ML Image
+
 # System Architecture
 The overall system architecture of PapersFeed is represented as follows. It consists of three main components: frontend, backend and ML(machine learning) machine. Deployment components like database and servers are included as well. We exploit many external APIs for getting information of papers and used Azure Text Analytics for extracting keywords from abstracts of papers.
 
 <img width="995" alt="스크린샷 2019-12-16 14 45 29" src="https://user-images.githubusercontent.com/35535636/70976124-b6d5ed80-20ee-11ea-8b91-b878c8b964fb.png">
+
+
+This is an image about the structure of our recommender system and how it has been developed. ML server gets data of user actions from PapersFeed server once a day through RESTful api. The raw data are converted into ffm format using Doc2Vec model of gensim(for abstracts of papers) and utils of pandas. With these input data, recommender model is trained usign xDeepFM algorithm and returns prediction values between users and papers. The predicted values are sorted and 100 papers with high scores for each user are passed to the backend server of PapersFeed again.
+<img src="https://user-images.githubusercontent.com/35531071/70999113-1a2a4480-211c-11ea-82c1-8f28d47973eb.png">
 
 ## Model
 This is the model diagram of PapersFeed. 'Field Type' is based on Django.(EnumField as used in 'django-mysql') Also, we used the 'notifications' app from [django-notifications](https://github.com/django-notifications/django-notifications).
