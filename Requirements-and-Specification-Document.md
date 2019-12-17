@@ -1392,6 +1392,7 @@ Plans after sprint 2 are written next to subtitles of features in the user story
 ## Overall UI and Storyboard
 ![UI_draft_4_2](https://user-images.githubusercontent.com/54832818/70988796-cb71b000-2105-11ea-9a9b-24008562c329.png)
 
+## UI details
 ### 1. Intro
 ![PapersFeed - Chrome 2019-12-17 오후 12_37_28](https://user-images.githubusercontent.com/54832818/70970886-f0086080-20e2-11ea-81c8-380e8bcdec22.png)
 
