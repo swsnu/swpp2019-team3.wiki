@@ -1,4 +1,4 @@
-2019/12/17, version 2.00
+2019/12/17, version 1.22
 
 ### Document Revision History
 > Rev. 1.00 2019-10-05 - initial version
@@ -9,7 +9,9 @@
 
 > Rev. 1.20 2019-12-17 - Update User Stories - Main Page
 
-> Rev. 2.00 2019-12-17 - UI specification updated
+> Rev. 1.21 2019-12-17 - UI specification updated
+
+> Rev. 1.22 2019-12-17 - Update User Stories - Profile/Account Setting, Collection features
 
 
 # PapersFeed: Requirements and Specification Document
@@ -611,7 +613,7 @@ When I click "My opinion on the paper" from the list
 Then I should be on ‘Review Detail’ of "My opinion on the paper" 
 ```
 
-### Edit profile (Sprint 2)
+### Account Setting (Sprint 2)
 **11**
 ```
 As a new member of "lab zero"
@@ -625,11 +627,10 @@ Feature: User can change his or her profile photo.
 Scenario: Change my profile photo from "Image A" to "Image B"
 Given I am on my ‘Profile’ page
 Then I should see my profile image as "Image A"
-When I press ‘Edit’ button
-Then I should be on ‘Edit Profile’ page
-When I press ‘Change your profile photo’ button
-Then I should be on ‘Browse File’ popup
-When I select "Image B" and press ‘Confirm’ button
+When I press ‘Setting’ button
+Then I should be on ‘Account Setting’ page
+When I press one of photos in the ‘Edit profile photo’ section
+When I press 'Apply’ button and 'Go to Profile' button
 Then I should be on my ‘Profile’ page
 And I should see my profile image as "Image B"
 ```
@@ -647,10 +648,10 @@ Feature: User can change his or her profile description.
 Scenario: Change my profile description from "text A" to "text B"
 Given I am on my ‘Profile’ page
 Then I should see my profile description as "text A"
-When I press ‘Edit’ button
-Then I should be on ‘Edit Profile’ page
-When I fill ‘Enter your new description’ with "text B" 
-And I press ‘Apply’ button
+When I press ‘Setting’ button
+Then I should be on ‘Account Setting’ page
+When I fill ‘Edit description’ with "text B" 
+And I press ‘Apply’ button and 'Go to Profile' button
 Then I should be on my ‘Profile’ page
 And I should see my profile description as "text B"
 ```
@@ -766,8 +767,7 @@ When I press ‘Invite’ button
 Then I should see ‘Invite to the collection’ popup
 When I press "Emily" from the ‘user list’ -(1)
 And I press ‘Invite’ button
-Then I should be on "CA" ‘Collection’ page
-And I should see a message which says "Emily is now sharing this collection."
+Then I should not see "Emily" on the popup (because she has been invited)
 
 Exception (1): The user "Emily" is not found.
 ```
@@ -778,16 +778,15 @@ Feature: A user can invite other users to his or her collection when he or she i
 Scenario: Invite "Emily" to my collection "CA" when I am on its ‘Collection’ page
 Given that I am on "CA" ‘Collection’ page
 And I am the owner of "CA" collection
-When I press ‘Edit’ button
-Then I should be on ‘Edit Collection’ page
-When I press ‘Manage sharing use’ button
-Then I should see ‘Manage sharing user’ popup
-When I press ‘Invite new user’ button
+When I press ‘Manage’ button
+Then I should be on ‘Manage Collection’ page
+When I press ‘Manage Members’ button
+Then I should see ‘Manage Members’ popup
+When I press ‘Invite New Users’ button
 Then I should see ‘Invite to the collection’ popup
 When I press "Emily" from the ‘user list’ -(1)
 And I press ‘Invite’ button
-Then I should be on "CA" ‘Collection’ page
-And I should see a message which says "Emily is now sharing this collection."
+Then I should not see "Emily" on the popup (because she has been invited)
 
 Exception (1): The user "Emily" is not found.
 ```
@@ -801,8 +800,7 @@ When I fill ‘Input user name’ with "Emily" and press ‘Enter’ key
 Then I should see "Emily" from the ‘user list’ -(1)
 When I press "Emily" from the ‘user list’
 And I press ‘Invite’ button
-Then I should be on "CA" ‘Collection’ page
-And I should see a message which says "Emily is now sharing this collection."
+Then I should not see "Emily" on the popup (because she has been invited)
 
 Exception (1): The user "Emily" is not found.
 ```
@@ -820,12 +818,9 @@ Acceptance test
 Feature: A user can open other user's profile page who shares his or her collection.
 Scenario: Open "Emily"'s ‘Profile’ page who shares my collection "CA"
 Given that I am on "CA" ‘Collection’ page
-And I am the owner of "CA" collection
-When I press ‘Edit’ button
-Then I should be on ‘Edit Collection’ page
-When I press ‘Manage sharing user’ button
-Then I should see ‘Manage sharing user’ popup
-When I press "Emily" from the ‘user list’
+When I press ‘Members’ button
+Then I should be on ‘Members List’ page
+When I press "Emily" from the ‘Member list’
 Then I should be on "Emily”'s ‘Profile’ page
 ```
 
@@ -842,10 +837,10 @@ Feature: A user can change the name of collection that he or she owns.
 Scenario: Change the name of collection from "Papers about computer" to "Deep Learning Collection"
 Given I am on "Papers about computer" ‘Collection’ page
 And I am the owner of "Papers about computer" collection page
-When I press ‘Edit’ button
-Then I should be on ‘Edit Collection’
-When I fill ‘Enter new collection name’ with "Deep Learning Collection"
-And I press ‘Apply’ button
+When I press ‘Manage’ button
+Then I should be on ‘Manage Collection’
+When I fill ‘Title’ with "Deep Learning Collection"
+And I press ‘Apply’ button and 'Cancel' button
 Then I should be on "Deep Learning Collection" ‘Collection’ page
 ```
 
@@ -863,10 +858,10 @@ Scenario: Change the description of "Deep Learning Collection" collection page f
 Given I am on "Deep Learning Collection" ‘Collection’ page
 And I am the owner of "Deep Learning Collection" collection
 Then I should see "asdf" as the description of "Deep Learning Collection" collection page
-When I press ‘Edit’ button
-Then I should be on ‘Edit Collection’
-When I fill ‘Enter new collection description’ with "papers about deep learning"
-And I press ‘Apply’ button
+When I press ‘Manage’ button
+Then I should be on ‘Manage Collection’
+When I fill ‘Description’ with "papers about deep learning"
+And I press ‘Apply’ button and 'Cancel' button
 Then I should be on "Deep Learning Collection" ‘Collection’ page
 And I should see "papers about deep learning" as the description of "Deep Learning Collection" ‘Collection’ page
 ```
@@ -884,16 +879,15 @@ Feature: A user can transfer the ownership of the collection that he or she owns
 Scenario: Transfer the ownership of "CA" collection to "Emily"
 Given I am on "CA" ‘Collection’ page
 And I am the owner of "CA" collection
-When I press ‘Edit’ button
-Then I should be on ‘Edit Collection’
-When I press ‘Transfer to another user’
-Then I should see ‘Transfer Collection’ popup
-When I press "Emily" from ‘User List’
+When I press ‘Manage’ button
+Then I should be on ‘Manage Collection’
+When I press ‘Transfer Ownership’
+Then I should see ‘Transfer Ownership’ popup
+When I press "Emily" from ‘User List’ and 'Transfer To...' button
 Then I should see ‘Warning’ popup
 When I press ‘Confirm’ button
-Then I should be on "CA" ‘Collection’ page
-And I should see a message that says "CA is now owned by Emily."
-And I should not see ‘Edit’ button
+Then I should be on "CA" ‘Collection’ page (because you are not the owner of the collection now)
+And I should see ‘Leave’ button instead of 'Manage' button
 ```
 
 **9**
@@ -909,15 +903,15 @@ Feature: A user can kick out the other user from a collection that he or she own
 Scenario: Kick out "Kent" from "CA" collection page
 Given I am on "CA" ‘Collection’ page
 And I am the owner of "CA" collection
-When I press ‘Edit’ button
-Then I should be on ‘Edit Collection’ page
-When I press ‘Manage sharing user’
-Then I should see ‘Manage sharing user’ popup
-When I press ‘Remove’ button next to "Kent" from ‘User List’
+When I press ‘Manage’ button
+Then I should be on ‘Manage Collection’ page
+When I press ‘Manage Members’
+Then I should see ‘Manage Members’ popup
+When I press ‘Kick off...’ button
+and select "Kent" from ‘User List’ and 'Confirm' button
 Then I should see ‘Warning’ popup
 When I press ‘Confirm’ button
-Then I should see ‘Manage sharing user’ popup
-And I should see a message that says "Kent is kicked out from the collection."
+Then I should see ‘Manage Members’ popup
 And I should not see "Kent" from ‘user list’
 ```
 
@@ -934,13 +928,33 @@ Feature: User can remove the collection that he or she owns.
 Scenario: Remove "qwer" collection
 Given I am on "qwer" ‘Collection’ page
 And I am the owner of "qwer" collection 
-When I press ‘Edit’ button
-Then I should be on ‘Edit Collection’ page
+When I press ‘Manage’ button
+Then I should be on ‘Manage Collection’ page
 When I press ‘Delete Collection’ button
 Then I should see ‘Warning’ popup
 When I press ‘Confirm’ button
-Then I should be on ‘My Collection’ page
-And I should see a message that says "The collection 'qwer' is removed."
+Then I should be on ‘My Collection’ page (because the collection doesn't exist now)
+And I should not see "qwer" collection from the list of collections
+```
+
+**11**
+```
+As a graduate student,
+I want to leave "not serious" collection 
+So that I don't see the unnecessary collection
+```
+
+Acceptance test
+```
+Feature: User can remove the collection that he or she owns.
+Scenario: Leave "not serious" collection
+Given I am on "not serious" ‘Collection’ page
+And the collection is private
+And I am the member(not owner) of "not serious" collection
+When I press ‘Leave’ button
+Then I should see ‘Warning’ popup
+When I press ‘Confirm’ button
+Then I should be on ‘My Collection’ page (because you are not a member of the private collection now)
 And I should not see "qwer" collection from the list of collections
 ```
 
