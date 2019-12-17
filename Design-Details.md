@@ -11,6 +11,8 @@
 
 > Rev. 1.10 2019-12-17 - frontend components & frontend relations photo change
 
+> Rev. 1.2 2019-12-17 - frontend algorithm: components(on change)
+
 # Design Details
 ## Frontend Design
 
@@ -22,37 +24,128 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 
 ### Frontend Algorithms - Components
 
-**1. intro**
- - clickSignupHandler(): Open 'Sign Up' popup.
- - clickSigninHandler(): Open 'Sign In' popup.
-
-**2. sign_up**
- - onSignUpSubmit(user_id: string, user_pw: string): Call signUpRequest of Auth Redux to add new user to PapersFeed DB.
-
-**3. sign_in**
- - onSignInSubmit(user_id: string, user_pw: string): Call signInRequest of Auth Redux for signing in.
-
-**4. main**
-
-**4-1. subscription**
-- onGetSubscriptions() : call getAllSubscriptions of Subscribe Redux to get subscription items.
-
-**5. upper_bar**
-- clickLogoHandler(): Redirect to main page.
-- clickNotificationHandler(): Set a flag state which decides to render Notification component.
-- clickUpperBarProfileHandler(): Set a flag state which decides to render Notification component.
-- clickSearchButtonHandler(search_keyword: string): Call setSearchKeyword of Search Redux to search papers, collections and users for the string user entered, then redirect to ‘Search Result Page’.
+**1. CollectionDetail**
+- _Condition_
+  - If a user is the member of the collection, there should be ‘invite’
+  - If a user is the owner of the collection, there should be 'invite' and 'manage' button
+  - If a user is in pending state(invited to the collection), there should be 'accept' and 'dismiss' button
+  - If a user likes the collection, there should be ‘unlike’ button(empty heart) and if a user does not like the collection, there should be ‘like’(full heart) button.
 ***
-- onGetProfileImage(): Call getUserByUserId of User Redux to get the profile image of current user. Called by componentDidMount. 
-
-**5-1. notification**
-- onGetNotifyItem(notify_id: string): Call getNotifyItem of Notify Redux, then redirect to the source of each item of ‘notify_list’.
-- onGetNotifications(): Call getNotifyList of Notify Redux to get every active notification. Called by componentDidMount.
-
-**5-2. my_account**
-- clickMyProfileHandler(user_id: string): redirect to the ‘Profile Detail Page’ of the user.
+- getAuthorizedInfo(): Redirect to 'Main Page' if the collection is private and user is not a member of the collection. Call getPaperTrigger() if the collection is not private or the user is a member/owner of the collection. Called by componentDidMount.
+- getPapersTrigger(pageNum: number): Call onGetCollectionPapers of CollectionDetail to get papers of the collection.
+- addNewReplyHandler(): Call onMakeNewReply of CollectionDetail to add a new reply to the collection.
+- handleClickDeletePaper(): Call onDeleteCollectionPaper of CollectionDetail to delete a paper from the collection.
+- paperCardMaker(): Return PaperCard
+- clickMoreButtonHandler(): Call onGetReplies of CollectionDetail to get replies for the next page
+- handleCollectionPapers(): Call forEachHalde of CollectionDetail to get each paper page of the collection
+- forEachHandlePaper(i: numer): Call onGetCollectionPapers of CollectionDetail to get papers on the specific page.
+- initCollectionDetail(): Call onGetCollection and onGetMembers of CollectionDetail to get information of the collection. Called by componentDidMount.
+- handleReplies(): Call forEachHaldeReply of CollectionDetail to get each reply page of the collection
+- forEachHandleReply(i: number): Call onGetReplies of CollectionDetail to get replies on the specific page.
+- clickLikeButtonHandler(): Call onLikeCollection of CollectionDetail to change the like status between the user and the collection.
+- clickUnlikeButtonHandler(): Call onUnlikeCollection of CollectionDetail to change the like status between the user and the collection.
 ***
-- onSignOut(): Call signOut to process signing out then redirect to ‘Intro Page’.
+- onGetCollection(collectionId: dict): Call getCollection of Collection Redux to get the specific collection.
+- onGetCollectionPapers(collectionId: dict): Call getCollectionPapers of Collection Redux to get information of the papers included in the collection. 
+- onGetReplies(collectionId: dict): Call getReplieseByCollection of Collection Redux to get information of the replies about the collection.
+- onGetMembers(collectionId: dict): Call getCollectionMembers of Collection Redux to get members of the collection.
+- onLikeCollection(collectionId: dict): Call likeCollection of Collection Redux to add the user to the list of the users who like the collection. 
+- onUnlikeCollection(collectionId: dict): Call unlikeCollection of Collection Redux to remove the user from the list of the users who like the collection. 
+- onMakeNewReply(reply: dict): Call makeNewReplyCollection of Reply Redux to add a reply to the collection.
+- onAcceptInvitation(collectioId: dict): Call acceptIniviation of Collection Redux to accept the invitation to the collection.
+- onDismissInivitation(collectionId: dict): Call dissmissInvitation of Collection Redux to dismiss the invitation to the collection. 
+- onDeleteCollectionPaper(collectionAndPaper: dict): Call deleteCollectionPaper of Collection Redux to remove the paper from the collection.
+- onLeaveCollection(collectionId: dict): Call leaveCollection of Collection Redux to leave the collection.
+
+**2. Collection List**
+- getCollectionsTrigger(pageNum: number): Call onGetCollections of CollectionList to get collections. Called by componentDidMount/componentDidUpdate.
+- getSharedCollectionsTrigger(pageNum: number): Call onGetSharedCollections of CollectionList to get shared collections. Called by componentDidMount.
+- cardsMaker(): Return CollectionCard/componentDidUpdate.
+***
+- onGetCollections(userId: dict): Call getCollectionsByUserId of Collection Redux to get the list of collections in which the user is owner or member.
+- onGetSharedCollections(userId: dict): Call getSharedCollectionsByUserId of Collection Redux to get the list of shared collections in which the user is owner or member.
+
+**3. Collection Mange**
+- updateCollectionHanlder(): Call onUpdateCollectionInfo of CollectionMange to update collection.
+***
+- onGetCollection(collectionId: dict): Call getCollection of Collection Redux to get information of the collection. Called by componentDidMount.
+- onUpdateCollectionInfo(newCollectionInfo: dict): Call setTitleAndDescription of Collection Redux to update the collection.
+- onDeleteCollection(collectionId: dict): Call deleteCollection of Collection Redux to delete the collection.
+- onChangeCollectionType(collectionId: number, collectionType: string): Call changeCollectionType of Collection Redux to change the type(public/private) of the collection.
+
+**4. History**
+- clickPaperMoreHandler(): Call onGetPaperLike of History to get the papers on the next page.
+- clickCollectionMoreHandler(): Call onGetCollectionLike of History to get the collections on the next page.
+- clickReviewMoreHanlder(): Call onGetReviewLike of History to get the reviews on the next page.
+- paperCardMaker(): Return PaperCard.
+- reviewCardMaker(): Return ReviewCard.
+- collectionCardMaker(): Return CollectionCard.
+***
+- onGetReviewLike(pageNum: dict): Call getReviewLike of Review Redux to get reviews the user liked. Called by componentDidMount.
+- onGetPaperLike(pageNum: dict): Call getPaperLike of Paper Redux to get papers the user liked. Called by componentDidMount
+- onGetCollectionLike(pageNum: dict): Call getCollectionLike of Collection Redux to get collections the user liked. Called by componentDidMount.
+
+**5. Init**
+- checkHandler(): Manage check box on the page.
+- clickMoreHanlder(): Call onGetKeywords() of Init to get keywords for the next page.
+- clickConfirmHandler(): Call onMakeTaste() of Init to save keywords user liked.
+***
+- onGetKeywords(pageNum: dict): Call getKeywordsInit of Auth Redux to get keywords for recommendation. Called by componentDidMount. 
+- onMakeTaste(keywords: dict): Call makeTasteInit of Auth Redux to save keywords user like for recommendation.
+
+**6. Intro**
+
+**7. Main**
+
+**8. Paper Detail**
+- _Condition_
+  - If a user likes the paper, there should be unlike button. If a user does not like the paper, there should be ‘like’ button.
+***
+- getReviewTrigger(pageNum: number): Call onGetReviewsByPaper of Paper Detail to get reviews of the paper. Called by componentDidMount.
+- reviewMaker(): Return Review Card.
+- handleClickReviewAddButton(): Redirect to 'Review Create Page'.
+***
+- onGetPaper(paperId: dict): Call getPaper of Paper Redux to get the information about the paper. Called by componentDidMount.
+- onGetReviewsByPaper(paperId: number, pageNum: number): Call getReviewsByPaperId of Review Redux to get the list of reviews on the paper. 
+
+**9. Review Control**
+- _Condition_
+  - If mode is 0, it is related to 'Review Create Page'. There should be 'Create Button'.
+  - If mode is 1, it is related to 'Review Edit Page'. There should be 'Edit Button'.
+***
+- handleAnonymous(): Check if the review is anonymous.
+- clickButtonHanlder(): Call onMakeNewReview() of Review Control to make a new review and redirect to ‘Paper Detail Page’ of the related paper if mode is  0. Call onSetReview of Review Control to update review and redirect to ‘Review Detail Page’ of the review if mode is 1.
+- handleChange(): Handle the input change.
+***
+- onMakeNewReview(review: dict): Call makeNewReview of Review Redux to save the new review.
+- onSetReview(review: dict): Call setReviewContent of Review Redux to update the review.
+- onGetReview(reviewId: dict): Call getReview of Review Redux to get information of the review.  Called by componentDidMount.
+- onGetPaper(paperId: dict): Call getPaper of Paper Redux to get information of the paper.  Called by componentDidMount.
+
+**10. Review Detail**
+- __Condition__
+  - If a user is the author of the review, there should be ‘Edit’ and ‘Delete’ button. Otherwise, they shouldn’t. 
+  - If a user likes the review, there should be 'unlike' button and if a user does not like the review, there should be 'like' button.
+***
+- clickMoreButtonHanlder(): Call onGetReplies of Review Detail to get replies for the next page.
+- handleReplies(): Call forEachHandleReply of ReviewDetail to get each reply page of the review.
+- forEachHandleReply(i: number): Call onGetReplies of ReviewDetail to get replies on the specific page.
+- initReviewDetail(): Call onGetReview of Review Detail to get information of the review.
+- clickLikeButtonHandler(): Call onLikeReview of ReviewDetail to change the like status between the user and the review.
+- clickUnlikeButtonHandler(): Call onUnlikeReview of ReviewDetail to change the like status between the current user and the review.
+- clickEditButtonHandler(): Redirect to ‘Review Edit Page’ of the selected review.
+- clickDeleteButtonHandler(): Call onDeleteReview of ReviewDetail to delete the selected review and redirect to ‘Paper Detail Page’ of the related paper.
+- clickReplyAddButtonHandler(): Call onMakeNewReply of ReviewDetail to add a reply and show the newly created reply.
+- handleChange(): Handle the input change.
+***
+- onGetReview(reviewId: dict): Call getReview of Review Redux to get the information about the review. 
+- onGetReplies(reviewId: dict): Call getRepliesByReview of Reply Redux to get the list of replies on the review.
+- onMakeNewReply(reply: dict): Call makeNewReplyReview of Reply Redux to add a new reply.
+- onDeleteReview(reviewId: dict): Call deleteReview of Review Redux to delete the review.
+- onLikeReview(reviewId: dict): Call likeReview of Review Redux to add like to the review.
+- onUnlikeReivew(reviewId: dict): Call unlikeReview of Review Redux to delete like to the review.
+
+**11. Search Result**
 
 **6. search_result**
 - clickPaperTabHandler(): Change to the tab showing the search result for papers.
@@ -63,10 +156,25 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - onGetSearchCollectionResult(search_keyword: string): Call getCollectionSearchResults of Search Redux. Called by componentDidMount.
 - onGetSearchPeopleResult(search_keyword: string): Call getProfileSearchResults of Search Redux. Called by componentDidMount.
 
-**7. side_bar**
-- clickHistoryHandler : Redirect to ‘History Page’. 
-- clickSubscriptionHandler : Redirect to ‘Main Page’.
-- clickMyCollectionsHandler : Redirect to ‘Collection Page’.
+**12. Subscription**
+**4-1. subscription**
+- onGetSubscriptions() : call getAllSubscriptions of Subscribe Redux to get subscription items.
+
+**13. Tutorial**
+
+**14. Account Setting**
+**11. profile_edit**
+- clickPhotoChangeHandler(): Open ‘Browse File’ popup so that user can choose one of the photos in the Paperfeed DB.
+- clickApplyHanlder(): Call onSetUserProfile of ProfileEdit and redirect to ‘Profile Page’. 
+***
+- onSetUserProfile(user_id: number, description: string, photo_id: number): Call setUserProfile of User Redux to apply changes on the user’s profile.
+
+
+**5-2. my_account**
+- clickMyProfileHandler(user_id: string): redirect to the ‘Profile Detail Page’ of the user.
+***
+- onSignOut(): Call signOut to process signing out then redirect to ‘Intro Page’.
+**15. Profile Detail**
 
 **8. profile_detail**
 - _Condition_
@@ -91,34 +199,34 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - onRemoveFollower(user_id:number, user_id:number): Call removeUserFollower of User Redux to remove the current user from the list of followers of the owner of the profile page.
 - onRemoveFollowing(user_id:number, user_id:number): Call removeUserFollowing of User Redux to remove the owner of the profile page from the list of followings of the user.
 
+**16. User List**
 **9. follower_list**
 - clickUserHandler(user_id: number): Redirect to 'Profile Page' of the selected user.
 
 **10. following_list**
 - clickUserHandler(user_id: number): Redirect to 'Profile Page' of the selected user.
- 
-**11. profile_edit**
-- clickPhotoChangeHandler(): Open ‘Browse File’ popup so that user can choose one of the photos in the Paperfeed DB.
-- clickApplyHanlder(): Call onSetUserProfile of ProfileEdit and redirect to ‘Profile Page’. 
-***
-- onSetUserProfile(user_id: number, description: string, photo_id: number): Call setUserProfile of User Redux to apply changes on the user’s profile.
 
-**12. paper_detail**
-- _Condition_
-  - If a user likes the paper, there should be unlike button. If a user does not like the paper, there should be ‘like’ button.
+~~~~~~~~~~~~~~~여기까지 component~~~~
+**5. upper_bar**
+- clickLogoHandler(): Redirect to main page.
+- clickNotificationHandler(): Set a flag state which decides to render Notification component.
+- clickUpperBarProfileHandler(): Set a flag state which decides to render Notification component.
+- clickSearchButtonHandler(search_keyword: string): Call setSearchKeyword of Search Redux to search papers, collections and users for the string user entered, then redirect to ‘Search Result Page’.
 ***
-- clickAddToCollectionHandler(): open ‘Paper Add To Collection’ popup.
-- clickAddReviewHandler(): Redirect to ‘Review Create Page’.
-- clickLikeHandler(): Change the ‘like’ status between the current user and the selected paper by calling onAddPaperLike of PaperDetail.
-- clickUnlikeHandler(): Change the ‘like’ status between the current user and the selected paper by calling onRemovePaperLike of PaperDetail.
-***
-- onGetPaper(paper_id:number): Call getPaper of Paper Redux to get the information about the paper. Called by componentDidMount.
-- onGetReviews(review_id:number): Call getReviewsByPaperId of Review Redux to get the list of reviews on the paper. Called by componentDidMount.
-- onAddPaperLike(user_id:number, paper_id:number): Call addPaperLike of Paper Redux to add the user to the list of users who like the paper.
-- onRemovePaperLike(user_id: number, paper_id:number): Call removePaperLike of Paper Redux to remove the user from the list of users who like the paper.
-- onGetPaperLikeCount(paper_id:number): Call getLikesCount of Paper Redux to get the number of users who like the paper. Called by componentDidMount.
-- onGetPaperIsLiked(paper_id:number, user_id:number): Call getIsLiked of Paper Redux to check if the user likes the paper or not. Called by componentDidMount.
-- onConsumePaper(paper_id: number, user_id: number): Call consumePaper of Paper Redux to log the user viewed the paper. 
+- onGetProfileImage(): Call getUserByUserId of User Redux to get the profile image of current user. Called by componentDidMount. 
+
+**5-1. notification**
+- onGetNotifyItem(notify_id: string): Call getNotifyItem of Notify Redux, then redirect to the source of each item of ‘notify_list’.
+- onGetNotifications(): Call getNotifyList of Notify Redux to get every active notification. Called by componentDidMount.
+
+
+**7. side_bar**
+- clickHistoryHandler : Redirect to ‘History Page’. 
+- clickSubscriptionHandler : Redirect to ‘Main Page’.
+- clickMyCollectionsHandler : Redirect to ‘Collection Page’.
+
+
+ 
 
 **12-1. paper_add_to_collection**
 - clickDoneHandler(paper_id:number, collection_id:number): If the user chooses one of the existing collections, call onAddPaper of PaperAddToCollection to add the paper to one of the existing collection. If the user fills 
@@ -127,65 +235,6 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - onGetCollections(user_id): Call getCollectionsByUserId of Collection Redux to get the list of collections the user created. Called by componentDidMount.
 - onAddPaper(paper_id:number, collection_id:number): Call addCollectionPapers of Collection Redux to add the selected paper to the selected collection.
 - onMakeNewCollection(collection_name:string, paper_id:number): Call makeNewCollection of Collection Redux to make a new collection including the selected paper.
-
-**13. review_create**
-- clickAddHandler(): Call onMakeReview of ReviewCreate to post a new review.
-***
-- onMakeNewReview(content: string, title: string): Call makeNewReview of Review Redux to save the new review and redirect to ‘Review Detail Page’ of the review.
- 
-**14. review_detail**
-- __Condition__
-  - If a user is the author of the review, there should be ‘edit’ and ‘delete’ button. Otherwise, they shouldn’t. 
-  - If a user likes the review, there should be unlike button and if a user does not like the review, there should be like button.
-***
-- clickLikeButtonHandler(): Call onAddReviewLike of ReviewDetail to change the like status between the user and the review.
-- clickUnlikeButtonHandler(): Call onRemoveReviewLike of ReviewDetail to change the like status between the current user and the review.
-- clickEditButtonHandler(): Redirect to ‘Review Edit Page’ of the selected review.
-- clickDeleteButtonHandler(): Call onDeleteReview of ReviewDetail to delete the selected review and redirect to ‘Paper Detail Page’ of the related paper.
-- clickReplyAddButtonHandler(): Call onMakeNewReply of ReviewDetail to add a reply and show the newly created reply.
-***
-- onGetReview(review_id:number): Call getReview of Review Redux to get the information about the review. Called by componentDidMount.
-- onGetReplies(review_id:number): Call getRepliesByReviewId of Review Reply Redux to get the list of replies on the review. Called by componentDidMount.
-- onGetReviewLikesCount(review_id:number): Call getReviewLikesCount of Review Reply Redux to get the number of likes the review gets. Called by componentDidMount.
-- onGetReviewIsLiked(review_id: number, user_id:number): Call getReviewIsLiked of Review Reply Redux to check if the user likes the review or not. Called by componentDidMount.
-- onAddReviewLike(review_id: number, user_id: number): Call addReviewLike of Review Reply Redux to add the current user to the list of the users who like the review. 
-- onRemoveReviewLike(review_id: number, user_id: number): Call removeReviewLike of Review Reply Redux to remove the current user from the list of the users who like the review. 
-- onMakeNewReply(content: string): Call makeNewReply of Review Reply Redux to add a new reply.
-- onDeleteReview(review_id:number): Call deleteReview of Review Redux to delete the review.
-- onConsumeReview(review_id: number, user_id: number): Call consumeReview of Review Redux to log the user viewed the paper. 
-
-**15. review_edit**
-- clickAddHandler(): Call onSetReviewContent of ReviewEdit to apply changes on review and redirect to ‘Review Detail Page’ of the review.
-***
-- onSetReviewContent(title: string, content: string): Call setReviewContent of Review Redux to save the change on the selected review.
- 
-**16. collection**
-- clickAllButtonHandler(): Change to the tab showing all collections.
-- clickSharedButtonHandler(): Change to the tab showing the collections of which the user is not the only member.
-- clickCollectionHandler(collection_id: number): Redirect to ‘Collection Page’ of the collection.
-***
-- onGetCollections(): Call getCollectionsByUserId of Collection Redux to get the list of collections in which the user is owner or member. Called by componentDidMount.
-
-**17. collection_detail**
-- _Condition_
-  - If a user is the member of the collection, there should be ‘invite’ and ‘edit’ button. Otherwise, they shouldn’t.
-  - If a user likes the collection, there should be ‘unlike’ button and if a user does not like the collection, there should be ‘like’ button.
-***
-- clickInviteButtonHandler(): Open ‘Invite to the collection’ popup.
-- clickEditButtonHandler(): Redirect to ‘Collection Edit Page’.
-- clickPaperHandler(paper_id: number): Redirect to ‘Paper Detail Page’ of the paper.
-- clickRemovePaperButtonHandler(collection_id: number, paper_id: number): Call onRemoveCollectionPaper of CollectionDetail to remove the paper from the collection.
-- clickLikeButtonHandler(collection_id: number, user_id: number): Call onAddCollectionLike of CollectionDetail to change the like status between the user and the collection.
-- clickUnlikeButtonHandler(collection_id: number, user_id: number): Call onRemoveCollectionLike of CollectionDetail to change the like status between the user and the collection.
-***
-- onGetCollection(collection_id: number): Call getCollection of Collection Redux to get the specific collection. Called by componentDidMount.
-- onGetCollectionPapers(collection_id: number): Call getCollectionPapers of Collection Redux to get information of the papers included in the collection. Called by componentDidMount.
-- onGetCollectionReplies(collection_id: number): Call getCollectionReplies of Collection Redux to get information of the replies about the collection. Called by componentDidMount.
-- onRemoveCollectionPaper(collection_id: number, paper_id: number): Call removeCollectionPaper of Collection Redux to remove the paper from the collection.
-- onGetCollectionLikesCount(collection_id: number): Call getCollectionLikesCount of Collection Redux to get the number of likes of the collection. Called by componentDidMount.
-- onGetCollectionIsLiked(collection_id: number, user_id: number): Call getCollectionIsLiked of Collection Redux to check if the user likes the collection or not. Called by componentDidMount.
-- onAddCollectionLike(collection_id: number, user_id: number): Call addCollectionLike of Collection Redux to add the user to the list of the users who like the collection. 
-- onRemoveCollectionLike(collection_id: number, user_id: number): Call removeCollectionLike of Collection Redux to remove the user from the list of the users who like the collection. 
 
 **18. collection_invite_member**
 - clickUserHandler(user_id: number): Store the id of the selected user as a part of the state.
@@ -227,14 +276,7 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - onGetCollectionMembers(collection_id: number): Call getCollectionMembers of Collection Redux to get information of members of the collection. Called by componentDidMount.
 - onSetCollectionOwner(collection_id: number, user_id: number): Call setOwner of Collection Redux to change the ownership of the collection.
 
-**20. history**
-- clickPapersTabButtonHandler(): Change to the tab showing ‘papers’. Show all papers which the user recently viewed.
-- clickReviewsTabButtonHandler(): Change to the tab showing ‘reviews’. Show all reviews which the user recently viewed.
-- clickPaperHandler(paper_id: number): Redirect to ‘Paper Detail Page’ of the paper.
-- clickReviewHandler(review_id: number): Redirect to ‘Review Detail Page’ of the review.
-***
-- onGetPapers(user_id: number): Call getRecentPapersByUserId of Paper Redux to get papers which the user recently viewed. Called by componentDidMount.
-- onGetReviews(user_id: number): Call getRecentReviewsByUserId of Review Redux to get reviews which the user recently viewed. Called by componentDidMount.
+
 
 
 ### Frontend Algorithms - Subcomponents
