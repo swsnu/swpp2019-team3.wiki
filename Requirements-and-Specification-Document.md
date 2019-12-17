@@ -7,6 +7,8 @@
 
 > Rev. 1.10 2019-10-19 - update UI design(equal to that of System Architecture)
 
+> Rev. 1.20 2019-12-17 - Update User Stories - Main Page
+
 
 
 # PapersFeed: Requirements and Specification Document
@@ -185,9 +187,9 @@ Then I should be logged out and on ‘Intro Page’
 
 **6**
 ```
-As an undergraduate student who gets interested in medication,
-I want to look over the information related to my account
-so that I can change my personal description to let our users know my new interest
+As an undergraduate student who prepare final reports,
+I want to look over my collections and reviews
+so that I can get some insights from my past activities
 ```
 
 Acceptance test 
@@ -203,8 +205,68 @@ Then I should be on ‘Profile’ page
 And I see the information about my account
 ```
 
-### Upper bar: Notifications (Sprint 4)
 **7**
+```
+As an undergraduate student,
+I want to change my information in PapersFeed
+so that I can let other users know my new interest and tastes
+```
+
+Acceptance test 
+```
+Feature: Users can go to Account Setting Page
+Scenario: Go to Account Setting page to change information about a user
+Given I am logged in to PapersFeed 
+And I am on ‘Main Page’
+When I press ‘My account’ button on the ‘Upper bar’
+Then I should see the expanded ‘My Account’ window
+When I press ‘Account Setting’ button on the window
+Then I should be on ‘Account Setting’ page
+And I see the information about my account and activated buttons
+```
+
+**8**
+```
+As an undergraduate student,
+I want to change my information in PapersFeed
+so that I can let other users know my new interest and tastes
+```
+
+Acceptance test 
+```
+Feature: Users can go to Account Setting Page
+Scenario: Go to Account Setting page to change information about a user
+Given I am logged in to PapersFeed 
+And I am on ‘Main Page’
+When I press ‘My account’ button on the ‘Upper bar’
+Then I should see the expanded ‘My Account’ window
+When I press ‘Account Setting’ button on the window
+Then I should be on ‘Account Setting’ page
+And I see the information about my account and activated buttons
+```
+
+**9**
+```
+As a user who is new to this service,
+I want to more information about how to use PapersFeed
+so that I can learn more about PapersFeed
+```
+
+Acceptance test
+```
+Feature: Users can go to Tutorial Page
+Scenario: Go to Tutorial Page to learn more about PapersFeed
+Given I am logged in to PapersFeed 
+And I am on ‘Main Page’
+When I press ‘My account’ button on the ‘Upper bar’
+Then I should see the expanded ‘My Account’ window
+When I press ‘Tutorial’ button on the window
+Then I should be on ‘Tutorial’ page
+And I see the information about PapersFeed
+```
+
+### Upper bar: Notifications (Sprint 4)
+**10**
 ```
 As a student who interact with other users actively,
 I want to receive notifications, such as new replies to my reviews and new invitations to shared collections
@@ -221,25 +283,7 @@ When I press ‘Notifications’ button on the ‘Upper bar’
 Then I should see the expanded ‘Notifications’ window and lists of notifications
 ```
 
-**8**
-```
-As a student who enjoys making reviews about papers,
-I want to receive notifications of new replies to my reviews and get to the page of the reviews
-so that I can interact with other users immediately
-```
-
-Acceptance test 
-```
-Feature: Users can get new notifications about new replies to the users’ reviews
-Scenario: Get notifications about new replies to my review, “It is interesting” about a paper, “Machine Learning”,
-Given I am on ‘Main page’
-When I press ‘Notifications’ button on the ‘Upper bar’
-Then I should see the expanded ‘Notifications’ window and lists of notifications 
-When I press the title, “It is interesting” on the notification list
-Then I should be on ‘Review Detail’ of “It is interesting”
-```
-
-**9**
+**11**
 ```
 As a student who is often invited to shared collections,
 I want to receive notifications of the invitations and get to pages of the collections
@@ -258,7 +302,7 @@ Then I should be on ‘Collection’ page of “React”
 ```
 
 ### Side bar: Main and Feed (Sprint 4)
-**10**
+**12**
 ```
 As a university student who follows many users of Papersfeed,
 I want to know new activities of the users that I follow 
@@ -275,7 +319,7 @@ Then I should be on ‘Main Page’
 And I see Subscription feed consisting of new activities from other users I follow and paper recommendations from Papersfeed
 ```
 
-**11**
+**13**
 ```
 As a student who has to finish my report,
 I want to see papers that other users who I follow have added to their collections
@@ -292,7 +336,7 @@ When I press the title of “Faust” on my feed
 Then I should be on ‘Paper Page’ of “Faust”
 ```
 
-**12**
+**14**
 ```
 As a student who follows “HJ”,
 I want to see new collections of “HJ”
@@ -309,7 +353,7 @@ When I press the name of “Energy Consumption” on my feed
 Then I should be on ‘Collection’ page of “Energy Consumption”
 ```
 
-**13**
+**15**
 ```
 As a graduate student who follows one of my professors, “E”,
 I want to see the reviews of him on my feed
@@ -326,7 +370,7 @@ When I press the title of “Good to read” on my feed,
 Then I should be on ‘Review Detail’ of “Good to read” 
 ```
 
-**14**
+**16**
 ```
 As a professor who needs something new to read,
 I want to access papers which Papersfeed recommends to me
@@ -343,7 +387,7 @@ Then I should be on ‘Paper Page’ of “Faust”
 ```
 
 ### Side bar: Collection (Sprint 3)
-**15**
+**17**
 ```
 As a student interested in many fields of study,
 I want to look at my paper-collections
@@ -361,21 +405,22 @@ And I see the list of my paper-collections
 ```
 
 ### Side bar: History (Sprint 3)
-**16**
+**18**
 ```
 As an undergraduate student who needs to select a topic of study ,
-I want to see the history of papers that I have read and reviews that I have written
+I want to see the history of papers, reviews, and collections that I have liked
 so that I can find out what I have been interested in recently
 ```
 
 Acceptance test 
 ```
-Feature: Users can look through their history related to papers and reviews
+Feature: Users can look through their history related to papers, reviews, and collections
 Scenario: See the history of papers that I have read and reviews that I have written
-Given I am on ‘Main Page’,
+Given I am on ‘Main Page’
+and I liked the 'A Semi-Supervised Approach to Detecting Stance in Tweets' paper,
 When I press ‘History’ button on the ‘Side bar’
-Then I should be on ‘History’ page 
-And I see the list of papers that I have read and reviews that I have written
+Then I should be on ‘History’ page with 'Paper' tab
+And I see the list of papers that I have liked
 ```
 
 
