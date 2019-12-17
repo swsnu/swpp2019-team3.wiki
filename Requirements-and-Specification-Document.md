@@ -1,4 +1,4 @@
-2019/12/17, version 1.23
+2019/12/17, version 1.24
 
 ### Document Revision History
 > Rev. 1.00 2019-10-05 - initial version
@@ -13,7 +13,9 @@
 
 > Rev. 1.22 2019-12-17 - Update User Stories - Profile/Account Setting, Collection features
 
-> Rev. 1.23 2019-12-17 - Update User Stories - Paper/Review/Reply features
+> Rev. 1.23 2019-12-17 - Update User Stories - Paper/Review(anonymous)/Reply features
+
+> Rev. 1.24 2019-12-17 - Update User Stories - Public/Private Collections
 
 
 # PapersFeed: Requirements and Specification Document
@@ -738,6 +740,30 @@ Exception (1): Not fill the input areas for the name and description completely
 ```
 
 **3**
+```
+As a researcher who starts a new research in psychology,
+I want to make a new private collection about the topic
+so that I can organize my study and other users cannot see my study
+```
+
+Acceptance test 
+```
+Feature: Users can make a new private collection of papers
+Scenario: Create a new private collection, “Development Psychology”
+Given I am on ‘My Collection’ page
+When I press ‘New Collection’ button
+Then I should see ‘New Collection’ popup
+When I fill ‘Name’ and ‘Description’ input areas with “Development Psychology” and “For my new research” - (1)
+And I checked 'Make Invisible to everyone other than Members'
+And I press ‘Confirm’ button
+Then I should be on ‘Collection’ page of “Development Psychology”
+And other users should not see the collection
+And other users cannot access 'Collection' page of the collection
+
+Exception (1): Not fill the input areas for the name and description completely 
+```
+
+**4**
 ``` 
 As a professor who leads a project about physics,
 I want to access papers in my collection, “Newton”
@@ -754,7 +780,7 @@ Then I should be on ‘Paper’ page of “Newton’s gravity”
 ```
 
 ### Invite a member to an existing collection (shared collection) (Sprint 4)
-**4**
+**5**
 ```
 As an undergraduate student,
 I want to invite "Emily" to my collection "CA"
@@ -809,7 +835,7 @@ Exception (1): The user "Emily" is not found.
 ```
 
 ### Edit an existing collection (Sprint 4)
-**5**
+**6**
 ```
 As a undergraduate student,
 I want to see "Emily"'s profile who shares my collection "CA"
@@ -827,7 +853,7 @@ When I press "Emily" from the ‘Member list’
 Then I should be on "Emily”'s ‘Profile’ page
 ```
 
-**6**
+**7**
 ```
 As a undergraduate student,
 I want to change the name of collection name from "Papers about computer" to "Deep Learning Collection"
@@ -847,7 +873,7 @@ And I press ‘Apply’ button and 'Cancel' button
 Then I should be on "Deep Learning Collection" ‘Collection’ page
 ```
 
-**7**
+**8**
 ```
 As a undergraduate student,
 I want to change the description of "Deep Learning Collection" collection page from "asdf" to "papers about deep learning"
@@ -869,7 +895,7 @@ Then I should be on "Deep Learning Collection" ‘Collection’ page
 And I should see "papers about deep learning" as the description of "Deep Learning Collection" ‘Collection’ page
 ```
 
-**8**
+**9**
 ```
 As an undergraduate student,
 I want to transfer the ownership of "CA" collection to "Emily"
@@ -893,7 +919,7 @@ Then I should be on "CA" ‘Collection’ page (because you are not the owner of
 And I should see ‘Leave’ button instead of 'Manage' button
 ```
 
-**9**
+**10**
 ```
 As an undergraduate student,
 I want to kick out "Kent" from "CA" collection
@@ -918,7 +944,7 @@ Then I should see ‘Manage Members’ popup
 And I should not see "Kent" from ‘user list’
 ```
 
-**10**
+**11**
 ```
 As a graduate student,
 I want to remove "qwer" collection 
@@ -940,7 +966,56 @@ Then I should be on ‘My Collection’ page (because the collection doesn't exi
 And I should not see "qwer" collection from the list of collections
 ```
 
-**11**
+**12**
+```
+As a graduate student,
+I want to make 'secret project of our lab' collection private
+So that others cannot see papers and replies in the collection
+```
+
+Acceptance test
+```
+Feature: Users can make the collection private
+Scenario: Make 'secret project of our lab' private
+Given I am on "secret project of our lab" ‘Collection’ page
+And I am the owner of "secret project of our lab" collection 
+When I press ‘Manage’ button
+Then I should be on ‘Manage Collection’ page
+When I press ‘Private Collection’ button
+Then I should see ‘Warning’ popup
+When I press ‘Confirm’ button and 'Cancel' button
+Then I should be on ‘Collection’ page of the collection
+And I should see 'lock' icon meaning the collection is private
+And other users should not see the collection
+And other users cannot access 'Collection' page of the collection
+```
+
+**13**
+```
+As a graduate student,
+I want to make 'excellent project of our lab' collection public
+So that others can see our project and praise us
+```
+
+Acceptance test
+```
+Feature: Users can make the collection public
+Scenario: Make 'excellent project of our lab' public
+Given I am on "excellent project of our lab" ‘Collection’ page
+And I am the owner of "excellent project of our lab" collection 
+When I press ‘Manage’ button
+Then I should be on ‘Manage Collection’ page
+When I press ‘Public Collection’ button
+Then I should see ‘Warning’ popup
+When I press ‘Confirm’ button and 'Cancel' button
+Then I should be on ‘Collection’ page of the collection
+And I should not see 'lock' icon meaning the collection is private
+And other users should see the collection
+And other users can access 'Collection' page of the collection
+```
+
+### Leave a collection as a member (Sprint 6)
+**14**
 ```
 As a graduate student,
 I want to leave "not serious" collection 
