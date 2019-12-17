@@ -13,7 +13,9 @@
 ## UI Diagram
 
 ![UI_draft_4_2](https://user-images.githubusercontent.com/54832818/70969087-66569400-20de-11ea-8fe2-34c9c28e0fb0.png)
+
 This is the UI flow chart of PapersFeed.
+
 NOTE: The design is not exactly the same, but it reflects the overall flow.
 
 More detail information are described in [System Architecture](https://github.com/swsnu/swpp2019-team3/wiki/System-Architecture).
