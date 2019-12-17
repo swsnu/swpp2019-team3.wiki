@@ -1,4 +1,4 @@
-2019/10/19, version 1.00
+2019/12/17, version 2.00
 
 ### Document Revision History
 > Rev. 0.10 2019-09-23 - initial version (UI Draft)
