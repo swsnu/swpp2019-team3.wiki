@@ -113,7 +113,7 @@ Overall user interface for view design is as follows.
 - Contains 'Main', 'Collection' and 'History' buttons, each are the links to 'Main', 'My Collection' and 'History' page.
 - Always rendered at all pages except popup windows and 'Intro' Pages.
 
-**12. History Page(‘/history’)**
+**12. History (‘/history’)**
 - Shows the list of papers, collections and reviews user liked.
 - There are three tabs, each tab contains each list above.
 - A user may navigates to the detail page of each items.
