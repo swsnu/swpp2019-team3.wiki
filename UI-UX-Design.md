@@ -7,6 +7,7 @@
 
 > Rev. 2.00 2019-12-17 - update UI design(reflect final UI structure)
 
+
 > Rev. 2.01 2019-12-17 - slightly modified picture
 
 ## UI Diagram
