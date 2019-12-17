@@ -11,7 +11,7 @@
 
 > Rev. 1.10 2019-12-17 - frontend components & frontend relations photo change
 
-> Rev. 1.11 2019-12-17 - frontend algorithm: components(on change)
+> Rev. 1.11 2019-12-17 - frontend algorithm: components
 
 > Rev. 1.12 2019-12-17 - Update API table
 
