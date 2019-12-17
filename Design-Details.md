@@ -386,141 +386,143 @@ onReadNoti(notificationId: number)
 
 **23. User - UserEntry
 
+
+
 ### Frontend Algorithms - Redux Actions
 
 #### NOTE: Every action function has its own sub-function, 'success' and 'failure' function. They are called by its main function after the main function get the response from backend. If the response contains successful result, 'Success' function will be called and stores response status and data. Otherwise, 'failure' function will be called and stores error status and code.
 
 **1. Auth**
 
-- signup: (user: any) => (dispatch: any) => Promise<any>: Call backend API 'POST /api/user' to make a new account. If the process succeeds, call ‘signupSuccess’. Otherwise, call ‘signupFailure’.
+- signup: (user: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend API 'POST /api/user' to make a new account. If the process succeeds, call ‘signupSuccess’. Otherwise, call ‘signupFailure’.
 
-- signin: (user: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/session' to log in. If the authentication succeeds, call ‘signinSuccess’. Otherwise, call ‘signinFailure’.
+- signin: (user: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/session' to log in. If the authentication succeeds, call ‘signinSuccess’. Otherwise, call ‘signinFailure’.
 
-- signout: () => (dispatch: any) => Promise<any>:  Call backend api 'DELETE /api/session' to log out. If the process succeeds, call 'signoutSuccess'. Otherwise, call 'signoutFailure'.
+- signout: () => (dispatch: any) => Promise&lt;any&gt;:  Call backend api 'DELETE /api/session' to log out. If the process succeeds, call 'signoutSuccess'. Otherwise, call 'signoutFailure'.
 
-- getMe: () => (dispatch: any) => Promise<any>: Call backend api 'GET /api/user/me' to get current user's information. If the process succeeds, call 'getMeSuccess'. Otherwise, call 'getMeFailure'.
+- getMe: () => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/user/me' to get current user's information. If the process succeeds, call 'getMeSuccess'. Otherwise, call 'getMeFailure'.
 
-- getNoti: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/notification' to get current user's notifications. If the process succeeds, call 'getNotiSuccess'. Otherwise, call 'getNotiFailure'.
+- getNoti: (pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/notification' to get current user's notifications. If the process succeeds, call 'getNotiSuccess'. Otherwise, call 'getNotiFailure'.
 
-- readNoti: (notificationId: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/notification' to mark a notification as read. If the process succeeds, call 'readNotiSuccess'. Otherwise, call 'readNotiFailure'.
+- readNoti: (notificationId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'PUT /api/notification' to mark a notification as read. If the process succeeds, call 'readNotiSuccess'. Otherwise, call 'readNotiFailure'.
 
-- getSubscriptions: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/subscription' to get current user's subscription feed. If the process succeeds, call 'getSubscriptionsSuccess'. Otherwise, call 'getSubscriptionsFailure'.
+- getSubscriptions: (pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/subscription' to get current user's subscription feed. If the process succeeds, call 'getSubscriptionsSuccess'. Otherwise, call 'getSubscriptionsFailure'.
 
-- getRecommendations: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/recommendation' to get the paper recommendation result for current user. If the process succeeds, call 'getRecommendationsSuccess'. Otherwise, call 'getRecommendationsFailure'.
+- getRecommendations: (pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/recommendation' to get the paper recommendation result for current user. If the process succeeds, call 'getRecommendationsSuccess'. Otherwise, call 'getRecommendationsFailure'.
 
-- getKeywordsInit: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/keyword/init' to get popular keywords for newcomers in PapersFeed. If the process succeeds, call 'getKeywordsInitFailure'. Otherwise, call 'getKeywordsInitFailure'.
+- getKeywordsInit: (pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/keyword/init' to get popular keywords for newcomers in PapersFeed. If the process succeeds, call 'getKeywordsInitFailure'. Otherwise, call 'getKeywordsInitFailure'.
 
-- makeTasteInit: (keywords: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/recommendation/init' to store selected keywords in Init page. If the process succeeds, call 'makeTasteInitSuccess'. Otherwise, call 'makeTasteInitFailure'.
+- makeTasteInit: (keywords: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'POST /api/recommendation/init' to store selected keywords in Init page. If the process succeeds, call 'makeTasteInitSuccess'. Otherwise, call 'makeTasteInitFailure'.
 
 
 
 
 
 **2. Collection**
-- makeNewCollection: (collection: any) => (dispatch: any) => Promise<void>: Call backend api 'POST /api/collection' to make a new collection. If the process succeeds, call 'makeNewCollectionSuccess'. Otherwise, call 'makeNewCollectionFailure'.
+- makeNewCollection: (collection: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'POST /api/collection' to make a new collection. If the process succeeds, call 'makeNewCollectionSuccess'. Otherwise, call 'makeNewCollectionFailure'.
 
-- getCollectionsByUserId: (params: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/collection/user' to get all collections of a user. If the process succeeds, call 'getCollectionsByUserIdSuccess'. Otherwise, call 'getCollectionsByUserIdFailure'.
+- getCollectionsByUserId: (params: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'GET /api/collection/user' to get all collections of a user. If the process succeeds, call 'getCollectionsByUserIdSuccess'. Otherwise, call 'getCollectionsByUserIdFailure'.
 
-- getSharedCollectionsByUserId: (userId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/collection/user/shared' to get shared collections of a user. If the process succeeds, call 'getSharedCollectionsByUserIdSuccess'. Otherwise, call 'getSharedCollectionsByUserIdFailure'.
+- getSharedCollectionsByUserId: (userId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'GET /api/collection/user/shared' to get shared collections of a user. If the process succeeds, call 'getSharedCollectionsByUserIdSuccess'. Otherwise, call 'getSharedCollectionsByUserIdFailure'.
 
-- getCollection: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/collection' to get a collection. If the process succeeds, call 'getCollectionSuccess'. Otherwise, call 'getCollectionFailure'.
+- getCollection: (collectionId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'GET /api/collection' to get a collection. If the process succeeds, call 'getCollectionSuccess'. Otherwise, call 'getCollectionFailure'.
 
-- getCollectionPapers: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/paper/collection' to get papers of a collection. If the process succeeds, call 'getCollectionPapersSuccess'. Otherwise, call 'getCollectionPapersFailure'.
+- getCollectionPapers: (collectionId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'GET /api/paper/collection' to get papers of a collection. If the process succeeds, call 'getCollectionPapersSuccess'. Otherwise, call 'getCollectionPapersFailure'.
 
-- getCollectionMembers: (collectionID: any, pageNum: any, includesMe?: boolean) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/user/collection' to get members of a collection. If the process succeeds, call 'getCollectionMembersSuccess'. Otherwise, call 'getCollectionMembersFailure'.
+- getCollectionMembers: (collectionID: any, pageNum: any, includesMe?: boolean) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'GET /api/user/collection' to get members of a collection. If the process succeeds, call 'getCollectionMembersSuccess'. Otherwise, call 'getCollectionMembersFailure'.
 
-- setOwner: (collectionId: any, targetUserId: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/user/collection' to change the owner of a collection. If the process succeeds, call 'setOwnerSuccess'. Otherwise, call 'setOwnerFailure'.
+- setOwner: (collectionId: any, targetUserId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'PUT /api/user/collection' to change the owner of a collection. If the process succeeds, call 'setOwnerSuccess'. Otherwise, call 'setOwnerFailure'.
 
-- acceptInvitation: (collectionId: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/user/collection/pending' to accept an invitation to a collection. If the process succeeds, call 'acceptInvitationSuccess'. Otherwise, call 'acceptInvitationFailure'.
+- acceptInvitation: (collectionId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'PUT /api/user/collection/pending' to accept an invitation to a collection. If the process succeeds, call 'acceptInvitationSuccess'. Otherwise, call 'acceptInvitationFailure'.
 
-- dismissInvitation: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/user/collection/pending' to reject an invitation to a collection. If the process succeeds, call 'dismissInvitationSuccess'. Otherwise, call 'dismissInvitationFailure'.
+- dismissInvitation: (collectionId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'DELETE /api/user/collection/pending' to reject an invitation to a collection. If the process succeeds, call 'dismissInvitationSuccess'. Otherwise, call 'dismissInvitationFailure'.
 
-- setTitleAndDescription: (collectionInfo: any) => (dispatch: any) => Promise<void>: Call backend api 'PUT /api/collection' to change the title and description of a collection. If the process succeeds, call 'setTitleAndDescriptionSuccess'. Otherwise, call 'setTitleAndDescriptionFailure'.
+- setTitleAndDescription: (collectionInfo: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'PUT /api/collection' to change the title and description of a collection. If the process succeeds, call 'setTitleAndDescriptionSuccess'. Otherwise, call 'setTitleAndDescriptionFailure'.
 
-- addCollectionPaper: (collectionsAndPaper: any) => (dispatch: any) => Promise<void>: Call backend api 'PUT /api/paper/collection' to add a paper to the collection. If the process succeeds, call 'addCollectionPaperSuccess'. Otherwise, call 'addCollectionPaperFailure'.
+- addCollectionPaper: (collectionsAndPaper: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'PUT /api/paper/collection' to add a paper to the collection. If the process succeeds, call 'addCollectionPaperSuccess'. Otherwise, call 'addCollectionPaperFailure'.
 
-- leaveCollection: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/user/collection/self' to leave a collection. If the process succeeds, call 'leaveCollectionSuccess'. Otherwise, call 'leaveCollectionFailure'.
+- leaveCollection: (collectionId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'DELETE /api/user/collection/self' to leave a collection. If the process succeeds, call 'leaveCollectionSuccess'. Otherwise, call 'leaveCollectionFailure'.
 
-- addNewMembers: (collectionId: any, userIdList: any) => (dispatch: any) => Promise<void>: Call backend api 'POST /api/user/collection' to add new users to the list of members of a collection. If the process succeeds, call 'addNewMembersSuccess'. Otherwise, call 'addNewMembersFailure'.
+- addNewMembers: (collectionId: any, userIdList: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'POST /api/user/collection' to add new users to the list of members of a collection. If the process succeeds, call 'addNewMembersSuccess'. Otherwise, call 'addNewMembersFailure'.
 
-- deleteMembers: (collectionId: any, userIdList: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/user/collection' to kick users off from a collection. If the process succeeds, call 'deleteMembersSuccess'. Otherwise, call 'deleteMembersFailure'.
+- deleteMembers: (collectionId: any, userIdList: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'DELETE /api/user/collection' to kick users off from a collection. If the process succeeds, call 'deleteMembersSuccess'. Otherwise, call 'deleteMembersFailure'.
 
-- deleteCollection: (collectionId: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/collection' to delete a collection. If the process succeeds, call 'deleteCollectionSuccess'. Otherwise, call 'deleteCollectionFailure'.
+- deleteCollection: (collectionId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'DELETE /api/collection' to delete a collection. If the process succeeds, call 'deleteCollectionSuccess'. Otherwise, call 'deleteCollectionFailure'.
 
-- likeCollection: (collectionId: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/like/collection' to like a collection. If the process succeeds, call 'likeCollectionSuccess'. Otherwise, call 'likeCollectionFailure'.
+- likeCollection: (collectionId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'POST /api/like/collection' to like a collection. If the process succeeds, call 'likeCollectionSuccess'. Otherwise, call 'likeCollectionFailure'.
 
-- unlikeCollection: (collectionId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/like/collection' to unlike a collection. If the process succeeds, call 'unlikeCollectionSuccess'. Otherwise, call 'unlikeCollectionFailure'.
+- unlikeCollection: (collectionId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'DELETE /api/like/collection' to unlike a collection. If the process succeeds, call 'unlikeCollectionSuccess'. Otherwise, call 'unlikeCollectionFailure'.
 
-- searchCollection: (searchWord: any, pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/collection/search' to get the list of collection search result. If the process succeeds, call 'searchCollectionSuccess'. Otherwise, call 'searchCollectionFailure'.
+- searchCollection: (searchWord: any, pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/collection/search' to get the list of collection search result. If the process succeeds, call 'searchCollectionSuccess'. Otherwise, call 'searchCollectionFailure'.
 
-- getCollectionLike: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/collection/like' to get a list of collection current user has liked. If the process succeeds, call 'getCollectionLikeSuccess'. Otherwise, call 'getCollectionLikeFailure'.
+- getCollectionLike: (pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/collection/like' to get a list of collection current user has liked. If the process succeeds, call 'getCollectionLikeSuccess'. Otherwise, call 'getCollectionLikeFailure'.
 
-- changeCollectionType: (collectionId: any, collectionType: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/collection/type' to change the type of a collection. If the process succeeds, call 'changeCollectionTypeSuccess'. Otherwise, call 'changeCollectionTypeFailure'.
+- changeCollectionType: (collectionId: any, collectionType: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'PUT /api/collection/type' to change the type of a collection. If the process succeeds, call 'changeCollectionTypeSuccess'. Otherwise, call 'changeCollectionTypeFailure'.
 
-- deleteCollectionPaper: (collectionAndPaper: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/paper/collection' to remove a paper from a collection. If the process succeeds, call 'deleteCollectionPaperSuccess'. Otherwise, call 'deleteCollectionPaperFailure'.
+- deleteCollectionPaper: (collectionAndPaper: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'DELETE /api/paper/collection' to remove a paper from a collection. If the process succeeds, call 'deleteCollectionPaperSuccess'. Otherwise, call 'deleteCollectionPaperFailure'.
 
 
 
 
 
 **3. Paper**
-- getPaper: (paperId: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/paper' to get a paper. If the process succeeds, call 'getPaperSuccess'. Otherwise, call 'getPaperFailure'.
+- getPaper: (paperId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/paper' to get a paper. If the process succeeds, call 'getPaperSuccess'. Otherwise, call 'getPaperFailure'.
 
-- likePaper: (paperId: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/like/paper' to like a paper. If the process succeeds, call 'likePaperSuccess'. Otherwise, call 'likePaperFailure'.
+- likePaper: (paperId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'POST /api/like/paper' to like a paper. If the process succeeds, call 'likePaperSuccess'. Otherwise, call 'likePaperFailure'.
 
-- unlikePaper: (paperId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/like/paper' to unlike a paper. If the process succeeds, call 'unlikePaperSuccess'. Otherwise, call 'unlikePaperFailure'.
+- unlikePaper: (paperId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'DELETE /api/like/paper' to unlike a paper. If the process succeeds, call 'unlikePaperSuccess'. Otherwise, call 'unlikePaperFailure'.
 
-- searchPaper: (searchWord: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/paper/search' to get the result of searching papers for given keyword. If the process succeeds, call 'searchPaperSuccess'. Otherwise, call 'searchPaperFailure'.
+- searchPaper: (searchWord: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/paper/search' to get the result of searching papers for given keyword. If the process succeeds, call 'searchPaperSuccess'. Otherwise, call 'searchPaperFailure'.
 
-- getPaperLike: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/paper/like' to get the list of papers current user has liked. If the process succeeds, call 'getPaperLikeSuccess'. Otherwise, call 'getPaperLikeFailure'.
+- getPaperLike: (pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/paper/like' to get the list of papers current user has liked. If the process succeeds, call 'getPaperLikeSuccess'. Otherwise, call 'getPaperLikeFailure'.
 
 
 
 
 
 **4. Reply**
-- getRepliesByCollection: (collectionIdAndPage: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/reply/collection' to get the list of replies on a collection. If the process succeeds, call 'getRepliesByCollectionSuccess'. Otherwise, call 'getRepliesByCollectionFailure'.
+- getRepliesByCollection: (collectionIdAndPage: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/reply/collection' to get the list of replies on a collection. If the process succeeds, call 'getRepliesByCollectionSuccess'. Otherwise, call 'getRepliesByCollectionFailure'.
 
-- getRepliesByReview: (reviewIdAndPage: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/reply/review' to get the list of replies on a review. If the process succeeds, call 'getRepliesByReviewSuccess'. Otherwise, call 'getRepliesByReviewFailure'.
+- getRepliesByReview: (reviewIdAndPage: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/reply/review' to get the list of replies on a review. If the process succeeds, call 'getRepliesByReviewSuccess'. Otherwise, call 'getRepliesByReviewFailure'.
 
-- makeNewReplyCollection: (reply: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/reply/collection' to make a new reply on a collection. If the process succeeds, call 'makeNewReplyCollectionSuccess'. Otherwise, call 'makeNewReplyCollectionFailure'.
+- makeNewReplyCollection: (reply: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'POST /api/reply/collection' to make a new reply on a collection. If the process succeeds, call 'makeNewReplyCollectionSuccess'. Otherwise, call 'makeNewReplyCollectionFailure'.
 
-- makeNewReplyReview: (reply: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/reply/review' to make a new reply on a review. If the process succeeds, call 'makeNewReplyReviewSuccess'. Otherwise, call 'makeNewReplyReviewFailure'.
+- makeNewReplyReview: (reply: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'POST /api/reply/review' to make a new reply on a review. If the process succeeds, call 'makeNewReplyReviewSuccess'. Otherwise, call 'makeNewReplyReviewFailure'.
 
-- editReplyCollection: (reply: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/reply/collection' to edit a reply on a collection. If the process succeeds, call 'editReplyCollectionSuccess'. Otherwise, call 'editReplyCollectionFailure'.
+- editReplyCollection: (reply: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'PUT /api/reply/collection' to edit a reply on a collection. If the process succeeds, call 'editReplyCollectionSuccess'. Otherwise, call 'editReplyCollectionFailure'.
 
-- editReplyReview: (reply: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/reply/review' to edit a reply on a review. If the process succeeds, call 'editReplyReviewSuccess'. Otherwise, call 'editReplyReviewFailure'.
+- editReplyReview: (reply: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'PUT /api/reply/review' to edit a reply on a review. If the process succeeds, call 'editReplyReviewSuccess'. Otherwise, call 'editReplyReviewFailure'.
 
-- deleteReplyCollection: (replyId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/reply/collection' to delete a reply on a collection. If the process succeeds, call 'deleteReplyCollectionSuccess'. Otherwise, call 'deleteReplyCollectionFailure'.
+- deleteReplyCollection: (replyId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'DELETE /api/reply/collection' to delete a reply on a collection. If the process succeeds, call 'deleteReplyCollectionSuccess'. Otherwise, call 'deleteReplyCollectionFailure'.
 
-- deleteReplyReview: (replyId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/reply/review' to delete a reply on a review. If the process succeeds, call 'deleteReplyReviewSuccess'. Otherwise, call 'deleteReplyReviewFailure'.
+- deleteReplyReview: (replyId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'DELETE /api/reply/review' to delete a reply on a review. If the process succeeds, call 'deleteReplyReviewSuccess'. Otherwise, call 'deleteReplyReviewFailure'.
 
-- likeReply: (replyId: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/like/reply' to like a reply. If the process succeeds, call 'likeReplySuccess'. Otherwise, call 'likeReplyFailure'.
+- likeReply: (replyId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'POST /api/like/reply' to like a reply. If the process succeeds, call 'likeReplySuccess'. Otherwise, call 'likeReplyFailure'.
 
-- unlikeReply: (replyId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/like/reply' to unlike a reply. If the process succeeds, call 'unlikeReplySuccess'. Otherwise, call 'unlikeReplyFailure'.
+- unlikeReply: (replyId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'DELETE /api/like/reply' to unlike a reply. If the process succeeds, call 'unlikeReplySuccess'. Otherwise, call 'unlikeReplyFailure'.
 
 
 
 
 
 **5. Review**
-- makeNewReview: (review: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/review' to create a new review. If the process succeeds, call 'makeNewReviewSuccess'. Otherwise, call 'makeNewReviewFailure'.
+- makeNewReview: (review: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'POST /api/review' to create a new review. If the process succeeds, call 'makeNewReviewSuccess'. Otherwise, call 'makeNewReviewFailure'.
 
-- getReviewsByPaperId: (paperId: any, pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/review/paper' to get reviews on a paper. If the process succeeds, call 'getReviewsByPaperIdSuccess'. Otherwise, call 'getReviewsByPaperIdFailure'.
+- getReviewsByPaperId: (paperId: any, pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/review/paper' to get reviews on a paper. If the process succeeds, call 'getReviewsByPaperIdSuccess'. Otherwise, call 'getReviewsByPaperIdFailure'.
 
-- getReviewsByUserId: (userId: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/review/user' to get reviews written by specific user. If the process succeeds, call 'getReviewsByUserIdSuccess'. Otherwise, call 'getReviewsByUserIdFailure'.
+- getReviewsByUserId: (userId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/review/user' to get reviews written by specific user. If the process succeeds, call 'getReviewsByUserIdSuccess'. Otherwise, call 'getReviewsByUserIdFailure'.
 
-- getReview: (reviewId: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/review' to get a review. If the process succeeds, call 'getReviewSuccess'. Otherwise, call 'getReviewFailure'.
+- getReview: (reviewId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/review' to get a review. If the process succeeds, call 'getReviewSuccess'. Otherwise, call 'getReviewFailure'.
 
-- setReviewContent: (review: any) => (dispatch: any) => Promise<any>: Call backend api 'PUT /api/review' to edit the content of a review. If the process succeeds, call ' Success'. Otherwise, call ' Failure'.
+- setReviewContent: (review: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'PUT /api/review' to edit the content of a review. If the process succeeds, call ' Success'. Otherwise, call ' Failure'.
 
-- likeReview: (reviewId: any) => (dispatch: any) => Promise<any>: Call backend api 'POST /api/like/review' to like a review. If the process succeeds, call 'likeReviewSuccess'. Otherwise, call 'likeReviewFailure'.
+- likeReview: (reviewId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'POST /api/like/review' to like a review. If the process succeeds, call 'likeReviewSuccess'. Otherwise, call 'likeReviewFailure'.
 
-- unlikeReview: (reviewId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/like/review' to unlike a review. If the process succeeds, call 'unlikeReviewSuccess'. Otherwise, call 'unlikeReviewFailure'.
+- unlikeReview: (reviewId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'DELETE /api/like/review' to unlike a review. If the process succeeds, call 'unlikeReviewSuccess'. Otherwise, call 'unlikeReviewFailure'.
 
-- deleteReview: (reviewId: any) => (dispatch: any) => Promise<any>: Call backend api 'DELETE /api/review' to delete a review. If the process succeeds, call 'deleteReviewSuccess'. Otherwise, call 'deleteReviewFailure'.
+- deleteReview: (reviewId: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'DELETE /api/review' to delete a review. If the process succeeds, call 'deleteReviewSuccess'. Otherwise, call 'deleteReviewFailure'.
 
-- getReviewLike: (pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/review/like' to get reviews that current user has liked. If the process succeeds, call 'getReviewLikeSuccess'. Otherwise, call 'getReviewLikeFailure'.
+- getReviewLike: (pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/review/like' to get reviews that current user has liked. If the process succeeds, call 'getReviewLikeSuccess'. Otherwise, call 'getReviewLikeFailure'.
 
 
 
@@ -528,21 +530,21 @@ onReadNoti(notificationId: number)
 
 
 **6. User**
-- getUserByUserId: (userId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/user' to get a user. If the process succeeds, call 'getUserByUserIdSuccess'. Otherwise, call 'getUserByUserIdFailure'.
+- getUserByUserId: (userId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'GET /api/user' to get a user. If the process succeeds, call 'getUserByUserIdSuccess'. Otherwise, call 'getUserByUserIdFailure'.
 
-- getFollowersByUserId: (userId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/user/followed' to get the list of followers of a user. If the process succeeds, call 'getFollowersByUserIdSuccess'. Otherwise, call 'getFollowersByUserIdFailure'.
+- getFollowersByUserId: (userId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'GET /api/user/followed' to get the list of followers of a user. If the process succeeds, call 'getFollowersByUserIdSuccess'. Otherwise, call 'getFollowersByUserIdFailure'.
 
-- getFollowingsByUserId: (userId: any) => (dispatch: any) => Promise<void>: Call backend api 'GET /api/user/following' to get the 1ist of users that follows the selected user. If the process succeeds, call 'getFollowingsByUserIdSuccess'. Otherwise, call 'getFollowingsByUserIdFailure'.
+- getFollowingsByUserId: (userId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'GET /api/user/following' to get the 1ist of users that follows the selected user. If the process succeeds, call 'getFollowingsByUserIdSuccess'. Otherwise, call 'getFollowingsByUserIdFailure'.
 
-- addUserFollowing: (targetUserId: any) => (dispatch: any) => Promise<void>: Call backend api 'POST /api/follow' to follow an user. If the process succeeds, call 'addUserFollowingSuccess'. Otherwise, call 'addUserFollowingFailure'.
+- addUserFollowing: (targetUserId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'POST /api/follow' to follow an user. If the process succeeds, call 'addUserFollowingSuccess'. Otherwise, call 'addUserFollowingFailure'.
 
-- removeUserFollowing: (targetuserId: any) => (dispatch: any) => Promise<void>: Call backend api 'DELETE /api/follow' to unfollow an user. If the process succeeds, call 'removeUserFollowingSuccess'. Otherwise, call 'removeUserFollowingFailure'.
+- removeUserFollowing: (targetuserId: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'DELETE /api/follow' to unfollow an user. If the process succeeds, call 'removeUserFollowingSuccess'. Otherwise, call 'removeUserFollowingFailure'.
 
-- editUserInfo: (newUserInfo: any) => (dispatch: any) => Promise<void>: Call backend api 'PUT /api/user' to change information of current user. If the process succeeds, call 'editUserInfoSuccess'. Otherwise, call 'editUserInfoFailure'.
+- editUserInfo: (newUserInfo: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api 'PUT /api/user' to change information of current user. If the process succeeds, call 'editUserInfoSuccess'. Otherwise, call 'editUserInfoFailure'.
 
-- searchUser: (searchWord: any, pageNum: any) => (dispatch: any) => Promise<any>: Call backend api 'GET /api/user/search' to get the user search result for given keyword. If the process succeeds, call 'searchUserSuccess'. Otherwise, call 'searchUserFailure'.
+- searchUser: (searchWord: any, pageNum: any) => (dispatch: any) => Promise&lt;any&gt;: Call backend api 'GET /api/user/search' to get the user search result for given keyword. If the process succeeds, call 'searchUserSuccess'. Otherwise, call 'searchUserFailure'.
 
-- searchUserNotInCollection: (searchWord: any, collectionId: any, pageNum: any) => (dispatch: any) => Promise<void>: Call backend api '/api/user/search/collection' to get the user search result for given keyword, excluding users not in the certain collection. 
+- searchUserNotInCollection: (searchWord: any, collectionId: any, pageNum: any) => (dispatch: any) => Promise&lt;void&gt;: Call backend api '/api/user/search/collection' to get the user search result for given keyword, excluding users not in the certain collection. 
 
 
 ### Frontend Relations
