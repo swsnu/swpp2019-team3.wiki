@@ -1,4 +1,4 @@
-2019/12/17, version 2.01
+2019/12/17, version 2.02
 
 ### Document Revision History
 > Rev. 0.10 2019-10-19 - beta version
@@ -16,6 +16,8 @@
 > Rev. 2.00 2019-12-17 - View part reflects final commit
 
 > Rev. 2.01 2019-12-17 - Update UI photo
+
+> Rev. 2.02 2019-12-17 - Add a description for 'Collection Member' on view
 
 # System Architecture
 The overall system architecture of PapersFeed is represented as follows. It consists of two main components: frontend and backend. Deployment components like database and servers are included as well. Especially, we will use Microsoft Azure services and apply some ML features for recommendation to users and extracting keywords from abstracts of papers.
@@ -133,7 +135,11 @@ Overall user interface for view design is as follows.
 - If a user clicks one of the papers on the list, navigates to ‘Paper Detail’ page of the paper.
 - If a user is a member of this collection, he or she can remove any papers from the collection by clicking 'Delete' button 
 
-**17. Manage Collection (‘collection_id=[number]/manage’)**
+**17. Collection Members ('collection_id=[number]/members')**
+- Shows the list of members of a collection.
+- If a user clicks one of the members, navigates to 'Profile Detail' page of selected member.
+
+**18. Manage Collection (‘collection_id=[number]/manage’)**
 - A page for managing the selected collection. Only the owner of the collection can access to this page.
 - There are text areas to write a new collection name and description, ‘Update Collection’ button, 'Cancel' button, ‘Manage Members’ button, 'Private Collection' or 'Public collection' button,  ‘Transfer Ownership’ button, and ‘Delete Collection’ button.
 - If a user clicks ‘Update Collection’ button, the change on the collection name or description will be applied. If there is no change of them, the button will be disabled.
@@ -143,7 +149,7 @@ Overall user interface for view design is as follows.
 - If a user clicks 'Transfer Ownership' button, 'Transfer ownership to' popup will appear. The user may select one of the member to become a new owner of the collection. Since this action cannot be reverted once done, a popup that warns user before confirming the action will appear.
 - If a user clicks 'Delete Collection' button, a popup that warns user before confirming the action will appear. Once user confirms the action, the collection will be deleted forever.
  
-**18. Paper Detail (‘/paper_id=[number]’)**
+**19. Paper Detail (‘/paper_id=[number]’)**
 - Show paper specification of a paper and reviews on it.
 - There are 'url' button, 'like' button (or 'unlike' button), ‘Add to Collection’ button, ‘Create’ button to create a review, and keyword buttons of a paper.
 - If a user clicks 'url' button, navigates to the external page of PapersFeed, which may contain the original source or paper described at 'Paper Detail' page.
@@ -152,14 +158,14 @@ Overall user interface for view design is as follows.
 - If a user clicks the name of one of the reviews on the list, navigate to 'Review Detail Page' of the selected review.
 - If a user clicks one of the keyword button, navigates to 'Search Result' page and shows the search result of the selected keyword.
 
-**19. Review Create (‘/paper_id=[number]/create’)**
+**20. Review Create (‘/paper_id=[number]/create’)**
 - Create a review on a paper.
 - There are the specfiication of related paper, text areas to write the title and content of a review, 'Cancel' button and 'Create' button.
 - If a user clicks 'Cancel' button, the text on title input box and content input box will be discarded and navigates to 'Paper Detail' page.
 - If a user fills the text areas and clicks 'Create' button, navigates to 'Paper Detail' page and the new review should be added to the review list of the paper.
 
  
-**20. Review Detail (‘/review_id=[number]’)**
+**21. Review Detail (‘/review_id=[number]’)**
 - Show a review on a paper.
 - There are the specfiication of a review such as title and description and etc, ‘like/unlike’ button, ‘edit’ button, ‘delete’ button. There is also a section for replies.
 - A user can like or unlike a review by clicking 'like' button or 'unlike' button.
@@ -167,11 +173,12 @@ Overall user interface for view design is as follows.
 - If the user clicks ‘delete’ button, the review should be deleted and navigate to ‘Paper Detail’ page of the related paper.
 - The reply section consist of a text area for a new reply, ‘Add’ button for a new reply, and ‘edit’ button, ‘delete’ and ‘like/unlike’ button for each reply.
 
-**21. Review Edit (‘review_id=[number]/edit’)**
+**22. Review Edit (‘review_id=[number]/edit’)**
 - Edit selected review.
 - There are the specfiication of a related paper, text areas to edit the title and content of a review, 'Cancel' button and 'Create' button.
 - If a user clicks 'Cancel' button, the change on title input box and content input box will be discarded and navigates to 'Review Detail' page.
 - If a user fills the text areas and clicks 'Edit' button, the change will be applied and navigates to 'Review Detail' page.
+
 
 
 
