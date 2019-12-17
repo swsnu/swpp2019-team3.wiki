@@ -1231,6 +1231,7 @@ And I should see ‘Replies’ of “bad comment”
 And I should see “hurtful reply” on ‘Replies’
 When I press ‘Delete’ of “hurtful reply”
 And I should not see “hurtful reply” on ‘Reviews’
+```
 
 **14**
 ```
