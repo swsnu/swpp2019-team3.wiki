@@ -946,7 +946,7 @@ So that I don't see the unnecessary collection
 
 Acceptance test
 ```
-Feature: User can remove the collection that he or she owns.
+Feature: User can leave the collection that he or she owns.
 Scenario: Leave "not serious" collection
 Given I am on "not serious" ‘Collection’ page
 And the collection is private
@@ -1301,89 +1301,89 @@ Plans after sprint 2 are written next to subtitles of features in the user story
 ### 2. Tutorial
 ![PapersFeed - Chrome 2019-12-17 오후 12_38_01](https://user-images.githubusercontent.com/54832818/70971215-cc91e580-20e3-11ea-9f8b-221a702ef0eb.png)
 
-###3. Init
+### 3. Init
 ![PapersFeed - Chrome 2019-12-17 오후 12_38_09](https://user-images.githubusercontent.com/54832818/70971240-dae00180-20e3-11ea-9476-c4a6a0c5efd6.png)
 
-###4. Main Page
+### 4. Main Page
 ![PapersFeed - Chrome 2019-12-17 오후 12_38_17](https://user-images.githubusercontent.com/54832818/70971344-167acb80-20e4-11ea-8514-7b549ea3470e.png)
 
-###4-1. Notification
+### 4-1. Notification
 ![PapersFeed - Chrome 2019-12-17 오후 12_40_05](https://user-images.githubusercontent.com/54832818/70971353-1c70ac80-20e4-11ea-835f-ede06f1ff742.png)
 
-###4-2. My Account
+### 4-2. My Account
 ![PapersFeed - Chrome 2019-12-17 오후 12_40_08](https://user-images.githubusercontent.com/54832818/70971359-21cdf700-20e4-11ea-8726-41d51b66347a.png)
 
-###5. Search Result
+### 5. Search Result
 ![PapersFeed - Chrome 2019-12-17 오후 12_41_11](https://user-images.githubusercontent.com/54832818/70971390-314d4000-20e4-11ea-9f8b-93dda980c7fe.png)
 
-###5-1. Add a paper to collections
+### 5-1. Add a paper to collections
 ![PapersFeed - Chrome 2019-12-17 오후 12_41_30](https://user-images.githubusercontent.com/54832818/70971518-86895180-20e4-11ea-89bb-8e4684d1e253.png)
 
-###5-2. Collection Updated
+### 5-2. Collection Updated
 ![PapersFeed - Chrome 2019-12-17 오후 3_46_45](https://user-images.githubusercontent.com/54832818/70971509-7ffada00-20e4-11ea-84d0-8180f1df7711.png)
 
-###6. Profile Detail(my)
+### 6. Profile Detail(my)
 ![PapersFeed - Chrome 2019-12-17 오후 3_50_09](https://user-images.githubusercontent.com/54832818/70971723-f0a1f680-20e4-11ea-967c-440ad5c25be4.png)
 
-###6-1. Profile Detail(other user's)
+### 6-1. Profile Detail(other user's)
 ![PapersFeed - Chrome 2019-12-17 오후 3_49_32](https://user-images.githubusercontent.com/54832818/70971734-f697d780-20e4-11ea-9079-06fb4bbe8405.png)
 
-###7. Follower List
+### 7. Follower List
 ![PapersFeed - Chrome 2019-12-17 오후 3_51_23](https://user-images.githubusercontent.com/54832818/70971805-1d560e00-20e5-11ea-970f-f4fdcfad0c94.png)
 
-###8. Following List
+### 8. Following List
 ![PapersFeed - Chrome 2019-12-17 오후 3_51_19](https://user-images.githubusercontent.com/54832818/70971826-23e48580-20e5-11ea-9599-c6b58dc70f2b.png)
 
-###9. Account Setting
+### 9. Account Setting
 ![PapersFeed - Chrome 2019-12-17 오후 12_40_22](https://user-images.githubusercontent.com/54832818/70971847-319a0b00-20e5-11ea-9624-f7ab3bb83a8c.png)
 
-###10. History
+### 10. History
 ![PapersFeed - Chrome 2019-12-17 오후 12_44_09](https://user-images.githubusercontent.com/54832818/70971867-4aa2bc00-20e5-11ea-9bf0-d941981dd123.png)
 
-###11. My Collections
+### 11. My Collections
 ![PapersFeed - Chrome 2019-12-17 오후 12_40_40](https://user-images.githubusercontent.com/54832818/70971896-61e1a980-20e5-11ea-82c5-02f4aa0f0c50.png)
 
-###11-1. Create a new collection
+### 11-1. Create a new collection
 ![PapersFeed - Chrome 2019-12-17 오후 12_44_36](https://user-images.githubusercontent.com/54832818/70972008-b7b65180-20e5-11ea-8d9b-b99db6271e01.png)
 
-###12. Collection Detail
+### 12. Collection Detail
 ![PapersFeed - Chrome 2019-12-17 오후 12_42_12](https://user-images.githubusercontent.com/54832818/70971940-86d61c80-20e5-11ea-9d53-48913c60a5a9.png)
 
-###12-1. Invite users to a collection
+### 12-1. Invite users to a collection
 ![PapersFeed - Chrome 2019-12-17 오후 12_40_57](https://user-images.githubusercontent.com/54832818/70971989-ab31f900-20e5-11ea-8f7c-a319b5675a6c.png)
 
-###13. Collection Members
+### 13. Collection Members
 ![PapersFeed - Chrome 2019-12-17 오후 3_57_05](https://user-images.githubusercontent.com/54832818/70972081-e3393c00-20e5-11ea-8d04-72a2a830f9d3.png)
 
-###14. Manage Collection
+### 14. Manage Collection
 ![PapersFeed - Chrome 2019-12-17 오후 12_42_18](https://user-images.githubusercontent.com/54832818/70972094-eaf8e080-20e5-11ea-8e62-ecae29cca1d0.png)
 
-###14-1. Manage members of the collection
+### 14-1. Manage members of the collection
 ![PapersFeed - Chrome 2019-12-17 오후 12_47_18](https://user-images.githubusercontent.com/54832818/70972617-2647df00-20e7-11ea-8cb0-1a2f3887ca1c.png)
 
-###14-2. Manage members - kick off users: Warning
+### 14-2. Manage members - kick off users: Warning
 ![PapersFeed - Chrome 2019-12-17 오후 4_08_57](https://user-images.githubusercontent.com/54832818/70972859-b71eba80-20e7-11ea-9127-d1ab030d2d0e.png)
 
-###14-3. Set the collection as private: Warning
+### 14-3. Set the collection as private: Warning
 ![PapersFeed - Chrome 2019-12-17 오후 4_08_45](https://user-images.githubusercontent.com/54832818/70972842-acfcbc00-20e7-11ea-8905-0afd35a24024.png)
 
-###14-4. Transfer Ownership of the collection
+### 14-4. Transfer Ownership of the collection
 ![PapersFeed - Chrome 2019-12-17 오후 12_48_07](https://user-images.githubusercontent.com/54832818/70972662-38c21880-20e7-11ea-83db-c77c37ef6243.png)
 
-###14-5. Transfer Ownership: Warning
+### 14-5. Transfer Ownership: Warning
 ![PapersFeed - Chrome 2019-12-17 오후 4_10_44](https://user-images.githubusercontent.com/54832818/70972881-cb62b780-20e7-11ea-8122-41e0c7371a56.png)
 
-###14-6. Delete Collection: Warning
+### 14-6. Delete Collection: Warning
 ![PapersFeed - Chrome 2019-12-17 오후 12_48_12](https://user-images.githubusercontent.com/54832818/70972700-4d9eac00-20e7-11ea-999c-4022e90bd089.png)
 
-###15. Paper Detail
+### 15. Paper Detail
 ![PapersFeed - Chrome 2019-12-17 오후 12_43_31](https://user-images.githubusercontent.com/54832818/70988557-6e75fa00-2105-11ea-8a23-1fd81beef171.png)
 
-###16. Review Create
+### 16. Review Create
 ![PapersFeed - Chrome 2019-12-17 오후 12_43_37](https://user-images.githubusercontent.com/54832818/70972972-ffd67380-20e7-11ea-918e-d6b3ef009557.png)
 
-###17. Review Detail
+### 17. Review Detail
 ![PapersFeed - Chrome 2019-12-17 오후 12_43_49](https://user-images.githubusercontent.com/54832818/70972956-f816cf00-20e7-11ea-9ef5-9a906c27a7d7.png)
 
-###18. Review Edit
+### 18. Review Edit
 ![PapersFeed - Chrome 2019-12-17 오후 7_44_10](https://user-images.githubusercontent.com/54832818/70988668-99f8e480-2105-11ea-9625-5e3e0822b456.png)
