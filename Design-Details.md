@@ -1,4 +1,4 @@
-2019/10/19, version 1.00
+2019/10/19, version 1.12
 
 ### Document Revision History
 > Rev. 0.10 2019-10-19 - beta version
@@ -11,7 +11,9 @@
 
 > Rev. 1.10 2019-12-17 - frontend components & frontend relations photo change
 
-> Rev. 1.2 2019-12-17 - frontend algorithm: components(on change)
+> Rev. 1.11 2019-12-17 - frontend algorithm: components(on change)
+
+> Rev. 1.12 2019-12-17 - Update API table
 
 # Design Details
 ## Frontend Design
@@ -507,4 +509,4 @@ The frontend relations between components and reduxes and between components, es
 ## Backend Design
 Our backend design is based on RESTful API. But it is slightly different from the traditional principle. To get a specific object, its id is used as the parameter, not included in the path.
 
-![APIs2](https://user-images.githubusercontent.com/35535636/67139100-0cc11d00-f287-11e9-9638-c808d473ba27.png)
+![api_table](https://user-images.githubusercontent.com/35535636/70988806-d2002780-2105-11ea-8e24-436737b60a8f.png)
