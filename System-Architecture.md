@@ -15,7 +15,7 @@
 
 > Rev. 2.00 2019-12-17 - View part reflects final commit
 
-> Rev. 2.01 2019-12-17 - Updated UI photo
+> Rev. 2.01 2019-12-17 - Update UI photo
 
 # System Architecture
 The overall system architecture of PapersFeed is represented as follows. It consists of two main components: frontend and backend. Deployment components like database and servers are included as well. Especially, we will use Microsoft Azure services and apply some ML features for recommendation to users and extracting keywords from abstracts of papers.
