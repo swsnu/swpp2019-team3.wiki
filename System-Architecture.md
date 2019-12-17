@@ -34,7 +34,7 @@ Overall user interface for view design is as follows.
 
 ![UI_draft_4_2](https://user-images.githubusercontent.com/54832818/70969087-66569400-20de-11ea-8fe2-34c9c28e0fb0.png)
 
-**1. Intro Page('/')**
+**1. Intro('/')**
 - The page where a user meets PapersFeed for the first time.
 - Simple description for PapersFeed and two buttons, 'sign_up' and 'sign_in'.
 - Enter infomation at 'Sign Up' popup to create a new account, then navigates to 'Tutorial' page.
