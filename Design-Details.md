@@ -128,7 +128,7 @@ This is frontend components, subcomponents, and redux(about actions and reducers
 - onGetPaper(paperId: dict): Call getPaper of Paper Redux to get information of the paper.  Called by componentDidMount.
 
 **10. Review Detail**
-- __Condition__
+- _Condition_
   - If a user is the author of the review, there should be ‘Edit’ and ‘Delete’ button. Otherwise, they shouldn’t. 
   - If a user likes the review, there should be 'unlike' button and if a user does not like the review, there should be 'like' button.
 ***
