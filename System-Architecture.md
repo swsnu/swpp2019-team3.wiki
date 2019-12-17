@@ -1,4 +1,4 @@
-2019/12/17, version 1.16
+2019/12/17, version 1.17
 
 ### Document Revision History
 > Rev. 0.10 2019-10-19 - beta version
@@ -26,6 +26,8 @@
 > Rev. 1.15 2019-12-17 - Add ML Image
 
 > Rev. 1.16 2019-12-17 - Add Search Image
+
+> Rev. 1.17 2019-12-17 - Update Controller
 
 
 # System Architecture
@@ -203,4 +205,4 @@ Overall user interface for view design is as follows.
 ## Controller
 Controller design of PapersFeed is as follows. In some View, we simplified Model and Controller because users can interact(like/unlike, follow/unfollow, etc.) with the card format of a paper, review, collection, or user in various pages. Also as you can see, meta information of a single paper is stored in multiple models. So in many times Paper Model is referred, it actually means not only Paper itself, but also PaperKeyword, PaperAuthor, PaperPublication, Reference, and so on.
 
-<img width="339" alt="스크린샷 2019-10-19 15 24 09" src="https://user-images.githubusercontent.com/35535636/67138866-8a375e00-f284-11e9-9a7d-9261a3af392c.png">
+<img width="331" alt="스크린샷 2019-12-17 23 46 05" src="https://user-images.githubusercontent.com/35535636/71005713-83638500-2127-11ea-8175-06f5509fdcb3.png">
